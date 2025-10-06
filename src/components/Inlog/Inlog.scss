@@ -1,0 +1,84 @@
+// Kleurenpalet
+$eggshell-white: #f4f4f4;
+$light-blue: #aed6f1;
+$darker-blue: #85c1e9;
+$text-color: #333;
+$white: #fff;
+$shadow-color: rgba(0, 0, 0, 0.1);
+
+// Basisstijlen voor de pagina
+.login-page-container {
+  background-color: $eggshell-white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+// De centrale inlogkaart
+.domotica-login-card {
+  background-color: $white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px $shadow-color;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  transition: all 0.3s ease-in-out;
+
+  h1 {
+    color: $text-color;
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: darken($text-color, 20%);
+    margin-bottom: 30px;
+  }
+}
+
+// Container voor de knoppen
+.role-selection-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+// Stijl voor de knoppen
+.modern-login-button {
+  background-color: $light-blue;
+  color: $white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-weight: 500;
+
+  &:hover {
+    background-color: $darker-blue;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Stijlen voor de welkomstpagina na het inloggen
+.welcome-message-container {
+  text-align: center;
+  padding: 20px;
+
+  h1 {
+    color: $darker-blue;
+    font-size: 2.5em;
+  }
+
+  p {
+    color: $text-color;
+    font-size: 1.2em;
+  }
+}

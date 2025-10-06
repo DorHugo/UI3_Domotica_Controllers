@@ -5,6 +5,6 @@ export interface Account{
 }
 
 export enum AccountType {
-    Admin,
-    User
+    Admin ="Admin",
+    User="User",
 }
