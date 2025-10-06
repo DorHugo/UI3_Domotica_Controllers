@@ -1,4 +1,4 @@
-import type {Floor} from "./Floor.tsx";
+import type {Floor} from "./Floor.ts";
 
 export interface Room {
     id: number;

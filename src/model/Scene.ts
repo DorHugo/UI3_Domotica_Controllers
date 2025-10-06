@@ -1,4 +1,4 @@
-import type {Controller} from "./DomoticeController.tsx";
+import type {Controller} from "./Controller.ts";
 
 export interface Scene {
     name: string;

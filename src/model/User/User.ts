@@ -1,4 +1,4 @@
-import type {Account} from "./Account.tsx";
+import type {Account} from "./Account.ts";
 
 export interface User {
     account:Account;

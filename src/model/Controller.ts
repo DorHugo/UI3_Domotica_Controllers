@@ -1,5 +1,5 @@
-import type {ControllerType} from "./ControllerType.tsx";
-import type {Room} from "./Room.tsx";
+import type {ControllerType} from "./ControllerType.ts";
+import type {Room} from "./Room.ts";
 
 export interface Controller {
     name: string;
