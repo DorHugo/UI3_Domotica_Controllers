@@ -1,8 +1,7 @@
-import type {Controller} from "./Controller.ts";
-
 export interface Scene {
+    id:number;
     name: string;
-    controls: Controller[];
+    controlIds: number[];
     image: string | null;
     description: string | null;
 }

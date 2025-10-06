@@ -1,9 +1,8 @@
-import type {Floor} from "./Floor.ts";
 
 export interface Room {
     id: number;
     name: string;
-    floor: Floor;
+    floorId: number;
     width:number;
     height:number;
     x:number;

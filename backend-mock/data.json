@@ -1,0 +1,75 @@
+{
+  "floors": [
+    {
+      "id": 1,
+      "name": "Begane grond",
+      "width": 500,
+      "height": 400,
+      "x": 0,
+      "y": 0,
+      "description": "Hoofdverdieping van het gebouw"
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "name": "Woonkamer",
+      "floorId": 1,
+      "width": 200,
+      "height": 150,
+      "x": 50,
+      "y": 50,
+      "description": "Gezellige woonkamer met uitzicht"
+    }
+  ],
+  "controllers": [
+    {
+      "id": 1,
+      "name": "Thermostaat",
+      "type": "Temperature",
+      "UPCCOde": 123456789,
+      "DefaultValue": 20,
+      "Value": 22,
+      "roomId": 1,
+      "x": 10,
+      "y": 20,
+      "description": "Regelt de temperatuur"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Filmavond",
+      "controlIds": [1],
+      "image": null,
+      "description": "Gezellige filmavond"
+    }
+  ],
+  "users": [
+    {
+      "account": {
+        "id": "u1",
+        "name": "Piet de User",
+        "role": "User"
+      }
+    }
+  ],
+  "owners": [
+    {
+      "account": {
+        "id": "a1",
+        "name": "Jan de Admin",
+        "role": "Admin"
+      },
+      "users": [
+        {
+          "account": {
+            "id": "u1",
+            "name": "Piet de User",
+            "role": "User"
+          }
+        }
+      ]
+    }
+  ]
+}

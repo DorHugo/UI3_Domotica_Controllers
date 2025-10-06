@@ -1,13 +1,13 @@
 import type {ControllerType} from "./ControllerType.ts";
-import type {Room} from "./Room.ts";
 
 export interface Controller {
+    id: number;
     name: string;
     type:ControllerType;
-    UPCCode:number;
-    DefaultValue:number;
-    Value:number;
-    Room: Room;
+    upcCode:number;
+    defaultValue:number;
+    value:number;
+    roomId: number;
     x:number;
     y:number;
     description:string | null;
