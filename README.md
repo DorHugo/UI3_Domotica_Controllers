@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# Domotica Systeem Specificaties
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Startscherm
+- Mogelijkheid om in te loggen als **Admin** of **Gebruiker**
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Admin Functionaliteiten
 
-## React Compiler
+### Verdieping Beheren
+- **Naam** (Required)
+- **Width, Height** → altijd hetzelfde aangezien verdiepingen rechthoekig zijn (Required)
+- **X;Y** → positie in de div (Required)
+- **Omschrijving** (optioneel)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Kamers Beheren
+- **Naam** (Required)
+- **Verdieping** → verwijzing naar verdiep, niet verplicht
+- **Width, Height** (Required)
+- **X;Y** → positie in de div (Required)
+- **Omschrijving** (optioneel)
 
-## Expanding the ESLint configuration
+### Domotica Controls
+- **Naam** (Required)
+- **Type** (Required)
+    - Licht: meerdere per kamer, aan/uit, dimbaar, waarde tussen 0%-100%, default 100%
+    - Verwarming: max 1 per kamer, waarde tussen 10-30, default 16
+    - Deurslot: enkel op muren, meerdere in 1 kamer mogelijk
+    - Audio: max 1 per kamer, waarde tussen 0-20, default 0 (uit), speelt bepaalde playlists
+- **UPC code** → max 13 cijfers (Required)
+- **Default waarde** (Required)
+- **Waarde** (Required)
+- **Kamer** → verwijst naar kamer
+- **X;Y** → positie in de div (Required)
+- **Omschrijving** (optioneel)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Scene Beheren
+- **Naam** (Required)
+- **Controls** → lijst van domotica controls (Required)
+- **Image** → URL
+- **Omschrijving** (optioneel)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Tijdsloten
+- CRUD-functionaliteit om tijdsloten te koppelen aan scènes zodat deze periodiek actief worden (US5)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Gebruiker Functionaliteiten
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Domotica controls kunnen aanpassen, zoeken en filteren  
+  → Beschikbaar zowel als dashboard of plattegrond bovenaanzicht
+- Zelf scènes aanmaken mogelijk, maar niet gekoppeld aan tijdslot (US5)
+- Scènes direct activeren: zowel globale als persoonlijke
+- Interface ondersteuning:
+    - **Dark mode**
+    - **Light mode**
+    - **System mode**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Extra Features
+*(Nog in te vullen / optioneel)*
