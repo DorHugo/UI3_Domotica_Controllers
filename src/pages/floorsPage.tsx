@@ -36,9 +36,7 @@ export function FloorsPage(){
             </div>
             {selectedFloor && (
                 <FloorPlan
-                    name={selectedFloor.name}
-                    heightFloor={selectedFloor.height}
-                    widthFloor={selectedFloor.width}
+                    floor={selectedFloor}
                 />
             )}
         </div>

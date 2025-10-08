@@ -15,8 +15,7 @@ $grid-line-color: #e0e0e0;
 
 // Container voor de hele pagina-inhoud
 .floors-page-container {
-  padding: 40px;
-  background-color: $eggshell-white;
+  margin: 40px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   min-height: 100vh;
 }
@@ -110,8 +109,8 @@ $grid-line-color: #e0e0e0;
 
 // Wrapper voor de plattegrond-kaart
 .floor-plan-wrapper {
+  position: relative;
   background-color: $white;
-  padding: 30px;
   border-radius: 12px;
   box-shadow: 0 10px 25px $shadow-color;
   width: 100%;
@@ -120,9 +119,7 @@ $grid-line-color: #e0e0e0;
 // Titel van de plattegrond
 .floor-plan-title {
   color: $text-color;
-  margin-top: 0;
-  margin-bottom: 25px;
-  padding-bottom: 15px;
+  padding: 15px;
   border-bottom: 2px solid $eggshell-white;
   font-size: 1.8em;
   text-align: left;
