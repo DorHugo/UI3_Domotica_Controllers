@@ -1,0 +1,143 @@
+//=================================================================
+// Kleurenpalet & Globale Variabelen
+//=================================================================
+$eggshell-white: #f4f4f4;
+$light-blue: #aed6f1;
+$darker-blue: #85c1e9;
+$text-color: #333;
+$white: #fff;
+$shadow-color: rgba(0, 0, 0, 0.1);
+$grid-line-color: #e0e0e0;
+
+//=================================================================
+// Stijlen voor de Hoofdpagina (FloorsPage)
+//=================================================================
+
+// Container voor de hele pagina-inhoud
+.floors-page-container {
+  padding: 40px;
+  background-color: $eggshell-white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+// Bovenste balk voor de besturingselementen
+.controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap; // Zorgt voor betere weergave op kleine schermen
+  gap: 20px;
+}
+
+// Groepering voor de knoppen
+.button-group {
+  display: flex;
+  gap: 15px;
+}
+
+// Styling voor het select-element
+.floor-select {
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: $white;
+  font-size: 16px;
+  color: $text-color;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px $shadow-color;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  // Aangepaste pijl voor de dropdown
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+  min-width: 200px;
+
+  &:hover {
+    border-color: $darker-blue;
+    box-shadow: 0 4px 10px $shadow-color;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $darker-blue;
+    box-shadow: 0 0 0 3px rgba($darker-blue, 0.4);
+  }
+}
+
+// Knop stijlen
+.floor-action-button {
+  background-color: $light-blue;
+  color: $white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-weight: 500;
+  box-shadow: 0 2px 5px $shadow-color;
+
+  &:hover {
+    background-color: $darker-blue;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px $shadow-color;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  // Stijl voor de "Add" knop
+  &.add-new {
+    background-color: #73C6B6;
+
+    &:hover {
+      background-color: #66B2A3;
+    }
+  }
+}
+
+//=================================================================
+// Stijlen voor de Plattegrond Component (FloorPlan)
+//=================================================================
+
+// Wrapper voor de plattegrond-kaart
+.floor-plan-wrapper {
+  background-color: $white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px $shadow-color;
+  width: 100%;
+}
+
+// Titel van de plattegrond
+.floor-plan-title {
+  color: $text-color;
+  margin-top: 0;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid $eggshell-white;
+  font-size: 1.8em;
+  text-align: left;
+}
+
+// Het grid dat de plattegrond representeert
+.floor-plan-grid {
+  display: grid;
+  border: 1px solid $grid-line-color;
+  background-color: $white;
+  // Rasterpatroon
+  background-image:
+          linear-gradient(to right, $grid-line-color 1px, transparent 1px),
+          linear-gradient(to bottom, $grid-line-color 1px, transparent 1px);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+  min-height: 400px;
+  // Grid-afmetingen en achtergrondgrootte worden via inline styles bepaald
+}

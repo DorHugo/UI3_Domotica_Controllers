@@ -1,4 +1,4 @@
-import "./Inlog.scss";
+import "./LogIn.scss";
 import {useState} from "react";
 import {AccountType} from "../../model/User/Account.ts";
 

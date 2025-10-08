@@ -3,8 +3,17 @@
     {
       "id": 1,
       "name": "Begane grond",
-      "width": 500,
-      "height": 400,
+      "width": 1000,
+      "height": 500,
+      "x": 0,
+      "y": 0,
+      "description": "Hoofdverdieping van het gebouw"
+    },
+    {
+      "id": 2,
+      "name": "Fuck axios",
+      "width": 750,
+      "height": 500,
       "x": 0,
       "y": 0,
       "description": "Hoofdverdieping van het gebouw"
