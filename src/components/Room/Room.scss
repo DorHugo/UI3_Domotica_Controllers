@@ -1,1 +1,22 @@
 
+// Kleurenpalet hergebruiken (optioneel kun je importeren vanuit een globals.scss)
+$room-border-color: #333;
+$room-bg-color: #aed6f1;
+$room-shadow: rgba(0, 0, 0, 0.15);
+
+
+.room-shape {
+  position: absolute !important;
+  border: 1px solid $room-border-color;
+  background-color: $room-bg-color;
+  box-shadow: 0 4px 10px $room-shadow;
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+  z-index: 3; // Zorg dat kamers boven de floor staan
+
+  &:hover {
+    transform: scale(1.03);
+    background-color: lighten($room-bg-color, 8%);
+    z-index: 4; // Zorg dat hovered kamers boven andere kamers staan
+  }
+}

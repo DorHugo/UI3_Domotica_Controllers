@@ -3,8 +3,8 @@
     {
       "id": 1,
       "name": "Begane grond",
-      "width": 1000,
-      "height": 500,
+      "width": 600,
+      "height": 600,
       "x": 0,
       "y": 0,
       "description": "Hoofdverdieping van het gebouw"
@@ -12,8 +12,8 @@
     {
       "id": 2,
       "name": "Fuck axios",
-      "width": 750,
-      "height": 500,
+      "width": 700,
+      "height": 700,
       "x": 0,
       "y": 0,
       "description": "Hoofdverdieping van het gebouw"
@@ -24,10 +24,10 @@
       "id": 1,
       "name": "Woonkamer",
       "floorId": 1,
-      "width": 200,
+      "width": 150,
       "height": 150,
-      "x": 50,
-      "y": 50,
+      "x": 5,
+      "y": 5,
       "description": "Gezellige woonkamer met uitzicht"
     }
   ],

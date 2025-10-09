@@ -107,22 +107,38 @@ $grid-line-color: #e0e0e0;
 // Stijlen voor de Plattegrond Component (FloorPlan)
 //=================================================================
 
-// Wrapper voor de plattegrond-kaart
 .floor-plan-wrapper {
   position: relative;
   background-color: $white;
   border-radius: 12px;
   box-shadow: 0 10px 25px $shadow-color;
   width: 100%;
+  overflow: hidden; // Voorkom dat elementen buiten de container vallen
 }
 
-// Titel van de plattegrond
-.floor-plan-title {
-  color: $text-color;
-  padding: 15px;
-  border-bottom: 2px solid $eggshell-white;
-  font-size: 1.8em;
-  text-align: left;
+.floor-background {
+  position: relative;
+  padding: 25px;
+  min-height: 500px; // Zorg voor voldoende hoogte
+}
+
+.floor-base {
+  position: absolute !important;
+  border: 1px solid #333;
+  background-color: lightblue;
+  z-index: 1; // Zorg dat de floor achter de kamers staat
+}
+
+.no-rooms-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  font-size: 1.1em;
+  z-index: 2;
 }
 
 // Het grid dat de plattegrond representeert
