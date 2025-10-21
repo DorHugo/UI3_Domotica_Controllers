@@ -2,6 +2,7 @@ import {useFloors} from "../hooks/useFloors.ts";
 import {FloorPlan} from "../components/Floor/Floor.tsx";
 import {useState} from "react";
 import "../components/Floor/Floor.scss"
+import {Link} from "react-router-dom";
 
 
 export function FloorsPage(){
@@ -30,7 +31,7 @@ export function FloorsPage(){
                     ))}
                 </select>
                 <div className="button-group">
-                    <input type="button" value="Edit Floor" className="floor-action-button" />
+                    <Link to={"/admin/floor/"+selectedFloor?.id} className="floor-action-button" > Edit Floor</Link>
                     <input type="button" value="Add new Floor" className="floor-action-button add-new" />
                 </div>
             </div>

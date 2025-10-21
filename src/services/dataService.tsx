@@ -7,7 +7,13 @@ export async function getAllFloors(){
     return floors
 }
 
+export async function getFloor(floorId:number){
+    const {data: floor} = await axios.get<Floor>(`/Floors/${floorId}`)
+    return floor
+}
+
 export async function getRoomsFromFloor(floorId:number){
     const {data: rooms} = await axios.get<Room[]>(`/Rooms?floorId=${floorId}`)
     return rooms
 }
+

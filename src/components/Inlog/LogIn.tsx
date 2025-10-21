@@ -11,7 +11,7 @@ export function LoginPage() {
                     <Link to="/admin/floors" className="modern-login-button">
                         Admin
                     </Link>
-                    <Link to="/admin/floors" className="modern-login-button">
+                    <Link to="/user/" className="modern-login-button">
                         Gebruiker
                     </Link>
                 </div>

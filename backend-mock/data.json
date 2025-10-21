@@ -24,10 +24,30 @@
       "id": 1,
       "name": "Woonkamer",
       "floorId": 1,
-      "width": 150,
-      "height": 150,
-      "x": 5,
-      "y": 5,
+      "width": 300,
+      "height": 300,
+      "x": 20,
+      "y": 20,
+      "description": "Gezellige woonkamer met uitzicht"
+    },
+    {
+      "id": 2,
+      "name": "keuken",
+      "floorId": 1,
+      "width": 175,
+      "height": 175,
+      "x": 330,
+      "y": 20,
+      "description": "Gezellige woonkamer met uitzicht"
+    },
+    {
+      "id": 3,
+      "name": "toilet",
+      "floorId": 1,
+      "width": 100,
+      "height": 100,
+      "x": 405,
+      "y": 200,
       "description": "Gezellige woonkamer met uitzicht"
     }
   ],

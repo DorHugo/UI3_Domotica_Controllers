@@ -1,6 +1,3 @@
-//=================================================================
-// Kleurenpalet & Globale Variabelen
-//=================================================================
 $eggshell-white: #f4f4f4;
 $light-blue: #aed6f1;
 $darker-blue: #85c1e9;
@@ -9,34 +6,26 @@ $white: #fff;
 $shadow-color: rgba(0, 0, 0, 0.1);
 $grid-line-color: #e0e0e0;
 
-//=================================================================
-// Stijlen voor de Hoofdpagina (FloorsPage)
-//=================================================================
-
-// Container voor de hele pagina-inhoud
 .floors-page-container {
   margin: 40px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   min-height: 100vh;
 }
 
-// Bovenste balk voor de besturingselementen
 .controls-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 40px;
-  flex-wrap: wrap; // Zorgt voor betere weergave op kleine schermen
+  flex-wrap: wrap;
   gap: 20px;
 }
 
-// Groepering voor de knoppen
 .button-group {
   display: flex;
   gap: 15px;
 }
 
-// Styling voor het select-element
 .floor-select {
   padding: 15px 20px;
   border-radius: 8px;
@@ -48,10 +37,8 @@ $grid-line-color: #e0e0e0;
   transition: all 0.3s ease;
   box-shadow: 0 2px 5px $shadow-color;
   -webkit-appearance: none;
-  -moz-appearance: none;
   appearance: none;
 
-  // Aangepaste pijl voor de dropdown
   background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E');
   background-repeat: no-repeat;
   background-position: right 15px center;
@@ -70,7 +57,6 @@ $grid-line-color: #e0e0e0;
   }
 }
 
-// Knop stijlen
 .floor-action-button {
   background-color: $light-blue;
   color: $white;
@@ -93,7 +79,6 @@ $grid-line-color: #e0e0e0;
     transform: translateY(0);
   }
 
-  // Stijl voor de "Add" knop
   &.add-new {
     background-color: #73C6B6;
 
@@ -103,32 +88,29 @@ $grid-line-color: #e0e0e0;
   }
 }
 
-//=================================================================
-// Stijlen voor de Plattegrond Component (FloorPlan)
-//=================================================================
-
 .floor-plan-wrapper {
   position: relative;
   background-color: $white;
   border-radius: 12px;
   box-shadow: 0 10px 25px $shadow-color;
   width: 100%;
-  overflow: hidden; // Voorkom dat elementen buiten de container vallen
+  overflow: hidden;
 }
 
 .floor-background {
   position: relative;
   padding: 25px;
-  min-height: 500px; // Zorg voor voldoende hoogte
+  min-height: 500px;
 }
-
-.floor-base {
-  position: absolute !important;
-  border: 1px solid #333;
+.floor-container{
+  margin: auto;
+  border: 1px solid #333333;
   background-color: lightblue;
-  z-index: 1; // Zorg dat de floor achter de kamers staat
+  position: relative;
 }
-
+.floor-plan-title{
+  margin: 25px;
+}
 .no-rooms-message {
   position: absolute;
   top: 50%;
@@ -141,16 +123,3 @@ $grid-line-color: #e0e0e0;
   z-index: 2;
 }
 
-// Het grid dat de plattegrond representeert
-.floor-plan-grid {
-  display: grid;
-  border: 1px solid $grid-line-color;
-  background-color: $white;
-  // Rasterpatroon
-  background-image:
-          linear-gradient(to right, $grid-line-color 1px, transparent 1px),
-          linear-gradient(to bottom, $grid-line-color 1px, transparent 1px);
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
-  min-height: 400px;
-  // Grid-afmetingen en achtergrondgrootte worden via inline styles bepaald
-}
