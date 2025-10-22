@@ -3,13 +3,15 @@ import {FloorPlan} from "../components/Floor/Floor.tsx";
 import {useState} from "react";
 import "../components/Floor/Floor.scss"
 import {Link} from "react-router-dom";
+import {CircularProgress} from "@mui/material";
 
 
 export function FloorsPage(){
     const {floors, isLoading, isError} = useFloors();
     const [selectedFloorId, setSelectedFloorId] = useState<number | null>(null);
 
-    if (isLoading) return <div>Loading...</div>
+    if (isLoading) return <CircularProgress/>
+
     if (isError || !floors) return <div>Error!</div>
 
     const selectedFloor = floors.find(floor => floor.id === selectedFloorId);

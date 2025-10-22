@@ -2,6 +2,7 @@ import "./Floor.scss"
 import type {Floor} from "../../model/Floor.ts";
 import {useRooms} from "../../hooks/useRooms.ts";
 import {RoomPlan} from "../Room/Room.tsx";
+import {CircularProgress} from "@mui/material";
 
 interface FloorPlanView {
     floor: Floor;
@@ -10,7 +11,8 @@ interface FloorPlanView {
 export function FloorPlan({floor}: FloorPlanView) {
     const {rooms, isLoading, isError} = useRooms(floor.id)
 
-    if (isLoading) return <div>Loading...</div>
+    if (isLoading) return <CircularProgress/>
+
     if (isError || !rooms) return <div>Error!</div>
 
     return (

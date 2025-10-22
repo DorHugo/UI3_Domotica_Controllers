@@ -15,5 +15,6 @@ export const spaceSchema = z.object({
     description: z.string().nullable(),
 });
 
+
 export type SpaceSchemaValues = z.infer<typeof spaceSchema>
 

@@ -3,10 +3,10 @@
     {
       "id": 1,
       "name": "Begane grond",
-      "width": 600,
       "height": 600,
-      "x": 0,
-      "y": 0,
+      "width": 600,
+      "x": 6,
+      "y": 6,
       "description": "Hoofdverdieping van het gebouw"
     },
     {
@@ -69,7 +69,9 @@
     {
       "id": 1,
       "name": "Filmavond",
-      "controlIds": [1],
+      "controlIds": [
+        1
+      ],
       "image": null,
       "description": "Gezellige filmavond"
     }
