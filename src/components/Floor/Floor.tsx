@@ -16,8 +16,7 @@ export function FloorPlan({floor}: FloorPlanView) {
     if (isError || !rooms) return <div>Error!</div>
 
     return (
-        <div className="floor-plan-wrapper">
-            <h2 className="floor-plan-title">{floor.name}</h2>
+        <><h2 className="floor-plan-title">{floor.name}</h2>
             <div className="floor-background">
                 <div className="floor-container" style={{
                     left: floor.x,
@@ -34,6 +33,7 @@ export function FloorPlan({floor}: FloorPlanView) {
                     )}
                 </div>
             </div>
-        </div>
+        </>
+
     );
 }

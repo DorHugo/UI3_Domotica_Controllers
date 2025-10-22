@@ -6,7 +6,7 @@ import {Link} from "react-router-dom";
 import {CircularProgress} from "@mui/material";
 
 
-export function FloorsPage(){
+export function FloorsPage() {
     const {floors, isLoading, isError} = useFloors();
     const [selectedFloorId, setSelectedFloorId] = useState<number | null>(null);
 
@@ -16,7 +16,7 @@ export function FloorsPage(){
 
     const selectedFloor = floors.find(floor => floor.id === selectedFloorId);
 
-    return(
+    return (
         <div className="floors-page-container">
             <div className="controls-bar">
                 <select
@@ -33,15 +33,26 @@ export function FloorsPage(){
                     ))}
                 </select>
                 <div className="button-group">
-                    <Link to={"/admin/floor/"+selectedFloor?.id} className="floor-action-button" > Edit Floor</Link>
-                    <input type="button" value="Add new Floor" className="floor-action-button add-new" />
+
+                    {selectedFloor ? (
+                        <Link to={`/admin/floor/${selectedFloor.id}`} className="floor-action-button">
+                            Edit Floor
+                        </Link>
+                    ) : <button className="floor-action-button" disabled title="Select a floor first">
+                        Edit Floor
+                    </button>}
+                    <input type="button" value="Add new Floor" className="floor-action-button add-new"/>
                 </div>
             </div>
-            {selectedFloor && (
-                <FloorPlan
-                    floor={selectedFloor}
-                />
-            )}
+            <div className="floor-plan-wrapper">
+                {selectedFloor ? (
+                    <FloorPlan
+                        floor={selectedFloor}
+                    />
+                ) : (
+                    <div className="no-floor-selected">No floor selected</div>
+                )}
+            </div>
         </div>
     )
 }
