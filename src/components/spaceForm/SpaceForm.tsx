@@ -27,6 +27,7 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
     const {updateFloorMutation, isPending: isPendingUpdateFloor, isError: isErrorUpdateFloor} = useSaveFloor()
     const {updateRoomMutation, isPending: isPendingUpdateRoom, isError: isErrorUpdateRoom} = useSaveRoom()
 
+
     const {
         register,
         handleSubmit,
@@ -34,8 +35,9 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
         watch,
     } = useForm<SpaceSchemaValues>({
         resolver: zodResolver(spaceSchema),
+        values:space,
         defaultValues: space,
-        mode: "onChange",
+        mode: "onChange"
     });
 
     const onSubmit = (data: SpaceSchemaValues) => {
@@ -48,7 +50,7 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
     };
 
     const currentValues = watch();
-    console.log(space);
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Stack spacing={2} sx={{width: '400px'}}>
