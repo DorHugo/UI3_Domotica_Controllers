@@ -1,7 +1,7 @@
 import "./Floor.scss"
 import type {Floor} from "../../model/Floor.ts";
 import {useRooms} from "../../hooks/useRooms.ts";
-import {RoomPlan} from "../Room/Room.tsx";
+import {RoomPlan} from "../Room/RoomPlan.tsx";
 import {CircularProgress} from "@mui/material";
 
 interface FloorPlanView {

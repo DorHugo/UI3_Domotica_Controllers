@@ -1,5 +1,5 @@
 import {useFloors} from "../hooks/useFloors.ts";
-import {FloorPlan} from "../components/Floor/Floor.tsx";
+import {FloorPlan} from "../components/Floor/FloorPlan.tsx";
 import {useState} from "react";
 import "../components/Floor/Floor.scss"
 import {Link} from "react-router-dom";

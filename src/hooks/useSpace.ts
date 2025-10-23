@@ -1,4 +1,4 @@
-import type {Space} from "../components/SpaceForm/SpaceForm.tsx";
+import type {Space} from "../components/spaceForm/SpaceForm.tsx";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {updateFloor, updateRoom} from "../services/dataService.tsx";
 

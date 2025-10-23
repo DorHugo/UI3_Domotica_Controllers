@@ -1,7 +1,7 @@
 import axios from "axios";
 import type {Floor} from "../model/Floor.ts";
 import type {Room} from "../model/Room.ts";
-import type {Space} from "../components/SpaceForm/SpaceForm.tsx";
+import type {Space} from "../components/spaceForm/SpaceForm.tsx";
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>(`/Floors`)

@@ -2,20 +2,20 @@
   "floors": [
     {
       "id": 1,
-      "name": "aeaeaeae",
-      "height": 600,
-      "width": 600,
+      "name": "Gelijksvloer",
+      "height": 450,
+      "width": 650,
       "x": 1,
       "y": 1,
-      "description": "Hoofdverdieping van het gebouw"
+      "description": "Ingang en onthaal van het gebouw"
     },
     {
       "id": 2,
-      "name": "Fuck axios",
-      "width": 700,
+      "name": "Verdieping 1",
       "height": 700,
-      "x": 0,
-      "y": 0,
+      "width": 700,
+      "x": 1,
+      "y": 1,
       "description": "Hoofdverdieping van het gebouw"
     }
   ],

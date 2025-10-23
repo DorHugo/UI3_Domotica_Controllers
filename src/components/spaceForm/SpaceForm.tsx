@@ -25,12 +25,11 @@ export interface SpaceFormProps {
 
 export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
     const {updateFloorMutation, isPending: isPendingUpdateFloor, isError: isErrorUpdateFloor} = useSaveFloor()
-    const {updateRoomMutation, isPending: isPendingUpdateRoom, isError:isErrorUpdateRoom} = useSaveRoom()
+    const {updateRoomMutation, isPending: isPendingUpdateRoom, isError: isErrorUpdateRoom} = useSaveRoom()
 
     const {
         register,
         handleSubmit,
-        setValue,
         formState: {errors},
         watch,
     } = useForm<SpaceSchemaValues>({
@@ -45,13 +44,11 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
         } else {
             updateRoomMutation(data)
         }
-
         onChange?.(data);
     };
 
     const currentValues = watch();
-
-
+    console.log(space);
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Stack spacing={2} sx={{width: '400px'}}>
@@ -78,13 +75,7 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
                     error={!!errors.height}
                     helperText={errors.height?.message}
                     fullWidth
-                    {...register("height", {
-                        valueAsNumber: true,
-                        onChange: (e) => {
-                            const newHeight = Number(e.target.value);
-                            setValue("width", newHeight, { shouldValidate: true, shouldDirty: true });
-                        },
-                    })}
+                    {...register("height", {valueAsNumber: true})}
 
                 />
                 <TextField
@@ -93,7 +84,6 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
                     error={!!errors.width}
                     helperText={errors.width?.message}
                     fullWidth
-                    disabled
                     {...register("width", {valueAsNumber: true})}
                 />
                 </Stack>
@@ -105,13 +95,7 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
                     error={!!errors.x}
                     helperText={errors.x?.message}
                     fullWidth
-                    {...register("x", {
-                        valueAsNumber: true,
-                        onChange: (e) => {
-                            const newX = Number(e.target.value);
-                            setValue("y", newX, { shouldValidate: true, shouldDirty: true });
-                        },
-                    })}
+                    {...register("x", {valueAsNumber: true})}
                 />
                 <TextField
                     label="Y"
@@ -119,7 +103,6 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
                     error={!!errors.y}
                     helperText={errors.y?.message}
                     fullWidth
-                    disabled
                     {...register("y", {valueAsNumber: true})}
                 />
                 </Stack>
