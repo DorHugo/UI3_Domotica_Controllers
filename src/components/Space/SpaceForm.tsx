@@ -1,9 +1,10 @@
 import {Alert, Button, CircularProgress, Stack, TextField} from "@mui/material";
 import {useForm} from "react-hook-form"
-import {spaceSchema, type SpaceSchemaValues} from "../../validation/zodSchemas.ts";
+import {spaceSchema, type SpaceSchemaValues} from "../../validation/spaceSchema.ts";
 import {zodResolver} from '@hookform/resolvers/zod';
 import {TypeSpace} from "../../model/TypeSpace.ts";
 import {useSaveFloor, useSaveRoom} from "../../hooks/useSpace.ts";
+import {useParams} from "react-router";
 
 
 export interface Space {
@@ -26,6 +27,7 @@ export interface SpaceFormProps {
 export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
     const {updateFloorMutation, isPending: isPendingUpdateFloor, isError: isErrorUpdateFloor} = useSaveFloor()
     const {updateRoomMutation, isPending: isPendingUpdateRoom, isError: isErrorUpdateRoom} = useSaveRoom()
+    const {id} = useParams<{ id: string }>()
 
 
     const {
@@ -44,7 +46,7 @@ export function SpaceForm({space, typeSpace,onChange}: SpaceFormProps) {
         if (typeSpace === TypeSpace.floor) {
             updateFloorMutation(data)
         } else {
-            updateRoomMutation(data)
+            updateRoomMutation({ space: data, floorId: Number(id) });
         }
         onChange?.(data);
     };

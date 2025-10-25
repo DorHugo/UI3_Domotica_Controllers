@@ -1,0 +1,107 @@
+import {Link, useParams} from "react-router";
+import {useEffect, useState} from "react";
+import {Button, CircularProgress, Stack} from "@mui/material";
+import {SpaceForm} from "../components/Space/SpaceForm.tsx";
+import {TypeSpace} from "../model/TypeSpace.ts";
+import {useRoom} from "../hooks/useRoom.ts";
+import {InteractiveRoomPlan} from "../components/Room/InteractiveRoomPlan.tsx";
+import {ControllerType} from "../model/ControllerType.ts";
+import {AddControllerModal} from "../components/Controller/addController.tsx";
+
+
+export function RoomManager() {
+    const {roomid} = useParams<{ roomid: string }>()
+    const {id} = useParams<{ id: string }>()
+
+    const {room, isLoading: roomLoading, isError: roomError} = useRoom(Number(roomid));
+    const [currentRoom, setCurrentRoom] = useState(room);
+
+    const [modalOpen, setModalOpen] = useState(false);
+    const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
+
+    //TODO : Use effect kan miss weg
+    useEffect(() => {
+        setCurrentRoom(room!);
+    }, [room]);
+
+    if (roomLoading)
+        return <CircularProgress/>
+    if (roomError || !room)
+        return <div>Error!</div>
+
+    return (
+        <div className="d-flex flex-row flex-wrap justify-content-center align-items-center">
+            <Stack gap={2}>
+                <Stack direction="row" gap={2}>
+                    <Button className="btn-primary">
+                        <Link to="/admin/floors">Add room</Link>
+                    </Button>
+                    <Button className="btn-primary">
+                        <Link to="/admin/floors">Change Room</Link>
+                    </Button>
+                    <Button className="btn-primary">
+                        <Link to="/admin/floors">Go Back</Link>
+                    </Button>
+                </Stack>
+
+                <div className="d-flex flex-column">
+                    {currentRoom && (
+                        <SpaceForm
+                            space={currentRoom}
+                            typeSpace={TypeSpace.room}
+                            onChange={
+                                async (updatedRoom) => {
+                                    setCurrentRoom({...updatedRoom,floorId:Number(id)});
+                                }
+                            }
+                        />
+                    )}
+                </div>
+            </Stack>
+            <div className="d-flex flex-column">
+                {currentRoom && (
+                    <InteractiveRoomPlan room={currentRoom}
+                                         onClick={({ x, y }) => {
+                                             setClickPos({ x, y });
+                                             setModalOpen(true);
+                                         }}/>
+                )}
+                {modalOpen && clickPos && (
+                    <AddControllerModal
+                        controller={
+                            {
+                                id:NaN,
+                                name:"",
+                                upcCode:"",
+                                description:null,
+                                defaultValue:0,
+                                value:0,
+                                roomId:room.id,
+                                x:clickPos.x,
+                                y:clickPos.y,
+                                type:ControllerType.Light
+                            }
+                        }
+                        onClose={() => setModalOpen(false)}
+                    />
+                )}
+            </div>
+        </div>
+    )
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

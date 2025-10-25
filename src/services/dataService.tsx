@@ -1,7 +1,7 @@
 import axios from "axios";
 import type {Floor} from "../model/Floor.ts";
 import type {Room} from "../model/Room.ts";
-import type {Space} from "../components/spaceForm/SpaceForm.tsx";
+import type {Space} from "../components/Space/SpaceForm.tsx";
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>(`/Floors`)
@@ -23,8 +23,13 @@ export async function getRoomsFromFloor(floorId:number){
     return rooms
 }
 
-export async function updateRoom(space:Space){
-    const {data: room} = await axios.put<Floor>(`/Rooms/${space.id}`,space)
+export async function getRoom(roomId:number){
+    const {data: room} = await axios.get<Room>(`/Rooms/${roomId}`)
     return room
+}
+
+export async function updateRoom(room:Room){
+    const {data: roomData} = await axios.put<Floor>(`/Rooms/${room.id}`,room)
+    return roomData
 }
 

@@ -4,7 +4,7 @@ export interface Controller {
     id: number;
     name: string;
     type:ControllerType;
-    upcCode:number;
+    upcCode:string;
     defaultValue:number;
     value:number;
     roomId: number;

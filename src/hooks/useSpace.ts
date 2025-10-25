@@ -1,4 +1,4 @@
-import type {Space} from "../components/spaceForm/SpaceForm.tsx";
+import type {Space} from "../components/Space/SpaceForm.tsx";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {updateFloor, updateRoom} from "../services/dataService.tsx";
 
@@ -19,7 +19,7 @@ export function useSaveRoom() {
     const queryClient = useQueryClient()
 
     const {mutate: updateRoomMutation, isPending, isError, error} = useMutation({
-        mutationFn: (space: Space) => updateRoom(space),
+        mutationFn: ({ space, floorId }: { space: Space; floorId: number }) => updateRoom({...space,floorId:floorId}),
         onSuccess: async (space: Space) => {
             await queryClient.invalidateQueries({queryKey: ["rooms"]})
             await queryClient.invalidateQueries({queryKey: ["rooms", space.id]})

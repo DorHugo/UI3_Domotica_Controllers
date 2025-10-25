@@ -1,7 +1,7 @@
 import "./Room.scss"
 import {
     Avatar,
-    CircularProgress,
+    CircularProgress, Grow,
     IconButton,
     List,
     ListItem,
@@ -9,6 +9,7 @@ import {
     ListItemText,
     ListSubheader
 } from "@mui/material";
+import {Link} from "react-router";
 import EditIcon from '@mui/icons-material/Edit';
 import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
 import {useRooms} from "../../hooks/useRooms.ts";
@@ -32,13 +33,17 @@ export function RoomList({floorId}: RoomList) {
             </ListSubheader>
         }>
             {rooms && rooms.length > 0 ? (
-                rooms.map((room) => (
+                rooms.map((room,index) => (
+                    <Grow style={{transitionDelay: `${index * 200}ms`}} in={true} timeout={1000}>
                     <ListItem
                         key={room.id}
                         secondaryAction={
+                            <Link to={`/admin/floor/${room.floorId}/room/${room.id}`}>
                             <IconButton edge="end" aria-label="edit">
                                 <EditIcon />
                             </IconButton>
+                            </Link>
+
                         }
                     >
                         <ListItemAvatar>
@@ -51,6 +56,7 @@ export function RoomList({floorId}: RoomList) {
                             secondary={`Size: ${room.height}m x ${room.width}m `}
                         />
                     </ListItem>
+                    </Grow>
                 ))
             ) : (
                 <ListItem>

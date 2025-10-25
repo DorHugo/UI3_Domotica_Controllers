@@ -2,7 +2,7 @@ import {useFloor} from "../hooks/useFloor.ts";
 import {Link, useParams} from "react-router";
 import {FloorPlan} from "../components/Floor/FloorPlan.tsx";
 import "./floorManager.scss"
-import {SpaceForm} from "../components/spaceForm/SpaceForm";
+import {SpaceForm} from "../components/Space/SpaceForm";
 import {Button, CircularProgress, Stack} from "@mui/material";
 import {TypeSpace} from "../model/TypeSpace.ts";
 import {useEffect, useState} from "react";
