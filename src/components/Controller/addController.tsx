@@ -4,6 +4,7 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import type {Controller} from "../../model/Controller.ts";
 import {controllerSchema, type ControllerSchemaValues} from "../../validation/controllerSchema.ts";
 import {useAddController} from "../../hooks/useController.ts";
+import {ControllerType} from "../../model/ControllerType.ts";
 
 
 interface controllerViewPlan {
@@ -86,8 +87,9 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                             placeholder="Type"
                             error={!!errors.type}
                             helperText={errors.type?.message}
+                            disabled
                             fullWidth
-                            {...register("type", {valueAsNumber: true})}
+                            value={ControllerType[currentValues.type]}
                         />
                     </Stack>
                     <Stack direction={"row"} spacing={2}>

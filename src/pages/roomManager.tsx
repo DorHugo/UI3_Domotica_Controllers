@@ -7,6 +7,7 @@ import {useRoom} from "../hooks/useRoom.ts";
 import {InteractiveRoomPlan} from "../components/Room/InteractiveRoomPlan.tsx";
 import {ControllerType} from "../model/ControllerType.ts";
 import {AddControllerModal} from "../components/Controller/addController.tsx";
+import {TypeButton} from "../components/Controller/Type.tsx";
 
 
 export function RoomManager() {
@@ -19,6 +20,7 @@ export function RoomManager() {
     const [modalOpen, setModalOpen] = useState(false);
     const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
 
+    const [selectedType, setSelectedType] = useState<ControllerType | null>(null);
     //TODO : Use effect kan miss weg
     useEffect(() => {
         setCurrentRoom(room!);
@@ -51,35 +53,56 @@ export function RoomManager() {
                             typeSpace={TypeSpace.room}
                             onChange={
                                 async (updatedRoom) => {
-                                    setCurrentRoom({...updatedRoom,floorId:Number(id)});
+                                    setCurrentRoom({...updatedRoom, floorId: Number(id)});
                                 }
                             }
                         />
                     )}
                 </div>
+                <TypeButton
+                    type={ControllerType.Light}
+                    selected={selectedType === ControllerType.Light}
+                    onClick={setSelectedType}
+                />
+                <TypeButton
+                    type={ControllerType.Lock}
+                    selected={selectedType === ControllerType.Lock}
+                    onClick={setSelectedType}
+                />
+                <TypeButton
+                    type={ControllerType.Audio}
+                    selected={selectedType === ControllerType.Audio}
+                    onClick={setSelectedType}
+                />
+                <TypeButton
+                    type={ControllerType.Heating}
+                    selected={selectedType === ControllerType.Heating}
+                    onClick={setSelectedType}
+                />
+
             </Stack>
             <div className="d-flex flex-column">
                 {currentRoom && (
                     <InteractiveRoomPlan room={currentRoom}
-                                         onClick={({ x, y }) => {
-                                             setClickPos({ x, y });
+                                         onClick={({x, y}) => {
+                                             setClickPos({x, y});
                                              setModalOpen(true);
                                          }}/>
                 )}
-                {modalOpen && clickPos && (
+                {modalOpen && clickPos && selectedType && (
                     <AddControllerModal
                         controller={
                             {
-                                id:NaN,
-                                name:"",
-                                upcCode:"",
-                                description:null,
-                                defaultValue:0,
-                                value:0,
-                                roomId:room.id,
-                                x:clickPos.x,
-                                y:clickPos.y,
-                                type:ControllerType.Light
+                                id: NaN,
+                                name: "",
+                                upcCode: "",
+                                description: null,
+                                defaultValue: 0,
+                                value: 0,
+                                roomId: room.id,
+                                x: clickPos.x,
+                                y: clickPos.y,
+                                type: selectedType
                             }
                         }
                         onClose={() => setModalOpen(false)}
