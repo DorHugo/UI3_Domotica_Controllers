@@ -1,5 +1,5 @@
 import {useQuery} from "@tanstack/react-query";
-import {getFloor} from "../services/dataService.tsx";
+import {getFloor} from "../services/dataService.ts";
 
 
 

@@ -63,6 +63,18 @@
       "x": 10,
       "y": 20,
       "description": "Regelt de temperatuur"
+    },
+    {
+      "id": 2,
+      "name": "Begane grond",
+      "upcCode": "13AEAE",
+      "description": "aeaeaea",
+      "defaultValue": 12,
+      "value": 23,
+      "roomId": 1,
+      "x": 86.2585220336914,
+      "y": 47.49999809265137,
+      "type": 3
     }
   ],
   "scenes": [

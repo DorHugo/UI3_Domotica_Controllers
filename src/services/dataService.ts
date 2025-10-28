@@ -2,6 +2,7 @@ import axios from "axios";
 import type {Floor} from "../model/Floor.ts";
 import type {Room} from "../model/Room.ts";
 import type {Space} from "../components/Space/SpaceForm.tsx";
+import type {Controller} from "../model/Controller.ts";
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>(`/Floors`)
@@ -33,3 +34,7 @@ export async function updateRoom(room:Room){
     return roomData
 }
 
+export async function addController(newController:Controller){
+    const {data: controller} = await axios.post<Controller>(`/Controllers`,newController)
+    return controller
+}

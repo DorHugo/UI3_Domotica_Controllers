@@ -3,15 +3,16 @@ import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import type {Controller} from "../../model/Controller.ts";
 import {controllerSchema, type ControllerSchemaValues} from "../../validation/controllerSchema.ts";
+import {useAddController} from "../../hooks/useController.ts";
 
 
 interface controllerViewPlan {
     controller: Controller
-    onClose?: () => void
+    onClose: () => void
 }
 
 const style = {
-    position: "absolute" as "absolute",
+    position: "absolute",
     top: "50%",
     left: "50%",
     transform: "translate(-50%, -50%)",
@@ -23,16 +24,26 @@ const style = {
 };
 
 export function AddControllerModal({controller, onClose}: controllerViewPlan) {
+
+    const {isPending, isError, AddController} = useAddController()
     const {
         register,
         formState: {errors},
+        watch
     } = useForm<ControllerSchemaValues>({
         resolver: zodResolver(controllerSchema),
         values: controller,
         defaultValues: controller,
         mode: "onChange"
     });
+    const currentValues = watch()
+    if (isPending) return <div>Loading...</div>
+    if (isError) return <div>Er is iets misgegaan</div>
 
+    function handleCreate(){
+        AddController(currentValues)
+        onClose()
+    }
     return (
         <Modal
             open={true}
@@ -76,7 +87,7 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                             error={!!errors.type}
                             helperText={errors.type?.message}
                             fullWidth
-                            {...register("type")}
+                            {...register("type", {valueAsNumber: true})}
                         />
                     </Stack>
                     <Stack direction={"row"} spacing={2}>
@@ -86,7 +97,7 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                             error={!!errors.defaultValue}
                             helperText={errors.defaultValue?.message}
                             fullWidth
-                            {...register("defaultValue")}
+                            {...register("defaultValue", {valueAsNumber: true})}
                         />
                         <TextField
                             label="Value"
@@ -94,7 +105,7 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                             error={!!errors.value}
                             helperText={errors.value?.message}
                             fullWidth
-                            {...register("value")}
+                            {...register("value", {valueAsNumber: true})}
                         />
 
                     </Stack>
@@ -119,7 +130,7 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                         />
                     </Stack>
                     <Stack direction="row" spacing={2} className="mt-3 justify-content-end">
-                        <Button variant="contained" color="primary">
+                        <Button variant="contained" color="primary" onClick={handleCreate}>
                             Opslaan
                         </Button>
                         <Button variant="outlined" color="secondary" onClick={onClose}>

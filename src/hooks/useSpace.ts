@@ -1,6 +1,6 @@
 import type {Space} from "../components/Space/SpaceForm.tsx";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {updateFloor, updateRoom} from "../services/dataService.tsx";
+import {updateFloor, updateRoom} from "../services/dataService.ts";
 
 export function useSaveFloor() {
     const queryClient = useQueryClient()
