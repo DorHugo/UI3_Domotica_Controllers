@@ -33,6 +33,10 @@ export async function updateRoom(room:Room){
     const {data: roomData} = await axios.put<Floor>(`/Rooms/${room.id}`,room)
     return roomData
 }
+export async function getAllControllerForRoom(roomId:number){
+    const {data: controller} = await axios.get<Controller[]>(`/Controllers?roomId=${roomId}`)
+    return controller
+}
 
 export async function addController(newController:Controller){
     const {data: controller} = await axios.post<Controller>(`/Controllers`,newController)

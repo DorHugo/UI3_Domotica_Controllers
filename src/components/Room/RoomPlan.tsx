@@ -7,19 +7,20 @@ export interface RoomPlanView {
 
 export function RoomPlan({room}: RoomPlanView) {
     return (
-
         <div
-            className="room-shape"
+            className="card text-center position-absolute"
             style={{
-                left: room.x,
-                top: room.y,
-                width: room.width,
-                height: room.height,
+                left: `${room.x}px`,
+                top: `${room.y}px`,
+                width: `${room.width}px`,
+                height: `${room.height}px`,
             }}
         >
-            <div>
-            <h2>{room.name}</h2>
-            <h4>({room.width}x{room.height})</h4>
+            <div className="card-body d-flex flex-column justify-content-center align-items-center h-100 p-2">
+                <h5 className="card-title">{room.name}</h5>
+                <p className="card-text">
+                    {room.width} x {room.height}
+                </p>
             </div>
         </div>
     );

@@ -1,6 +1,6 @@
-import {useMutation, useQueryClient} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Controller} from "../model/Controller.ts";
-import {addController} from "../services/dataService.ts";
+import {addController,getAllControllerForRoom} from "../services/dataService.ts";
 
 export function useAddController() {
     const queryClient = useQueryClient()
@@ -20,5 +20,18 @@ export function useAddController() {
         isPending,
         isError,
         AddController: mutate,
+    }
+}
+
+export function useAllControllersFromRoom(id: number) {
+    const {isLoading, isError, data: controllers} = useQuery({
+        queryKey: ['controller',id],
+        queryFn: () => getAllControllerForRoom(id)
+    })
+
+    return {
+        isLoading,
+        isError,
+        controllers,
     }
 }

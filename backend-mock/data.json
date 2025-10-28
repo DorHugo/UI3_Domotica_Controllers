@@ -24,7 +24,7 @@
       "id": 1,
       "name": "Woon",
       "height": 300,
-      "width": 150,
+      "width": 300,
       "x": 19,
       "y": 20,
       "description": "Gezellige woonkamer met uitzicht",
@@ -55,7 +55,7 @@
     {
       "id": 1,
       "name": "Thermostaat",
-      "type": "Temperature",
+      "type": 0,
       "UPCCOde": "123456789",
       "DefaultValue": 20,
       "Value": 22,
@@ -75,6 +75,18 @@
       "x": 86.2585220336914,
       "y": 47.49999809265137,
       "type": 3
+    },
+    {
+      "id": 10,
+      "name": "aeaeaeae",
+      "upcCode": "aeaeaeae",
+      "description": "eaeaeae",
+      "defaultValue": 0,
+      "value": 0,
+      "roomId": 1,
+      "x": 281.00852394104004,
+      "y": 283,
+      "type": 0
     }
   ],
   "scenes": [

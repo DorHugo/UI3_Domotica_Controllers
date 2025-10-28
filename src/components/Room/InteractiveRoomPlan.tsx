@@ -1,5 +1,7 @@
 import type {Room} from "../../model/Room.ts";
-import {Card, CardContent, Typography} from "@mui/material";
+import {useAllControllersFromRoom} from "../../hooks/useController.ts";
+import {CircularProgress} from "@mui/material";
+import {ControllerIcon} from "../Controller/Controller.tsx";
 
 interface InteractiveRoomPlanView {
     room: Room;
@@ -7,38 +9,34 @@ interface InteractiveRoomPlanView {
 }
 
 export function InteractiveRoomPlan({ room, onClick }: InteractiveRoomPlanView) {
+    const {isLoading,isError,controllers} = useAllControllersFromRoom(room.id)
+
+    if (isLoading) return <CircularProgress/>
+
+    if (isError || !controllers) return <div>Error!</div>
+
     return (
-        <Card
-            className="position-absolute shadow-sm"
-            onClick={ (event) =>{
-            const rect = event.currentTarget.getBoundingClientRect();
+        <div
+            className="card position-absolute shadow-sm d-flex justify-content-center align-items-center"
+            style={{
+                left: `${room.x}px`,
+                top: `${room.y}px`,
+                width: `${room.width}px`,
+                height: `${room.height}px`,
+                cursor: "pointer",
+            }}
+            onClick={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
                 const x = event.clientX - rect.left;
                 const y = event.clientY - rect.top;
-                onClick({ x, y });}}
-
-            sx={{
-                left: room.x,
-                top: room.y,
-                width: room.width,
-                height: room.height,
-                position: "absolute",
-                borderRadius: 2,
-                cursor: "pointer",
-                transition: "transform 0.2s, box-shadow 0.2s",
-                "&:hover": {
-                    transform: "scale(1.03)",
-                    boxShadow: 6,
-                },
+                onClick({ x, y });
             }}
         >
-            <CardContent
-                className="d-flex justify-content-center align-items-center h-100"
-                sx={{ p: 0 }}
-            >
-                <Typography variant="body1" sx={{ color: "#333", fontWeight: 500 }}>
-                    {room.name}
-                </Typography>
-            </CardContent>
-        </Card>
+            {controllers.map((controller) => (
+                <ControllerIcon type={controller.type} x={controller.x} y={controller.y} key={controller.id} />
+            ))
+        }
+        </div>
+
     );
 }
