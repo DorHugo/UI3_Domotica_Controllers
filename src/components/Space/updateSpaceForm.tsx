@@ -1,5 +1,5 @@
 import {Alert, Button, CircularProgress, Stack} from "@mui/material";
-import {useForm} from "react-hook-form"
+import { useForm} from "react-hook-form"
 import {spaceSchema, type SpaceSchemaValues} from "../../validation/spaceSchema.ts";
 import {zodResolver} from '@hookform/resolvers/zod';
 import {TypeSpace} from "../../model/TypeSpace.ts";
@@ -29,7 +29,6 @@ export function UpdateSpaceForm({space, typeSpace,onChange}: updateSpaceForm) {
     } = useForm<SpaceSchemaValues>({
         resolver: zodResolver(spaceSchema),
         values:space,
-        defaultValues: space,
         mode: "onChange"
     });
 

@@ -112,7 +112,6 @@ function RoomManager() {
                                     setCurrentRoom({
                                         ...updatedRoom,
                                         floorId: Number(id),
-                                        id: updatedRoom.id!,
                                     });
                                 }}
                             />

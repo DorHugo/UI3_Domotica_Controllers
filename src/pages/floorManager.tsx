@@ -58,7 +58,7 @@ export function FloorManager() {
                         />
                     )}
                 </div>
-                <RoomList floorId={floor.id}/>
+                <RoomList floorId={floor.id!}/>
             </Stack>
             <div className="d-flex flex-column">
                 {currentFloor && (

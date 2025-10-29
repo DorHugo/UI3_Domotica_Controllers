@@ -29,6 +29,16 @@
       "y": 201,
       "description": "Gezellige woonkamer met uitzicht",
       "floorId": 1
+    },
+    {
+      "name": "owner",
+      "height": 200,
+      "width": 200,
+      "x": 200,
+      "y": 20,
+      "description": "aeaeaea",
+      "floorId": 1,
+      "id": 2
     }
   ],
   "controllers": [

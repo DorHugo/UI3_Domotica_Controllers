@@ -22,7 +22,7 @@ export function NavBar(){
                     <Button color="inherit" component={Link} to="/admin/floors">
                         Floors
                     </Button>
-                    <Button color="inherit" component={Link} to="/rooms">
+                    <Button color="inherit" component={Link} to="/admin/rooms">
                         Rooms
                     </Button>
                     <Button color="inherit" component={Link} to="/controllers">

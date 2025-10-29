@@ -10,7 +10,7 @@ interface InteractiveRoomPlanView {
 }
 
 export function InteractiveRoomPlan({ room,disabeld, onClick }: InteractiveRoomPlanView) {
-    const {isLoading,isError,controllers} = useAllControllersFromRoom(room.id)
+    const {isLoading,isError,controllers} = useAllControllersFromRoom(room.id!)
 
     if (isLoading) return <CircularProgress/>
 

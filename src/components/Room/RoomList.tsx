@@ -62,9 +62,8 @@ function RoomList({floorId}: RoomList) {
                                     <IconButton edge="end" aria-label="edit">
                                         <EditIcon/>
                                     </IconButton>
-
                                 </Link>
-                                    <IconButton onClick={() => setRoomId(room.id)}>
+                                    <IconButton onClick={() => setRoomId(room.id!)}>
                                         <DeleteIcon/>
                                     </IconButton>
                                     <Dialog

@@ -1,5 +1,5 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {AddRoom, DeleteRoom, getRoom} from "../services/dataService.ts";
+import {AddRoom, DeleteRoom, getAllRooms, getRoom} from "../services/dataService.ts";
 import type {Room} from "../model/Room.ts";
 
 export function useRoom(id: number) {
@@ -12,6 +12,19 @@ export function useRoom(id: number) {
         isLoading,
         isError,
         room,
+    }
+}
+
+export function useAllRooms() {
+    const {isLoading, isError, data: rooms} = useQuery({
+        queryKey: ['room'],
+        queryFn: () => getAllRooms()
+    })
+
+    return {
+        isLoading,
+        isError,
+        rooms
     }
 }
 

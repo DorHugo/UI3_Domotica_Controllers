@@ -37,6 +37,10 @@ export async function getRoom(roomId:number){
     const {data: room} = await axios.get<Room>(`/Rooms/${roomId}`)
     return room
 }
+export async function getAllRooms(){
+    const {data: room} = await axios.get<Room[]>(`/Rooms`)
+    return room
+}
 export async function AddRoom(newRoom:Room){
     const {data: room} = await axios.post<Room>(`/Rooms`,newRoom)
     return room

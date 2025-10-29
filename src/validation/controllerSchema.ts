@@ -17,7 +17,7 @@ export const controllerSchema = z.object({
         .max(MAX_UPC_CODE_LENGTH, `code cant be longer then ${MAX_UPC_CODE_LENGTH}`),
     defaultValue: z.number(),
     value: z.number(),
-    roomId: z.number(),
+    roomId: z.number().optional(),
     x: z.number().positive("X has to be positive"),
     y: z.number().positive("Y has to be positive"),
     description: z.string().nullable()

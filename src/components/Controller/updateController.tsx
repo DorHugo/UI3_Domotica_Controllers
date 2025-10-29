@@ -48,7 +48,6 @@ export function UpdateControllerModal({controller, onClose}: controllerViewPlan)
 
 
     const onSubmit = (data: ControllerSchemaValues) => {
-        console.log(data)
         updateControllerMutation({...data,id:data.id!})
         onClose()
     }

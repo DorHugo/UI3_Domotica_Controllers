@@ -9,7 +9,7 @@ interface FloorPlanView {
 }
 
 export function FloorPlan({floor}: FloorPlanView) {
-    const {rooms, isLoading, isError} = useRooms(floor.id)
+    const {rooms, isLoading, isError} = useRooms(floor.id!)
 
     if (isLoading) return <CircularProgress/>
 
