@@ -7,6 +7,7 @@ import {FloorsPage} from "./pages/floorsPage.tsx";
 import {FloorManager} from "./pages/floorManager.tsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import RoomManager from "./pages/roomManager.tsx";
+import { NavBar} from "./components/Navbar/Navbar.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -14,8 +15,10 @@ axios.defaults.baseURL = "http://localhost:3001/";
 function App() {
     const queryClient = new QueryClient()
     return (
-        <QueryClientProvider client={queryClient}>
+
+            <QueryClientProvider client={queryClient}>
             <BrowserRouter>
+                <NavBar/>
                 <Routes>
                     <Route path="/loginPage" element={<InlogPage/>}></Route>
                     <Route path="/" element={<InlogPage/>}></Route>
@@ -24,7 +27,8 @@ function App() {
                     <Route path="/admin/floor/:id/room/:roomid" element={<RoomManager/>}></Route>
                 </Routes>
             </BrowserRouter>
-        </QueryClientProvider>)
+        </QueryClientProvider>
+        )
 }
 
 export default App
