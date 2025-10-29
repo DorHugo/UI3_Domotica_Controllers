@@ -1,13 +1,13 @@
 import {Link, useParams} from "react-router";
 import {useEffect, useState} from "react";
 import {Button, CircularProgress, Stack} from "@mui/material";
-import {SpaceForm} from "../components/Space/SpaceForm.tsx";
 import {TypeSpace} from "../model/TypeSpace.ts";
 import {useRoom} from "../hooks/useRoom.ts";
 import {InteractiveRoomPlan} from "../components/Room/InteractiveRoomPlan.tsx";
 import {ControllerType} from "../model/ControllerType.ts";
 import {AddControllerModal} from "../components/Controller/addController.tsx";
 import {TypeButton} from "../components/Controller/Type.tsx";
+import {UpdateSpaceForm} from "../components/Space/updateSpaceForm.tsx";
 
 
 export function RoomManager() {
@@ -48,7 +48,7 @@ export function RoomManager() {
 
                 <div className="d-flex flex-column">
                     {currentRoom && (
-                        <SpaceForm
+                        <UpdateSpaceForm
                             space={currentRoom}
                             typeSpace={TypeSpace.room}
                             onChange={

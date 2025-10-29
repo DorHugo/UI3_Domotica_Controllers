@@ -2,7 +2,7 @@
   "floors": [
     {
       "id": 1,
-      "name": "Gelijksvloer",
+      "name": "Gelijksvloe",
       "height": 450,
       "width": 650,
       "x": 1,
@@ -22,7 +22,7 @@
   "rooms": [
     {
       "id": 1,
-      "name": "Woon",
+      "name": "Woonkamer",
       "height": 300,
       "width": 300,
       "x": 19,
@@ -77,7 +77,7 @@
       "type": 3
     },
     {
-      "id": 10,
+      "id": 3,
       "name": "aeaeaeae",
       "upcCode": "aeaeaeae",
       "description": "eaeaeae",
@@ -87,6 +87,18 @@
       "x": 281.00852394104004,
       "y": 283,
       "type": 0
+    },
+    {
+      "id": 4,
+      "name": "Waaaaaaaaarm",
+      "upcCode": "69420TypeShit",
+      "description": "Het is heel warm",
+      "defaultValue": 100,
+      "value": 1,
+      "roomId": 1,
+      "x": 128.00852394104004,
+      "y": 292,
+      "type": 1
     }
   ],
   "scenes": [

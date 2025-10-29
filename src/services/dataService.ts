@@ -1,8 +1,8 @@
 import axios from "axios";
 import type {Floor} from "../model/Floor.ts";
 import type {Room} from "../model/Room.ts";
-import type {Space} from "../components/Space/SpaceForm.tsx";
 import type {Controller} from "../model/Controller.ts";
+import type {Space} from "../model/Space.ts";
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>(`/Floors`)
@@ -19,6 +19,11 @@ export async function updateFloor(space:Space){
     return floor
 }
 
+export async function AddFloor(newFloor:Floor){
+    const {data: floor} = await axios.post<Floor>(`/Floors/`,newFloor)
+    return floor
+}
+
 export async function getRoomsFromFloor(floorId:number){
     const {data: rooms} = await axios.get<Room[]>(`/Rooms?floorId=${floorId}`)
     return rooms
@@ -28,7 +33,10 @@ export async function getRoom(roomId:number){
     const {data: room} = await axios.get<Room>(`/Rooms/${roomId}`)
     return room
 }
-
+export async function AddRoom(newRoom:Room){
+    const {data: room} = await axios.post<Room>(`/Rooms`,newRoom)
+    return room
+}
 export async function updateRoom(room:Room){
     const {data: roomData} = await axios.put<Floor>(`/Rooms/${room.id}`,room)
     return roomData

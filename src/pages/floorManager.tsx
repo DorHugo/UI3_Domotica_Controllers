@@ -2,7 +2,7 @@ import {useFloor} from "../hooks/useFloor.ts";
 import {Link, useParams} from "react-router";
 import {FloorPlan} from "../components/Floor/FloorPlan.tsx";
 import "./floorManager.scss"
-import {SpaceForm} from "../components/Space/SpaceForm";
+import {UpdateSpaceForm} from "../components/Space/updateSpaceForm.tsx";
 import {Button, CircularProgress, Stack} from "@mui/material";
 import {TypeSpace} from "../model/TypeSpace.ts";
 import {useEffect, useState} from "react";
@@ -40,12 +40,12 @@ export function FloorManager() {
 
                 <div className="d-flex flex-column">
                     {currentFloor && (
-                        <SpaceForm
+                        <UpdateSpaceForm
                             space={currentFloor}
                             typeSpace={TypeSpace.floor}
                             onChange={
                                 async (updatedFloor) => {
-                                    setCurrentFloor(updatedFloor)
+                                    setCurrentFloor({...updatedFloor,id: updatedFloor.id!});
                                 }
                             }
                         />

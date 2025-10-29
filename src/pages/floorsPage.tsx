@@ -4,11 +4,18 @@ import {useState} from "react";
 import "../components/Floor/Floor.scss"
 import {Link} from "react-router-dom";
 import {CircularProgress} from "@mui/material";
+import {TypeSpace} from "../model/TypeSpace.ts";
+import {AddSpaceForm} from "../components/Space/AddSpaceFrom.tsx";
+import {addFloorToSelect} from "../components/Floor/addFloor.ts";
 
 
 export function FloorsPage() {
     const {floors, isLoading, isError} = useFloors();
     const [selectedFloorId, setSelectedFloorId] = useState<number | null>(null);
+
+
+    const [openAddModal, setOpenAddModal] = useState(false);
+
 
     if (isLoading) return <CircularProgress/>
 
@@ -21,7 +28,7 @@ export function FloorsPage() {
             <div className="controls-bar">
                 <select
                     name="floors"
-                    id="floors"
+                    id="FloorSelectElement"
                     className="floor-select"
                     onChange={(e) => setSelectedFloorId(Number(e.target.value))}
                 >
@@ -41,7 +48,18 @@ export function FloorsPage() {
                     ) : <button className="floor-action-button" disabled title="Select a floor first">
                         Edit Floor
                     </button>}
-                    <input type="button" value="Add new Floor" className="floor-action-button add-new"/>
+                    <input type="button" value="Add new Floor" className="floor-action-button add-new"
+                           onClick={() => setOpenAddModal(true)}
+                    />
+                    <AddSpaceForm
+                        open={openAddModal}
+                        onClose={() => setOpenAddModal(false)}
+                        typeSpace={TypeSpace.floor}
+                        onChange={(newFloor) => {
+                            addFloorToSelect({...newFloor,id:newFloor.id!});
+                            setOpenAddModal(false);
+                        }}
+                    />
                 </div>
             </div>
             <div className="floor-plan-wrapper">
