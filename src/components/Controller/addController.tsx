@@ -26,6 +26,7 @@ const style = {
 
 export function AddControllerModal({controller, onClose}: controllerViewPlan) {
 
+    //TODO values en default values weg doen later
     const {isPending, isError, AddController} = useAddController()
     const {
         register,

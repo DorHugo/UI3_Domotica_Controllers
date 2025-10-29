@@ -10,7 +10,7 @@ import {addFloorToSelect} from "../components/Floor/addFloor.ts";
 import {useDeleteFloor} from "../hooks/useFloor.ts";
 import {removeFloorFromSelect} from "./Floor.ts";
 
-
+//TODO TOEVOEGEN AN DINGEN AAN EEN SELECT WERKT NIET NA ADD FLOOR TE DOEN
 export function FloorsPage() {
     const {floors, isLoading, isError} = useFloors();
     const [selectedFloorId, setSelectedFloorId] = useState<number | null>(null);

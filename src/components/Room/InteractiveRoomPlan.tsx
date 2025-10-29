@@ -19,8 +19,6 @@ export function InteractiveRoomPlan({ room, onClick }: InteractiveRoomPlanView) 
         <div
             className="card position-absolute shadow-sm d-flex justify-content-center align-items-center"
             style={{
-                left: `${room.x}px`,
-                top: `${room.y}px`,
                 width: `${room.width}px`,
                 height: `${room.height}px`,
                 cursor: "pointer",
