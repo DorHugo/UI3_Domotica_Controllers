@@ -38,10 +38,10 @@ export function AddSpaceForm({typeSpace,onClose,open,onChange}: addSpaceForm) {
 
     const onSubmit = async (data: SpaceSchemaValues) => {
         if (typeSpace === TypeSpace.floor) {
-            const newFloor = await AddFloor({...data,id:NaN})
+            const newFloor = await AddFloor(data)
             onChange?.(newFloor);
         } else {
-            const newRoom = await AddRoom({...data,floorId:Number(id),id:NaN});
+            const newRoom = await AddRoom({...data,floorId:Number(id)});
             onChange?.(newRoom);
         }
         reset();

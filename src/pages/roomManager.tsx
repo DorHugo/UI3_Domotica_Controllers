@@ -10,8 +10,10 @@ import {UpdateSpaceForm} from "../components/Space/updateSpaceForm.tsx";
 import {Box, Button, CircularProgress, Stack, Tab, Typography} from "@mui/material"
 import {TabContext, TabList, TabPanel} from "@mui/lab";
 import {ControllersList} from "../components/Controller/controllerList.tsx";
+import {useAllControllersFromRoom} from "../hooks/useController.ts";
 
-export function RoomManager() {
+
+function RoomManager() {
     const {roomid} = useParams<{ roomid: string }>()
     const {id} = useParams<{ id: string }>()
 
@@ -22,20 +24,27 @@ export function RoomManager() {
     const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
 
     const [selectedType, setSelectedType] = useState<ControllerType | null>(null);
-
-
     const [value, setValue] = useState('1');
+    //TODO : Use effect kan miss weg
+    useEffect(() => {
+        setCurrentRoom(room!);
+    }, [room]);
+    //TODO  miss andere manier?
+    const {isLoading,isError,controllers} = useAllControllersFromRoom(Number(roomid))
+
+    if (isLoading) {
+        return true
+    }
+
+    if (isError || !controllers) {
+        return true
+    }
+
 
     const handleChange = (event: SyntheticEvent, newValue: string) => {
         event.preventDefault()
         setValue(newValue);
     };
-
-
-    //TODO : Use effect kan miss weg
-    useEffect(() => {
-        setCurrentRoom(room!);
-    }, [room]);
 
     if (roomLoading)
         return <CircularProgress/>
@@ -51,15 +60,12 @@ export function RoomManager() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                backgroundColor: "#f5f5f5", // subtiele achtergrond
+                backgroundColor: "#f5f5f5"
             }}
         >
-            {/* Titel bovenaan */}
             <Typography variant="h4" fontWeight="bold" gutterBottom textAlign="center">
-                ROOM: {currentRoom?.name || "Loading..."}
+               {currentRoom?.name || "Loading..."}
             </Typography>
-
-            {/* Hoofdcontainer: links/rechts */}
             <Box
                 sx={{
                     display: "flex",
@@ -67,11 +73,10 @@ export function RoomManager() {
                     gap: 4,
                     alignItems: "flex-start",
                     width: "100%",
-                    maxWidth: "1100px", // smaller dan full width zodat het iets naar links komt
-                    justifyContent: "flex-start", // links uitlijnen
+                    maxWidth: "1100px",
+                    justifyContent: "flex-start",
                 }}
             >
-                {/* Linkerkant */}
                 <Box
                     sx={{
                         flex: { xs: "1 1 100%", md: "0 0 25%" },
@@ -113,32 +118,8 @@ export function RoomManager() {
                             />
                         )}
                     </Box>
-
-                    <Stack direction="row" spacing={2} flexWrap="wrap" justifyContent="center">
-                        <TypeButton
-                            type={ControllerType.Light}
-                            selected={selectedType === ControllerType.Light}
-                            onClick={setSelectedType}
-                        />
-                        <TypeButton
-                            type={ControllerType.Lock}
-                            selected={selectedType === ControllerType.Lock}
-                            onClick={setSelectedType}
-                        />
-                        <TypeButton
-                            type={ControllerType.Audio}
-                            selected={selectedType === ControllerType.Audio}
-                            onClick={setSelectedType}
-                        />
-                        <TypeButton
-                            type={ControllerType.Heating}
-                            selected={selectedType === ControllerType.Heating}
-                            onClick={setSelectedType}
-                        />
-                    </Stack>
                 </Box>
 
-                {/* Rechterkant: Tabs */}
                 <Box
                     sx={{
                         flex: { xs: "1 1 100%", md: "0 0 65%" },
@@ -166,9 +147,36 @@ export function RoomManager() {
                                 alignItems: "center",
                                 backgroundColor: "#e0e0e0",
                                 minHeight: "400px",
-                                p: 2, // padding rondom
+                                p: 2
                             }}
                         >
+                            <Stack spacing={2} flexWrap="wrap" justifyContent="center">
+                            <Stack direction="row" spacing={2} flexWrap="wrap" justifyContent="center">
+                                <TypeButton
+                                    type={ControllerType.Light}
+                                    selected={selectedType === ControllerType.Light}
+                                    disabeld={false}
+                                    onClick={setSelectedType}
+                                />
+                                <TypeButton
+                                    type={ControllerType.Lock}
+                                    disabeld={false}
+                                    selected={selectedType === ControllerType.Lock}
+                                    onClick={setSelectedType}
+                                />
+                                <TypeButton
+                                    type={ControllerType.Audio}
+                                    disabeld={controllers.some(c => c.type === ControllerType.Audio)}
+                                    selected={selectedType === ControllerType.Audio}
+                                    onClick={setSelectedType}
+                                />
+                                <TypeButton
+                                    type={ControllerType.Heating}
+                                    selected={selectedType === ControllerType.Heating}
+                                    disabeld={controllers.some(c => c.type === ControllerType.Heating)}
+                                    onClick={setSelectedType}
+                                />
+                            </Stack>
                             {currentRoom && (
                                 <Box
                                     sx={{
@@ -186,13 +194,16 @@ export function RoomManager() {
                                 >
                                     <InteractiveRoomPlan
                                         room={currentRoom}
+                                        disabeld={selectedType ==null}
                                         onClick={({ x, y }) => {
                                             setClickPos({ x, y });
                                             setModalOpen(true);
                                         }}
                                     />
                                 </Box>
+
                             )}
+                            </Stack>
                         </TabPanel>
 
                         {/* Tab 2 */}
@@ -205,7 +216,7 @@ export function RoomManager() {
                                 flexDirection: "column",
                             }}
                         >
-                            <ControllersList roomId={room.id}/>
+                            <ControllersList roomId={room.id!}/>
                         </TabPanel>
                     </TabContext>
                 </Box>
@@ -215,7 +226,6 @@ export function RoomManager() {
             {modalOpen && clickPos && selectedType !== null && selectedType !== undefined && (
                 <AddControllerModal
                     controller={{
-                        id: NaN,
                         name: "",
                         upcCode: "",
                         description: null,
@@ -233,6 +243,8 @@ export function RoomManager() {
 
     )
 }
+
+export default RoomManager
 
 
 

@@ -1,7 +1,12 @@
 export interface Scene {
-    id:number;
+    id?:number;
     name: string;
-    controlIds: number[];
+    controllerValue: ControllerValue[];
     image: string | null;
     description: string | null;
+}
+
+export interface ControllerValue {
+    id:number;
+    value:number;
 }

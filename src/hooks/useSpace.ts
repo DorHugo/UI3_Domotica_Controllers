@@ -19,7 +19,7 @@ export function useSaveRoom() {
     const queryClient = useQueryClient()
 
     const {mutate: updateRoomMutation, isPending, isError, error} = useMutation({
-        mutationFn: ({ space, floorId }: { space: Space; floorId: number }) => updateRoom({...space,floorId:floorId,id:space.id!}),
+        mutationFn: ({ space, floorId }: { space: Space; floorId: number }) => updateRoom({...space,floorId:floorId}),
         onSuccess: async (space: Space) => {
             await queryClient.invalidateQueries({queryKey: ["rooms"]})
             await queryClient.invalidateQueries({queryKey: ["rooms", space.id]})

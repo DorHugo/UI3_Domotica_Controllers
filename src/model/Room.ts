@@ -1,6 +1,6 @@
 
 export interface Room {
-    id: number;
+    id?: number;
     name: string;
     floorId: number;
     width:number;

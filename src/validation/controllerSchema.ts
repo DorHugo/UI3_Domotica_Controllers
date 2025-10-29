@@ -7,7 +7,7 @@ const MAX_UPC_CODE_LENGTH = 13;
 const MIN_UPC_CODE_LENGTH = 1;
 
 export const controllerSchema = z.object({
-    id: z.nan(),
+    id: z.number().optional(),
     name: z.string()
         .min(MIN_NAME_LENGTH, `Name of a controller has to be at least ${MIN_NAME_LENGTH} characters long.`)
         .max(MAX_NAME_LENGTH, `Name cant be longer then ${MAX_NAME_LENGTH} characters`),

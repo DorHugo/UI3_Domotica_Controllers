@@ -6,7 +6,7 @@ import {InlogPage} from "./pages/LogIn.tsx";
 import {FloorsPage} from "./pages/floorsPage.tsx";
 import {FloorManager} from "./pages/floorManager.tsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import {RoomManager} from "./pages/roomManager.tsx";
+import RoomManager from "./pages/roomManager.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";

@@ -63,3 +63,7 @@ export async function DeleteController(controllerId:number){
     const {data: deletedController} = await axios.delete<Controller>(`/Controllers/${controllerId}`)
     return deletedController
 }
+export async function updateController(controller:Controller){
+    const {data: controllerData} = await axios.put<Controller>(`/Controllers/${controller.id}`,controller)
+    return controllerData
+}

@@ -5,10 +5,11 @@ import {ControllerIcon} from "../Controller/Controller.tsx";
 
 interface InteractiveRoomPlanView {
     room: Room;
+    disabeld:boolean;
     onClick: (coords: { x: number; y: number }) => void;
 }
 
-export function InteractiveRoomPlan({ room, onClick }: InteractiveRoomPlanView) {
+export function InteractiveRoomPlan({ room,disabeld, onClick }: InteractiveRoomPlanView) {
     const {isLoading,isError,controllers} = useAllControllersFromRoom(room.id)
 
     if (isLoading) return <CircularProgress/>
@@ -24,10 +25,12 @@ export function InteractiveRoomPlan({ room, onClick }: InteractiveRoomPlanView) 
                 cursor: "pointer",
             }}
             onClick={(event) => {
-                const rect = event.currentTarget.getBoundingClientRect();
-                const x = event.clientX - rect.left;
-                const y = event.clientY - rect.top;
-                onClick({ x, y });
+                if(!disabeld) {
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
+                    onClick({x, y});
+                }
             }}
         >
             {controllers.map((controller) => (
