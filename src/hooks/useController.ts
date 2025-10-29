@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Controller} from "../model/Controller.ts";
-import {addController,getAllControllerForRoom} from "../services/dataService.ts";
+import {addController, DeleteController, getAllControllerForRoom} from "../services/dataService.ts";
 
 export function useAddController() {
     const queryClient = useQueryClient()
@@ -33,5 +33,25 @@ export function useAllControllersFromRoom(id: number) {
         isLoading,
         isError,
         controllers,
+    }
+}
+export function useDeleteController() {
+    const queryClient = useQueryClient()
+    const {
+        mutate,
+        isPending,
+        isError,
+    } = useMutation(
+        {
+            mutationFn: (controllerId: number) => {
+                return DeleteController(controllerId)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['Controller']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        DeleteController:mutate,
     }
 }

@@ -1,5 +1,5 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {AddRoom, getRoom} from "../services/dataService.ts";
+import {AddRoom, DeleteRoom, getRoom} from "../services/dataService.ts";
 import type {Room} from "../model/Room.ts";
 
 export function useRoom(id: number) {
@@ -33,5 +33,27 @@ export function useAddRoom() {
         isPending,
         isError,
         AddRoom: mutateAsync,
+    }
+}
+
+
+export function useDeleteRoom() {
+    const queryClient = useQueryClient()
+    const {
+        mutate,
+        isPending,
+        isError,
+    } = useMutation(
+        {
+            mutationFn: (roomid: number) => {
+                return DeleteRoom(roomid)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['Room']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        DeleteRoom:mutate,
     }
 }

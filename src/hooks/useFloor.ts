@@ -1,7 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getFloor} from "../services/dataService.ts";
+import {AddFloor, deleteFloor, getFloor} from "../services/dataService.ts";
 import type {Floor} from "../model/Floor.ts";
-import {AddFloor} from "../services/dataService.ts"
 
 
 export function useFloor(id: number) {
@@ -38,3 +37,23 @@ export function useAddFloor() {
     }
 }
 
+export function useDeleteFloor() {
+    const queryClient = useQueryClient()
+    const {
+        mutate,
+        isPending,
+        isError,
+    } = useMutation(
+        {
+            mutationFn: (floorId: number) => {
+                return deleteFloor(floorId)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['Floor']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        DeleteFloor:mutate,
+    }
+}

@@ -3,19 +3,37 @@ import {FloorPlan} from "../components/Floor/FloorPlan.tsx";
 import {useState} from "react";
 import "../components/Floor/Floor.scss"
 import {Link} from "react-router-dom";
-import {CircularProgress} from "@mui/material";
+import {Button, CircularProgress, Dialog, DialogActions, DialogTitle} from "@mui/material";
 import {TypeSpace} from "../model/TypeSpace.ts";
 import {AddSpaceForm} from "../components/Space/AddSpaceFrom.tsx";
 import {addFloorToSelect} from "../components/Floor/addFloor.ts";
+import {useDeleteFloor} from "../hooks/useFloor.ts";
+import {removeFloorFromSelect} from "./Floor.ts";
 
 
 export function FloorsPage() {
     const {floors, isLoading, isError} = useFloors();
     const [selectedFloorId, setSelectedFloorId] = useState<number | null>(null);
+    const {isError:DeletingError,isPending:DeletingPending,DeleteFloor} = useDeleteFloor();
 
 
     const [openAddModal, setOpenAddModal] = useState(false);
+    const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
+    const handleDeleteFloor = () => {
+        if(selectedFloorId) {
+            DeleteFloor(selectedFloorId)
+            removeFloorFromSelect(selectedFloorId)
+        }
+        //TODO veranderen
+        if(DeletingError)
+            console.log("Deleting room")
+        if(DeletingPending)
+            console.log("Deleting pending room")
+
+        setOpenDeleteModal(false)
+        setSelectedFloorId(null)
+    }
 
     if (isLoading) return <CircularProgress/>
 
@@ -34,7 +52,7 @@ export function FloorsPage() {
                 >
                     <option value="">Choose a floor</option>
                     {floors.map((floor) => (
-                        <option key={floor.id} value={floor.id}>
+                        <option key={floor.id} id={floor.id+""} value={floor.id}>
                             {floor.name}
                         </option>
                     ))}
@@ -50,6 +68,9 @@ export function FloorsPage() {
                     </button>}
                     <input type="button" value="Add new Floor" className="floor-action-button add-new"
                            onClick={() => setOpenAddModal(true)}
+                    />
+                    <input type="button" value="DeleteFloor" className="floor-action-button add-new"
+                           onClick={() => setOpenDeleteModal(true)} disabled={!selectedFloor}
                     />
                     <AddSpaceForm
                         open={openAddModal}
@@ -71,6 +92,18 @@ export function FloorsPage() {
                     <div className="no-floor-selected">No floor selected</div>
                 )}
             </div>
+            <Dialog
+                open={openDeleteModal}
+                keepMounted
+                onClose={() => setOpenDeleteModal(false)}
+                aria-describedby="alert-dialog-slide-description"
+            >
+                <DialogTitle>{"Are you sure you want to delete the room"}</DialogTitle>
+                <DialogActions>
+                    <Button onClick={() => setOpenDeleteModal(false)}>Disagree</Button>
+                    <Button onClick={handleDeleteFloor}>Agree</Button>
+                </DialogActions>
+            </Dialog>
         </div>
     )
 }

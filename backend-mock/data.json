@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Gelijksvloe",
-      "height": 450,
+      "height": 550,
       "width": 650,
       "x": 1,
       "y": 1,
@@ -29,26 +29,6 @@
       "y": 20,
       "description": "Gezellige woonkamer met uitzicht",
       "floorId": 1
-    },
-    {
-      "id": 2,
-      "name": "keuken",
-      "floorId": 1,
-      "width": 175,
-      "height": 175,
-      "x": 330,
-      "y": 20,
-      "description": "Gezellige woonkamer met uitzicht"
-    },
-    {
-      "id": 3,
-      "name": "toilet",
-      "floorId": 1,
-      "width": 100,
-      "height": 100,
-      "x": 405,
-      "y": 200,
-      "description": "Gezellige woonkamer met uitzicht"
     }
   ],
   "controllers": [

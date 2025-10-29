@@ -23,6 +23,10 @@ export async function AddFloor(newFloor:Floor){
     const {data: floor} = await axios.post<Floor>(`/Floors/`,newFloor)
     return floor
 }
+export async function deleteFloor(floorId:number){
+    const {data: deletedFloor} = await axios.delete<Floor>(`/Floors/${floorId}`)
+    return deletedFloor
+}
 
 export async function getRoomsFromFloor(floorId:number){
     const {data: rooms} = await axios.get<Room[]>(`/Rooms?floorId=${floorId}`)
@@ -38,9 +42,14 @@ export async function AddRoom(newRoom:Room){
     return room
 }
 export async function updateRoom(room:Room){
-    const {data: roomData} = await axios.put<Floor>(`/Rooms/${room.id}`,room)
+    const {data: roomData} = await axios.put<Room>(`/Rooms/${room.id}`,room)
     return roomData
 }
+export async function DeleteRoom(roomId:number){
+    const {data: deletedRoom} = await axios.delete<Room>(`/Rooms/${roomId}`)
+    return deletedRoom
+}
+
 export async function getAllControllerForRoom(roomId:number){
     const {data: controller} = await axios.get<Controller[]>(`/Controllers?roomId=${roomId}`)
     return controller
@@ -49,4 +58,8 @@ export async function getAllControllerForRoom(roomId:number){
 export async function addController(newController:Controller){
     const {data: controller} = await axios.post<Controller>(`/Controllers`,newController)
     return controller
+}
+export async function DeleteController(controllerId:number){
+    const {data: deletedController} = await axios.delete<Controller>(`/Controllers/${controllerId}`)
+    return deletedController
 }
