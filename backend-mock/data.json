@@ -34,51 +34,27 @@
   "controllers": [
     {
       "id": 1,
-      "name": "Thermostaat",
-      "type": 0,
-      "UPCCOde": "123456789",
-      "DefaultValue": 20,
-      "Value": 22,
+      "name": "eaeaea",
+      "upcCode": "eaeae",
+      "description": null,
+      "defaultValue": 0,
+      "value": 1000,
       "roomId": 1,
-      "x": 10,
-      "y": 20,
-      "description": "Regelt de temperatuur"
+      "x": 148.8011474609375,
+      "y": 162.3267059326172,
+      "type": 2
     },
     {
       "id": 2,
       "name": "Begane grond",
-      "upcCode": "13AEAE",
-      "description": "aeaeaea",
-      "defaultValue": 12,
-      "value": 23,
-      "roomId": 1,
-      "x": 86.2585220336914,
-      "y": 47.49999809265137,
-      "type": 3
-    },
-    {
-      "id": 3,
-      "name": "aeaeaeae",
-      "upcCode": "aeaeaeae",
-      "description": "eaeaeae",
+      "type": 0,
+      "upcCode": "eaeaeaea",
       "defaultValue": 0,
-      "value": 0,
-      "roomId": 1,
-      "x": 281.00852394104004,
-      "y": 283,
-      "type": 0
-    },
-    {
-      "id": 4,
-      "name": "Waaaaaaaaarm",
-      "upcCode": "69420TypeShit",
-      "description": "Het is heel warm",
-      "defaultValue": 100,
       "value": 1,
       "roomId": 1,
-      "x": 128.00852394104004,
-      "y": 292,
-      "type": 1
+      "x": 47.8011474609375,
+      "y": 53.32670593261719,
+      "description": ""
     }
   ],
   "scenes": [

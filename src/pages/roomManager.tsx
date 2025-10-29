@@ -9,6 +9,7 @@ import {TypeButton} from "../components/Controller/Type.tsx";
 import {UpdateSpaceForm} from "../components/Space/updateSpaceForm.tsx";
 import {Box, Button, CircularProgress, Stack, Tab, Typography} from "@mui/material"
 import {TabContext, TabList, TabPanel} from "@mui/lab";
+import {ControllersList} from "../components/Controller/controllerList.tsx";
 
 export function RoomManager() {
     const {roomid} = useParams<{ roomid: string }>()
@@ -73,7 +74,7 @@ export function RoomManager() {
                 {/* Linkerkant */}
                 <Box
                     sx={{
-                        flex: { xs: "1 1 100%", md: "0 0 38%" },
+                        flex: { xs: "1 1 100%", md: "0 0 25%" },
                         display: "flex",
                         flexDirection: "column",
                         gap: 3,
@@ -140,7 +141,7 @@ export function RoomManager() {
                 {/* Rechterkant: Tabs */}
                 <Box
                     sx={{
-                        flex: { xs: "1 1 100%", md: "0 0 58%" }, // rechter tab breder
+                        flex: { xs: "1 1 100%", md: "0 0 65%" },
                         p: 3,
                         border: "1px solid #ddd",
                         borderRadius: 2,
@@ -198,20 +199,20 @@ export function RoomManager() {
                         <TabPanel
                             value="2"
                             sx={{
+                                p: 0,
+                                minHeight: "400px",
                                 display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                minHeight: "200px",
+                                flexDirection: "column",
                             }}
                         >
-                            Controller List
+                            <ControllersList roomId={room.id}/>
                         </TabPanel>
                     </TabContext>
                 </Box>
             </Box>
 
             {/* Modal */}
-            {modalOpen && clickPos && selectedType && (
+            {modalOpen && clickPos && selectedType !== null && selectedType !== undefined && (
                 <AddControllerModal
                     controller={{
                         id: NaN,

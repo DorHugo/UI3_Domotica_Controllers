@@ -26,26 +26,29 @@ const style = {
 
 export function AddControllerModal({controller, onClose}: controllerViewPlan) {
 
-    //TODO values en default values weg doen later
+
     const {isPending, isError, AddController} = useAddController()
     const {
         register,
         formState: {errors},
-        watch
+        handleSubmit,
+        watch,
     } = useForm<ControllerSchemaValues>({
         resolver: zodResolver(controllerSchema),
         values: controller,
         defaultValues: controller,
         mode: "onChange"
     });
+
     const currentValues = watch()
     if (isPending) return <div>Loading...</div>
     if (isError) return <div>Er is iets misgegaan</div>
 
-    function handleCreate(){
-        AddController(currentValues)
+    const onSubmit = (data: ControllerSchemaValues) => {
+        AddController(data)
         onClose()
     }
+
     return (
         <Modal
             open={true}
@@ -53,7 +56,8 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
         >
-            <Box sx={style}>
+            <Box component="form"
+                 sx={style}  onSubmit={handleSubmit(onSubmit)}>
                 <Typography variant="h5" className="mb-3 text-center">
                     Kamer / Controller Details
                 </Typography>
@@ -108,7 +112,9 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                             error={!!errors.value}
                             helperText={errors.value?.message}
                             fullWidth
-                            {...register("value", {valueAsNumber: true})}
+                            {...register("value", {
+                                valueAsNumber: true
+                            })}
                         />
 
                     </Stack>
@@ -133,7 +139,7 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
                         />
                     </Stack>
                     <Stack direction="row" spacing={2} className="mt-3 justify-content-end">
-                        <Button variant="contained" color="primary" onClick={handleCreate}>
+                        <Button variant="contained" color="primary" type="submit">
                             Opslaan
                         </Button>
                         <Button variant="outlined" color="secondary" onClick={onClose}>
