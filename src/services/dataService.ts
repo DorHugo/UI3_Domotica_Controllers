@@ -3,6 +3,7 @@ import type {Floor} from "../model/Floor.ts";
 import type {Room} from "../model/Room.ts";
 import type {Controller} from "../model/Controller.ts";
 import type {Space} from "../model/Space.ts";
+import type {Scene} from "../model/Scene.ts";
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>(`/Floors`)
@@ -63,6 +64,16 @@ export async function getAllController(){
     return controller
 }
 
+export async function getControllersByIds(ids: number[]) {
+    const { data } = await axios.get<Controller[]>(`/Controllers`, {
+        params: { id: ids },
+        paramsSerializer: params => {
+            return params.id.map((i: number) => `id=${i}`).join('&');
+        },
+    });
+    return data;
+}
+
 export async function addController(newController:Controller){
     const {data: controller} = await axios.post<Controller>(`/Controllers`,newController)
     return controller
@@ -74,4 +85,9 @@ export async function DeleteController(controllerId:number){
 export async function updateController(controller:Controller){
     const {data: controllerData} = await axios.put<Controller>(`/Controllers/${controller.id}`,controller)
     return controllerData
+}
+
+export async function getAllScenes(){
+    const {data: scenes} = await axios.get<Scene[]>(`/Scenes`)
+    return scenes
 }

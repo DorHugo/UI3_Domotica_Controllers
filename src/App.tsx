@@ -10,6 +10,7 @@ import RoomManager from "./pages/roomManager.tsx";
 import { NavBar} from "./components/Navigation/Navbar.tsx";
 import {RoomsPage} from "./pages/RoomsPage.tsx";
 import {ControllersPage} from "./pages/controllersPage.tsx";
+import {ScenesPage} from "./pages/ScenesPage.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -26,6 +27,7 @@ function App() {
                     <Route path="/" element={<InlogPage/>}></Route>
                     <Route path="/admin/floors" element={<FloorsPage/>}></Route>
                     <Route path="/admin/rooms" element={<RoomsPage/>}></Route>
+                    <Route path="/admin/scenes" element={<ScenesPage/>}></Route>
                     <Route path="/admin/controllers" element={<ControllersPage/>}></Route>
                     <Route path="/admin/floor/:id" element={<FloorManager/>}></Route>
                     <Route path="/admin/floor/:id/room/:roomid" element={<RoomManager/>}></Route>

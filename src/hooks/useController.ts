@@ -4,7 +4,7 @@ import {
     addController,
     DeleteController,
     getAllController,
-    getAllControllerForRoom,
+    getAllControllerForRoom, getControllersByIds,
     updateController
 } from "../services/dataService.ts";
 
@@ -53,6 +53,23 @@ export function useAllControllers() {
         controllers,
     }
 }
+
+export function useRangeControllers(ids:number[]) {
+    const enabled = ids.length > 0;
+    console.log(ids)
+    const {isLoading, isError, data: controllers} = useQuery({
+        queryKey: ['controller',ids],
+        queryFn: () => getControllersByIds(ids),
+        enabled
+    })
+
+    return {
+        isLoading,
+        isError,
+        controllers,
+    }
+}
+
 export function useDeleteController() {
     const queryClient = useQueryClient()
     const {
