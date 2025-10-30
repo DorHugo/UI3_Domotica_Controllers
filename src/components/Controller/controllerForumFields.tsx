@@ -2,6 +2,7 @@ import {Stack, TextField} from "@mui/material";
 import type {FieldErrors, UseFormRegister, UseFormWatch} from "react-hook-form";
 import type {ControllerSchemaValues} from "../../validation/controllerSchema.ts";
 import {ControllerType} from "../../model/ControllerType.ts";
+import {getDaultValueFromType} from "./controller.ts";
 
 interface ControllerFormFieldsProps {
     register: UseFormRegister<ControllerSchemaValues>;
@@ -12,6 +13,7 @@ interface ControllerFormFieldsProps {
 
 export function ControllerFormFields({register, watch, errors}: ControllerFormFieldsProps) {
     const type = watch("type")
+    const defaultValue = getDaultValueFromType(type)
     return (<>
         <TextField
             label="Naam"
@@ -48,8 +50,9 @@ export function ControllerFormFields({register, watch, errors}: ControllerFormFi
             placeholder="Default Value"
             error={!!errors.defaultValue}
             helperText={errors.defaultValue?.message}
+            disabled
             fullWidth
-            {...register("defaultValue", {valueAsNumber: true})} />
+            value={defaultValue} />
         <TextField
             label="Value"
             placeholder="Value"

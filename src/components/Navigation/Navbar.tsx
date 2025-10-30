@@ -25,7 +25,7 @@ export function NavBar(){
                     <Button color="inherit" component={Link} to="/admin/rooms">
                         Rooms
                     </Button>
-                    <Button color="inherit" component={Link} to="/controllers">
+                    <Button color="inherit" component={Link} to="/admin/controllers">
                         Controllers
                     </Button>
                     <Button color="inherit" component={Link} to="/scenes">

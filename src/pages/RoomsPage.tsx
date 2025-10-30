@@ -7,10 +7,10 @@ export function RoomsPage() {
     const { isError, isLoading, rooms } = useAllRooms();
 
     if (isLoading) return <CircularProgress />;
-    if (isError) return <Typography color="error">Error loading rooms!</Typography>;
+    if (isError || !rooms) return <Typography color="error">Error loading rooms!</Typography>;
+    const roomList = Array.isArray(rooms) ? rooms : [];
 
-    const roomsArray = Array.isArray(rooms) ? rooms : [];
-    if (roomsArray.length === 0) return <Typography>No rooms available</Typography>;
+    if (roomList.length === 0) return <Typography>No rooms available</Typography>;
 
     return (
         <div
@@ -21,7 +21,7 @@ export function RoomsPage() {
                 padding: "16px"
             }}
         >
-            {roomsArray.map((room: Room) => (
+            {roomList.map((room: Room) => (
                 <RoomCard key={room.id} room={room} />
             ))}
         </div>

@@ -58,6 +58,10 @@ export async function getAllControllerForRoom(roomId:number){
     const {data: controller} = await axios.get<Controller[]>(`/Controllers?roomId=${roomId}`)
     return controller
 }
+export async function getAllController(){
+    const {data: controller} = await axios.get<Controller[]>(`/Controllers`)
+    return controller
+}
 
 export async function addController(newController:Controller){
     const {data: controller} = await axios.post<Controller>(`/Controllers`,newController)
