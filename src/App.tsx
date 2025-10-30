@@ -11,6 +11,7 @@ import { NavBar} from "./components/Navigation/Navbar.tsx";
 import {RoomsPage} from "./pages/RoomsPage.tsx";
 import {ControllersPage} from "./pages/controllersPage.tsx";
 import {ScenesPage} from "./pages/ScenesPage.tsx";
+import {AddScenePage} from "./pages/AddScenePage.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -23,7 +24,7 @@ function App() {
             <BrowserRouter>
                 <NavBar/>
                 <Routes>
-                    <Route path="/loginPage" element={<InlogPage/>}></Route>
+                    <Route path="/loginPage" element={<AddScenePage/>}></Route>
                     <Route path="/" element={<InlogPage/>}></Route>
                     <Route path="/admin/floors" element={<FloorsPage/>}></Route>
                     <Route path="/admin/rooms" element={<RoomsPage/>}></Route>

@@ -1,65 +1,411 @@
 {
   "floors": [
-    { "id": 1, "name": "Gelijkvloers", "height": 650, "width": 700, "x": 0, "y": 0, "description": "Hoofdentree en ontvangstruimte met lounge en receptie." },
-    { "id": 2, "name": "Verdieping 1", "height": 680, "width": 690, "x": 0, "y": 0, "description": "Kantoorruimte en vergaderzalen met open werkplekken." },
-    { "id": 3, "name": "Verdieping 2", "height": 700, "width": 680, "x": 0, "y": 0, "description": "Technische ruimtes en kantoren met serverruimte." },
-    { "id": 4, "name": "Verdieping 3", "height": 670, "width": 650, "x": 0, "y": 0, "description": "Recreatie- en lounge ruimtes voor medewerkers." },
-    { "id": 5, "name": "Verdieping 4", "height": 690, "width": 700, "x": 0, "y": 0, "description": "Directiekantoren en management vergaderzalen." }
+    {
+      "id": 1,
+      "name": "Gelijkvloers",
+      "height": 650,
+      "width": 700,
+      "x": 0,
+      "y": 0,
+      "description": "Hoofdentree en ontvangstruimte met lounge en receptie."
+    },
+    {
+      "id": 2,
+      "name": "Verdieping 1",
+      "height": 680,
+      "width": 690,
+      "x": 0,
+      "y": 0,
+      "description": "Kantoorruimte en vergaderzalen met open werkplekken."
+    },
+    {
+      "id": 3,
+      "name": "Verdieping 2",
+      "height": 700,
+      "width": 680,
+      "x": 0,
+      "y": 0,
+      "description": "Technische ruimtes en kantoren met serverruimte."
+    },
+    {
+      "id": 4,
+      "name": "Verdieping 3",
+      "height": 670,
+      "width": 650,
+      "x": 0,
+      "y": 0,
+      "description": "Recreatie- en lounge ruimtes voor medewerkers."
+    },
+    {
+      "id": 5,
+      "name": "Verdieping 4",
+      "height": 690,
+      "width": 700,
+      "x": 0,
+      "y": 0,
+      "description": "Directiekantoren en management vergaderzalen."
+    }
   ],
   "rooms": [
-    {"id":1,"name":"Receptie","height":200,"width":300,"x":50,"y":50,"floorId":1,"description":"Gezellige receptie met zitruimte en balie."},
-    {"id":2,"name":"Wachtruimte","height":180,"width":250,"x":400,"y":50,"floorId":1,"description":"Wachtruimte met comfortabele stoelen en tijdschriften."},
-    {"id":3,"name":"Vergaderzaal","height":220,"width":300,"x":50,"y":300,"floorId":1,"description":"Vergaderzaal geschikt voor 12 personen met projector."},
-    {"id":4,"name":"Kantine","height":250,"width":200,"x":400,"y":300,"floorId":1,"description":"Kantine met keukenhoek en eetruimte voor personeel."},
-
-    {"id":5,"name":"Kantoor 101","height":180,"width":220,"x":50,"y":50,"floorId":2,"description":"Open kantoorruimte met bureaus voor medewerkers."},
-    {"id":6,"name":"Kantoor 102","height":200,"width":240,"x":300,"y":50,"floorId":2,"description":"Individueel kantoor voor teamleider."},
-    {"id":7,"name":"Vergaderzaal 1","height":220,"width":250,"x":50,"y":300,"floorId":2,"description":"Kleine vergaderzaal met whiteboard."},
-    {"id":8,"name":"Printkamer","height":150,"width":200,"x":320,"y":300,"floorId":2,"description":"Printkamer met printers en scanapparatuur."},
-
-    {"id":9,"name":"Kantoor 201","height":200,"width":220,"x":50,"y":50,"floorId":3,"description":"Kantoorruimte met twee werkplekken."},
-    {"id":10,"name":"Serverruimte","height":180,"width":200,"x":300,"y":50,"floorId":3,"description":"Serverruimte met racks en klimaatcontrole."},
-    {"id":11,"name":"Technische ruimte","height":220,"width":250,"x":50,"y":300,"floorId":3,"description":"Technische ruimte voor onderhoud en installaties."},
-    {"id":12,"name":"Kantoor 202","height":200,"width":220,"x":320,"y":300,"floorId":3,"description":"Kantoor voor projectmanager met bureau en stoel."},
-
-    {"id":13,"name":"Lounge","height":250,"width":300,"x":50,"y":50,"floorId":4,"description":"Lounge met banken en koffietafel voor ontspanning."},
-    {"id":14,"name":"Recreatieruimte","height":200,"width":250,"x":400,"y":50,"floorId":4,"description":"Recreatieruimte met spelletjes en tafeltennistafel."},
-    {"id":15,"name":"Vergaderzaal 2","height":220,"width":200,"x":50,"y":300,"floorId":4,"description":"Vergaderzaal geschikt voor kleine teams."},
-    {"id":16,"name":"Kantoor 301","height":180,"width":220,"x":320,"y":300,"floorId":4,"description":"Individueel kantoor voor medewerker."},
-
-    {"id":17,"name":"Directiekantoor 1","height":220,"width":250,"x":50,"y":50,"floorId":5,"description":"Directiekantoor met grote bureaus en vergadertafel."},
-    {"id":18,"name":"Directiekantoor 2","height":200,"width":220,"x":320,"y":50,"floorId":5,"description":"Directiekantoor met uitzicht over kantoorvloer."},
-    {"id":19,"name":"Vergaderzaal 3","height":250,"width":300,"x":50,"y":300,"floorId":5,"description":"Vergaderzaal voor directie en klanten."},
-    {"id":20,"name":"Kantoor 401","height":180,"width":220,"x":320,"y":300,"floorId":5,"description":"Kantoor voor administratieve medewerkers."}
+    {
+      "id": 1,
+      "name": "Receptie",
+      "height": 200,
+      "width": 300,
+      "x": 50,
+      "y": 50,
+      "floorId": 1,
+      "description": "Gezellige receptie met zitruimte en balie."
+    },
+    {
+      "id": 2,
+      "name": "Wachtruimte",
+      "height": 180,
+      "width": 250,
+      "x": 400,
+      "y": 50,
+      "floorId": 1,
+      "description": "Wachtruimte met comfortabele stoelen en tijdschriften."
+    },
+    {
+      "id": 3,
+      "name": "Vergaderzaal",
+      "height": 220,
+      "width": 300,
+      "x": 50,
+      "y": 300,
+      "floorId": 1,
+      "description": "Vergaderzaal geschikt voor 12 personen met projector."
+    },
+    {
+      "id": 4,
+      "name": "Kantine",
+      "height": 250,
+      "width": 200,
+      "x": 400,
+      "y": 300,
+      "floorId": 1,
+      "description": "Kantine met keukenhoek en eetruimte voor personeel."
+    },
+    {
+      "id": 5,
+      "name": "Kantoor 101",
+      "height": 180,
+      "width": 220,
+      "x": 50,
+      "y": 50,
+      "floorId": 2,
+      "description": "Open kantoorruimte met bureaus voor medewerkers."
+    },
+    {
+      "id": 6,
+      "name": "Kantoor 102",
+      "height": 200,
+      "width": 240,
+      "x": 300,
+      "y": 50,
+      "floorId": 2,
+      "description": "Individueel kantoor voor teamleider."
+    },
+    {
+      "id": 7,
+      "name": "Vergaderzaal 1",
+      "height": 220,
+      "width": 250,
+      "x": 50,
+      "y": 300,
+      "floorId": 2,
+      "description": "Kleine vergaderzaal met whiteboard."
+    },
+    {
+      "id": 8,
+      "name": "Printkamer",
+      "height": 150,
+      "width": 200,
+      "x": 320,
+      "y": 300,
+      "floorId": 2,
+      "description": "Printkamer met printers en scanapparatuur."
+    },
+    {
+      "id": 9,
+      "name": "Kantoor 201",
+      "height": 200,
+      "width": 220,
+      "x": 50,
+      "y": 50,
+      "floorId": 3,
+      "description": "Kantoorruimte met twee werkplekken."
+    },
+    {
+      "id": 10,
+      "name": "Serverruimte",
+      "height": 180,
+      "width": 200,
+      "x": 300,
+      "y": 50,
+      "floorId": 3,
+      "description": "Serverruimte met racks en klimaatcontrole."
+    },
+    {
+      "id": 11,
+      "name": "Technische ruimte",
+      "height": 220,
+      "width": 250,
+      "x": 50,
+      "y": 300,
+      "floorId": 3,
+      "description": "Technische ruimte voor onderhoud en installaties."
+    },
+    {
+      "id": 12,
+      "name": "Kantoor 202",
+      "height": 200,
+      "width": 220,
+      "x": 320,
+      "y": 300,
+      "floorId": 3,
+      "description": "Kantoor voor projectmanager met bureau en stoel."
+    },
+    {
+      "id": 13,
+      "name": "Lounge",
+      "height": 250,
+      "width": 300,
+      "x": 50,
+      "y": 50,
+      "floorId": 4,
+      "description": "Lounge met banken en koffietafel voor ontspanning."
+    },
+    {
+      "id": 14,
+      "name": "Recreatieruimte",
+      "height": 200,
+      "width": 250,
+      "x": 400,
+      "y": 50,
+      "floorId": 4,
+      "description": "Recreatieruimte met spelletjes en tafeltennistafel."
+    },
+    {
+      "id": 15,
+      "name": "Vergaderzaal 2",
+      "height": 220,
+      "width": 200,
+      "x": 50,
+      "y": 300,
+      "floorId": 4,
+      "description": "Vergaderzaal geschikt voor kleine teams."
+    },
+    {
+      "id": 16,
+      "name": "Kantoor 301",
+      "height": 180,
+      "width": 220,
+      "x": 320,
+      "y": 300,
+      "floorId": 4,
+      "description": "Individueel kantoor voor medewerker."
+    },
+    {
+      "id": 17,
+      "name": "Directiekantoor 1",
+      "height": 220,
+      "width": 250,
+      "x": 50,
+      "y": 50,
+      "floorId": 5,
+      "description": "Directiekantoor met grote bureaus en vergadertafel."
+    },
+    {
+      "id": 18,
+      "name": "Directiekantoor 2",
+      "height": 200,
+      "width": 220,
+      "x": 320,
+      "y": 50,
+      "floorId": 5,
+      "description": "Directiekantoor met uitzicht over kantoorvloer."
+    },
+    {
+      "id": 19,
+      "name": "Vergaderzaal 3",
+      "height": 250,
+      "width": 300,
+      "x": 50,
+      "y": 300,
+      "floorId": 5,
+      "description": "Vergaderzaal voor directie en klanten."
+    },
+    {
+      "id": 20,
+      "name": "Kantoor 401",
+      "height": 180,
+      "width": 220,
+      "x": 320,
+      "y": 300,
+      "floorId": 5,
+      "description": "Kantoor voor administratieve medewerkers."
+    }
   ],
   "controllers": [
-    {"id":1,"name":"Licht Receptie","type":0,"defaultValue":0,"value":50,"roomId":1,"x":50,"y":50,"description":"Hoofdverlichting in receptie"},
-    {"id":2,"name":"Verwarming Receptie","type":1,"defaultValue":16,"value":21,"roomId":1,"x":100,"y":80,"description":"Verwarming in de receptie"},
-
-    {"id":3,"name":"Licht Wachtruimte","type":0,"defaultValue":0,"value":45,"roomId":2,"x":50,"y":50,"description":"Verlichting in wachtruimte"},
-    {"id":4,"name":"Audio Wachtruimte","type":3,"defaultValue":0,"value":10,"roomId":2,"x":100,"y":80,"description":"Muziek in wachtruimte"},
-
-    {"id":5,"name":"Licht Vergaderzaal","type":0,"defaultValue":0,"value":60,"roomId":3,"x":50,"y":50,"description":"Verlichting vergaderzaal"},
-    {"id":6,"name":"Verwarming Vergaderzaal","type":1,"defaultValue":16,"value":22,"roomId":3,"x":100,"y":80,"description":"Verwarming in vergaderzaal"},
-    {"id":7,"name":"Deurslot Vergaderzaal","type":2,"defaultValue":"closed","value":"closed","roomId":3,"x":150,"y":50,"description":"Toegangsdeur vergaderzaal"},
-
-    {"id":8,"name":"Licht Kantine","type":0,"defaultValue":0,"value":50,"roomId":4,"x":50,"y":50,"description":"Verlichting kantine"},
-    {"id":9,"name":"Verwarming Kantine","type":1,"defaultValue":16,"value":21,"roomId":4,"x":100,"y":80,"description":"Verwarming kantine"},
-
-    {"id":10,"name":"Licht Kantoor 101","type":0,"defaultValue":0,"value":55,"roomId":5,"x":50,"y":50,"description":"Verlichting Kantoor 101"},
-    {"id":11,"name":"Audio Kantoor 101","type":3,"defaultValue":0,"value":5,"roomId":5,"x":100,"y":80,"description":"Audio Kantoor 101"},
-
-    {"id":12,"name":"Licht Kantoor 102","type":0,"defaultValue":0,"value":60,"roomId":6,"x":50,"y":50,"description":"Verlichting Kantoor 102"},
-    {"id":13,"name":"Verwarming Kantoor 102","type":1,"defaultValue":16,"value":20,"roomId":6,"x":100,"y":80,"description":"Verwarming Kantoor 102"}
-
+    {
+      "id": 1,
+      "name": "Licht Receptie",
+      "type": 0,
+      "defaultValue": 0,
+      "value": 50,
+      "roomId": 1,
+      "x": 50,
+      "y": 50,
+      "description": "Hoofdverlichting in receptie"
+    },
+    {
+      "id": 2,
+      "name": "Verwarming Receptie",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 21,
+      "roomId": 1,
+      "x": 100,
+      "y": 80,
+      "description": "Verwarming in de receptie"
+    },
+    {
+      "id": 3,
+      "name": "Licht Wachtruimte",
+      "type": 0,
+      "defaultValue": 0,
+      "value": 45,
+      "roomId": 2,
+      "x": 50,
+      "y": 50,
+      "description": "Verlichting in wachtruimte"
+    },
+    {
+      "id": 4,
+      "name": "Audio Wachtruimte",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 10,
+      "roomId": 2,
+      "x": 100,
+      "y": 80,
+      "description": "Muziek in wachtruimte"
+    },
+    {
+      "id": 5,
+      "name": "Licht Vergaderzaal",
+      "type": 0,
+      "defaultValue": 0,
+      "value": 60,
+      "roomId": 3,
+      "x": 50,
+      "y": 50,
+      "description": "Verlichting vergaderzaal"
+    },
+    {
+      "id": 6,
+      "name": "Verwarming Vergaderzaal",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 22,
+      "roomId": 3,
+      "x": 100,
+      "y": 80,
+      "description": "Verwarming in vergaderzaal"
+    },
+    {
+      "id": 7,
+      "name": "Deurslot Vergaderzaal",
+      "type": 2,
+      "defaultValue": "closed",
+      "value": "closed",
+      "roomId": 3,
+      "x": 150,
+      "y": 50,
+      "description": "Toegangsdeur vergaderzaal"
+    },
+    {
+      "id": 8,
+      "name": "Licht Kantine",
+      "type": 0,
+      "defaultValue": 0,
+      "value": 50,
+      "roomId": 4,
+      "x": 50,
+      "y": 50,
+      "description": "Verlichting kantine"
+    },
+    {
+      "id": 9,
+      "name": "Verwarming Kantine",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 21,
+      "roomId": 4,
+      "x": 100,
+      "y": 80,
+      "description": "Verwarming kantine"
+    },
+    {
+      "id": 10,
+      "name": "Licht Kantoor 101",
+      "type": 0,
+      "defaultValue": 0,
+      "value": 55,
+      "roomId": 5,
+      "x": 50,
+      "y": 50,
+      "description": "Verlichting Kantoor 101"
+    },
+    {
+      "id": 11,
+      "name": "Audio Kantoor 101",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 5,
+      "roomId": 5,
+      "x": 100,
+      "y": 80,
+      "description": "Audio Kantoor 101"
+    },
+    {
+      "id": 12,
+      "name": "Licht Kantoor 102",
+      "type": 0,
+      "defaultValue": 0,
+      "value": 60,
+      "roomId": 6,
+      "x": 50,
+      "y": 50,
+      "description": "Verlichting Kantoor 102"
+    },
+    {
+      "id": 13,
+      "name": "Verwarming Kantoor 102",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 20,
+      "roomId": 6,
+      "x": 100,
+      "y": 80,
+      "description": "Verwarming Kantoor 102"
+    }
   ],
   "scenes": [
     {
       "id": 1,
       "name": "Morning Routine",
       "controllerValue": [
-        { "id": 1, "value": 50 },
-        { "id": 2, "value": 10 }
+        {
+          "id": 1,
+          "value": 50
+        },
+        {
+          "id": 2,
+          "value": 10
+        }
       ],
       "image": null,
       "description": "Opent de gordijnen en zet het licht zacht aan."
@@ -68,23 +414,55 @@
       "id": 2,
       "name": "Evening Relax",
       "controllerValue": [
-        { "id": 6, "value": 50 },
-        { "id": 12, "value": 10 }
+        {
+          "id": 6,
+          "value": 50
+        },
+        {
+          "id": 12,
+          "value": 10
+        }
       ],
       "image": null,
       "description": "Dimt het licht en sluit de gordijnen."
+    },
+    {
+      "name": "owner",
+      "description": "ezea",
+      "image": "zeaeaea",
+      "controllerValue": [
+        {
+          "id": 1,
+          "controllerName": "Licht Receptie",
+          "value": 50
+        },
+        {
+          "id": 3,
+          "controllerName": "Licht Wachtruimte",
+          "value": 45
+        }
+      ],
+      "id": 3
     }
   ],
   "sceneTimeslots": [
     {
       "sceneId": 1,
-      "startTime": { "start": "06:00" },
-      "endTime": { "end": "08:00" }
+      "startTime": {
+        "start": "06:00"
+      },
+      "endTime": {
+        "end": "08:00"
+      }
     },
     {
       "sceneId": 2,
-      "startTime": { "start": "20:00" },
-      "endTime": { "end": "22:00" }
+      "startTime": {
+        "start": "20:00"
+      },
+      "endTime": {
+        "end": "22:00"
+      }
     }
   ],
   "users": [

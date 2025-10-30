@@ -4,7 +4,8 @@ import {
     addController,
     DeleteController,
     getAllController,
-    getAllControllerForRoom, getControllersByIds,
+    getAllControllerForRoom,
+    getControllersByIds,
     updateController
 } from "../services/dataService.ts";
 
@@ -53,6 +54,8 @@ export function useAllControllers() {
         controllers,
     }
 }
+
+
 
 export function useRangeControllers(ids:number[]) {
     const enabled = ids.length > 0;

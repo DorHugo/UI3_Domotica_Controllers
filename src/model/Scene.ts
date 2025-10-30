@@ -7,6 +7,7 @@ export interface Scene {
 }
 
 export interface ControllerValue {
-    id:number;
+    id?:number;
+    controllerName: string;
     value:number;
 }

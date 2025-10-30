@@ -3,6 +3,6 @@
 
 export interface SceneTimeslot {
     sceneId:number;
-    startTime:TimeRanges;
-    endTime:TimeRanges;
+    startTime:string;
+    endTime:string;
 }
