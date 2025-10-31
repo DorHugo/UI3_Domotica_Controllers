@@ -1,7 +1,6 @@
 import {Box, Chip, CircularProgress, Divider, Paper, Typography} from "@mui/material";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import {useAllScenes} from "../../hooks/useScene.ts";
-import { SceneTimeSlotDiv} from "./SceneTimeSlot.tsx";
 
 
 export function ScheduledScenes() {
@@ -29,7 +28,7 @@ export function ScheduledScenes() {
                     />
                 </Box>
                 <Box sx={{display: 'flex', gap: 0.5, flexWrap: 'wrap'}}>
-                    <SceneTimeSlotDiv scene={scene}/>
+                    <div>{scene.sceneTimeSlot.startTime} : {scene.sceneTimeSlot.endTime}</div>
                 </Box>
                 <Divider sx={{mt: 2}}/>
             </Box>

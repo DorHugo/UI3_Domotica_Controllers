@@ -1,16 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {
-    AddScene,
-    AddSceneTimeslot,
-    DeleteScene,
-    getAllScenes,
-    getScene,
-    getSceneTimeSlot,
-    updateScene,
-    updateSceneTimeslot
-} from "../services/dataService.ts";
+import {AddScene, DeleteScene, getAllScenes, getScene, updateScene} from "../services/dataService.ts";
 import type {Scene} from "../model/Scene.ts";
-import type {SceneTimeslot} from "../model/SceneTimeslot.ts";
 
 
 export function useAllScenes(){
@@ -47,26 +37,6 @@ export function useAddScene() {
     }
 }
 
-export function useAddSceneTimeSlot() {
-    const queryClient = useQueryClient()
-    const {
-        mutate,
-        isPending,
-        isError,
-    } = useMutation(
-        {
-            mutationFn: (newSceneTimeSlot: SceneTimeslot) => {
-                return AddSceneTimeslot(newSceneTimeSlot)
-            },
-            onSuccess: () => queryClient.invalidateQueries({queryKey: ['SceneTimeslot']}),
-        })
-
-    return {
-        isPending,
-        isError,
-        AddSceneTimeslot: mutate,
-    }
-}
 
 export function useDeleteScene() {
     const queryClient = useQueryClient()
@@ -89,18 +59,6 @@ export function useDeleteScene() {
     }
 }
 
-export function useSceneTimeSlot(id: number) {
-    const {isLoading, isError, data: sceneTimeSlot} = useQuery({
-        queryKey: ['SceneTimeSlots',id],
-        queryFn: () => getSceneTimeSlot(id)
-    })
-
-    return {
-        isLoading,
-        isError,
-        sceneTimeSlot,
-    }
-}
 
 
 export function useScene(id: number) {
@@ -116,20 +74,6 @@ export function useScene(id: number) {
     }
 }
 
-export function useUpdateSceneTimeslot() {
-    const queryClient = useQueryClient()
-
-    const {mutate: UpdateSceneTimeslot, isPending, isError} = useMutation({
-        mutationFn: (sceneTimeslot: SceneTimeslot) => {
-            return  updateSceneTimeslot(sceneTimeslot)
-        },
-        onSuccess: async (sceneTimeslot: SceneTimeslot) => {
-            await queryClient.invalidateQueries({queryKey: ["SceneTimeslot"]})
-            await queryClient.invalidateQueries({queryKey: ["SceneTimeslot", sceneTimeslot.id]})
-        }
-    })
-    return {UpdateSceneTimeslot, isPending, isError}
-}
 
 export function useUpdateScene() {
     const queryClient = useQueryClient()

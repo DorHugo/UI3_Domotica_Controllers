@@ -16,17 +16,15 @@ import AddIcon from "@mui/icons-material/Add";
 import type {Controller} from "../../model/Controller.ts";
 import {useEffect, useState} from "react";
 import {ControllerValueList} from "./ControllerValueList.tsx";
-import {useAddScene, useAddSceneTimeSlot, useUpdateScene, useUpdateSceneTimeslot} from "../../hooks/useScene.ts";
-import type {ControllerValue, Scene} from "../../model/Scene.ts";
+import {useAddScene, useUpdateScene} from "../../hooks/useScene.ts";
+import type {ControllerValue, Scene, SceneTimeslot} from "../../model/Scene.ts";
 import {Link} from "react-router";
-import type {SceneTimeslot} from "../../model/SceneTimeslot.ts";
 
 interface editScenePageProps {
     scene?: Scene;
-    sceneTimeSlot?: SceneTimeslot;
 }
 
-export function TransformScenePage({scene, sceneTimeSlot}: editScenePageProps) {
+export function TransformScenePage({scene}: editScenePageProps) {
     //inladen
     const {isLoading, isError, controllers} = useAllControllers();
     const ids: number[] = scene?.controllerValue?.map(c => c.id!) ?? [];
@@ -43,18 +41,14 @@ export function TransformScenePage({scene, sceneTimeSlot}: editScenePageProps) {
 
     const {isPending: isPendingScene, isError: isErrorScene, AddScene} = useAddScene()
     const {isPending: isPendingSceneupdate, isError: isErrorSceneupdate, UpdateScene} = useUpdateScene()
-    const {isPending: isPendingSceneTimeslotupdate, isError: isErrorSceneTimeslotupdate, UpdateSceneTimeslot} = useUpdateSceneTimeslot()
-
-    const {isPending: isPendingSceneTimeSlot, isError: isErrorSceneTimeSlot, AddSceneTimeslot} = useAddSceneTimeSlot()
-
 
     const [sceneForm, setSceneForm] = useState<generalScene>({
         id: scene?.id ?? undefined,
         name: scene?.name ?? "",
         description: scene?.description ?? "",
         image: scene?.image ?? "",
-        startTime: sceneTimeSlot?.startTime ?? "",
-        endTime: sceneTimeSlot?.endTime ?? "",
+        startTime: scene?.sceneTimeSlot?.startTime ?? "",
+        endTime: scene?.sceneTimeSlot?.endTime ?? "",
     });
     useEffect(() => {
         if (controllerRange && controllers) {
@@ -92,103 +86,100 @@ export function TransformScenePage({scene, sceneTimeSlot}: editScenePageProps) {
             controllerName: ctrl.name,
             value: ctrl.value
         }));
-        if (!scene) {
-            const scenes = await AddScene({
-                name: sceneForm.name,
-                description: sceneForm.description,
-                image: sceneForm.image,
-                controllerValue: controllerValues
-            });
-            AddSceneTimeslot({
-                id: scenes.id!,
-                startTime: sceneForm.startTime,
-                endTime: sceneForm.endTime
-            });
-        } else {
-            UpdateScene({
-                id:scene.id,
-                name: sceneForm.name,
-                description: sceneForm.description,
-                image: sceneForm.image,
-                controllerValue: controllerValues
-            })
-            UpdateSceneTimeslot({
-                id: scene.id!,
-                startTime: sceneForm.startTime,
-                endTime: sceneForm.endTime
-            });
-        }
 
-        if (isErrorScene || isErrorSceneTimeSlot) console.log("Scene form not filled");
-        if (isPendingScene || isPendingSceneTimeSlot) console.log("Scene form not filled");
-        if (isPendingSceneupdate || isErrorSceneupdate) console.log("Scene form not filled");
-        if (isPendingSceneTimeslotupdate || isErrorSceneTimeslotupdate) console.log("Scene form not filled");
+        const sceneTimeSlot: SceneTimeslot = {
+            startTime: sceneForm.startTime,
+            endTime: sceneForm.endTime
+        }
+    if (!scene) {
+        await AddScene({
+            name: sceneForm.name,
+            description: sceneForm.description,
+            image: sceneForm.image,
+            controllerValue: controllerValues,
+            sceneTimeSlot:sceneTimeSlot
+        });
+
+    } else {
+        UpdateScene({
+            id: scene.id,
+            name: sceneForm.name,
+            description: sceneForm.description,
+            image: sceneForm.image,
+            controllerValue: controllerValues,
+            sceneTimeSlot:sceneTimeSlot
+        })
     }
 
-    const updateController = (controller: Controller) => {
-        setAddedControllerList(prev =>
-            prev.map(c => (c.id === controller.id ? controller : c))
-        );
-    };
+    if (isErrorScene ) console.log("Scene form not filled");
+    if (isPendingScene ) console.log("Scene form not filled");
+    if (isPendingSceneupdate || isErrorSceneupdate) console.log("Scene form not filled");
+}
 
-    return (
-        <Box
-            sx={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                bgcolor: 'background.default',
-                p: 2
-            }}
-        >
-            <Stack direction="column" spacing={4} alignItems="center">
-                <Typography variant="h4" component="h1" gutterBottom>
-                    Scene toevoegen
-                </Typography>
+const updateController = (controller: Controller) => {
+    setAddedControllerList(prev =>
+        prev.map(c => (c.id === controller.id ? controller : c))
+    );
+};
 
-                <Stack direction={{xs: 'column', md: 'row'}} spacing={6} alignItems="flex-start">
-                    <Stack spacing={3} minWidth={100}>
-                        <SceneForm onSave={setSceneForm} scene={sceneForm!}/>
-                        <ControllerValueList controller={addedControllerList} onDelete={removeFromList}
-                                             onChange={updateController}/>
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            size="large"
-                            onClick={saveAll}
-                            sx={{alignSelf: 'center', mt: 2}}
-                            component={Link}
-                            to={"/admin/scenes"}
-                        >
-                            Save All
-                        </Button>
-                    </Stack>
+return (
+    <Box
+        sx={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            bgcolor: 'background.default',
+            p: 2
+        }}
+    >
+        <Stack direction="column" spacing={4} alignItems="center">
+            <Typography variant="h4" component="h1" gutterBottom>
+                Scene toevoegen
+            </Typography>
 
-                    <List
-                        sx={{
-                            width: 360,
-                            bgcolor: 'background.paper',
-                            maxHeight: 400,
-                            overflowY: 'auto',
-                            borderRadius: 2,
-                            boxShadow: 1
-                        }}
+            <Stack direction={{xs: 'column', md: 'row'}} spacing={6} alignItems="flex-start">
+                <Stack spacing={3} minWidth={100}>
+                    <SceneForm onSave={setSceneForm} scene={sceneForm!}/>
+                    <ControllerValueList controller={addedControllerList} onDelete={removeFromList}
+                                         onChange={updateController}/>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        size="large"
+                        onClick={saveAll}
+                        sx={{alignSelf: 'center', mt: 2}}
+                        component={Link}
+                        to={"/admin/scenes"}
                     >
-                        <Stack spacing={1}>
-                            {controllerList?.map(controller => (
-                                <MenuItem key={controller.id}>
-                                    <ListItemIcon>
-                                        <IconButton edge="start" onClick={() => addToList(controller)}>
-                                            <AddIcon/>
-                                        </IconButton>
-                                    </ListItemIcon>
-                                    <ListItemText primary={controller.name}/>
-                                </MenuItem>
-                            ))}
-                        </Stack>
-                    </List>
+                        Save All
+                    </Button>
                 </Stack>
+
+                <List
+                    sx={{
+                        width: 360,
+                        bgcolor: 'background.paper',
+                        maxHeight: 400,
+                        overflowY: 'auto',
+                        borderRadius: 2,
+                        boxShadow: 1
+                    }}
+                >
+                    <Stack spacing={1}>
+                        {controllerList?.map(controller => (
+                            <MenuItem key={controller.id}>
+                                <ListItemIcon>
+                                    <IconButton edge="start" onClick={() => addToList(controller)}>
+                                        <AddIcon/>
+                                    </IconButton>
+                                </ListItemIcon>
+                                <ListItemText primary={controller.name}/>
+                            </MenuItem>
+                        ))}
+                    </Stack>
+                </List>
             </Stack>
-        </Box>
-    )
+        </Stack>
+    </Box>
+)
 }

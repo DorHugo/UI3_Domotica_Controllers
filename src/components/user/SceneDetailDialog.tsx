@@ -1,14 +1,4 @@
-import {
-    Avatar,
-    Box,
-    Button,
-    CircularProgress,
-    Dialog,
-    DialogContent,
-    DialogTitle,
-    IconButton,
-    Typography
-} from "@mui/material";
+import {Avatar, Box, Button, CircularProgress, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import CloseIcon from "@mui/icons-material/Close";
 import type {Scene} from "../../model/Scene.ts";
@@ -18,11 +8,10 @@ import {ControllerRoomNameLabel} from "./ControllerRoomNameLabel.tsx";
 
 interface SceneDetailDialogProp {
     onClose: () => void;
-    open: boolean;
     scene:Scene;
 }
 
-export function SceneDetailDialog({onClose,open,scene}:SceneDetailDialogProp) {
+export function SceneDetailDialog({onClose,scene}:SceneDetailDialogProp) {
     const ids: number[] = scene?.controllerValue?.map(c => c.id!) ?? [];
     const {
         isError,
@@ -31,14 +20,10 @@ export function SceneDetailDialog({onClose,open,scene}:SceneDetailDialogProp) {
     } = useRangeControllers(ids)
 
     if(isLoading) return <CircularProgress />;
+
     if(isError || !controllers) return <div>Error</div>;
 
-    return (<Dialog
-            open={open}
-            onClose={onClose}
-            maxWidth="sm"
-            fullWidth
-        >
+    return (<>
             <DialogTitle sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 1}}>
                 <Box sx={{display: 'flex', alignItems: 'center', gap: 2}}>
                     <Box
@@ -115,6 +100,6 @@ export function SceneDetailDialog({onClose,open,scene}:SceneDetailDialogProp) {
                     Activate Scene
                 </Button>
             </DialogContent>
-        </Dialog>
+        </>
     )
 }

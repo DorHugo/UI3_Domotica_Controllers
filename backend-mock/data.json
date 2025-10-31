@@ -385,41 +385,25 @@
   "scenes": [
     {
       "name": "owner",
-      "description": "aeae",
-      "image": "aeae",
+      "description": "eaeaeaeaea",
+      "image": "",
       "controllerValue": [
         {
-          "id": 5,
-          "controllerName": "Licht Vergaderzaal",
-          "value": 3
+          "id": 1,
+          "controllerName": "Licht Receptie",
+          "value": 15
         },
         {
-          "id": 3,
-          "controllerName": "Licht Wachtruimte",
-          "value": 62
+          "id": 6,
+          "controllerName": "Verwarming Vergaderzaal",
+          "value": 25
         }
       ],
+      "sceneTimeSlot": {
+        "startTime": "17:26",
+        "endTime": "20:26"
+      },
       "id": 1
-    }
-  ],
-  "sceneTimeslots": [
-    {
-      "id": 1,
-      "startTime": {
-        "start": "06:00"
-      },
-      "endTime": {
-        "end": "08:00"
-      }
-    },
-    {
-      "id": 2,
-      "startTime": {
-        "start": "20:00"
-      },
-      "endTime": {
-        "end": "22:00"
-      }
     }
   ],
   "users": [

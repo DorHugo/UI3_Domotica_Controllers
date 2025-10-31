@@ -1,7 +1,6 @@
 import {Box, CircularProgress, Paper, Typography} from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import {useAllScenes} from "../../hooks/useScene.ts";
-import {SceneTimeSlotDiv} from "./SceneTimeSlot.tsx";
 
 
 export function ActiveScenes(){
@@ -46,7 +45,7 @@ export function ActiveScenes(){
                         {scene.name}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                        <SceneTimeSlotDiv scene={scene}/>
+                        <div>{scene.sceneTimeSlot.startTime} : {scene.sceneTimeSlot.endTime}</div>
                     </Typography>
                 </Box>
             </Box>

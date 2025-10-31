@@ -1,5 +1,5 @@
 import {useAllScenes} from "../../hooks/useScene.ts";
-import {Box, Card, CardContent, CircularProgress, IconButton, Typography} from "@mui/material";
+import {Box, Card, CardContent, CircularProgress, Dialog, IconButton, Typography} from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import InfoIcon from "@mui/icons-material/Info";
 import {SceneDetailDialog} from "./SceneDetailDialog.tsx";
@@ -59,7 +59,14 @@ export function ScenesTab(){
                     </Card>
                 ))}
             </Box>
-            <SceneDetailDialog scene={selectedScene!} open={selectedScene != null} onClose={()=> setSelectedScene(null)}/>
+            <Dialog
+                open={selectedScene != null}
+                onClose={()=> setSelectedScene(null)}
+                maxWidth="sm"
+                fullWidth
+            >
+            <SceneDetailDialog scene={selectedScene!} onClose={()=> setSelectedScene(null)}/>
+            </Dialog>
         </Box>
     )
 }

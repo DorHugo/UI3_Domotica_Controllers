@@ -4,7 +4,6 @@ import type {Room} from "../model/Room.ts";
 import type {Controller} from "../model/Controller.ts";
 import type {Space} from "../model/Space.ts";
 import type {Scene} from "../model/Scene.ts";
-import type {SceneTimeslot} from "../model/SceneTimeslot.ts";
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>(`/Floors`)
@@ -91,10 +90,7 @@ export async function updateController(controller:Controller){
     const {data: controllerData} = await axios.put<Controller>(`/Controllers/${controller.id}`,controller)
     return controllerData
 }
-export async function updateSceneTimeslot(sceneTimeslot:SceneTimeslot){
-    const {data: sceneTimeslotData} = await axios.put<SceneTimeslot>(`/SceneTimeslots/${sceneTimeslot.id}`,sceneTimeslot)
-    return sceneTimeslotData
-}
+
 export async function updateScene(scene:Scene){
     const {data: sceneData} = await axios.put<Scene>(`/Scenes/${scene.id}`,scene)
     return sceneData
@@ -104,17 +100,10 @@ export async function getAllScenes(){
     const {data: scenes} = await axios.get<Scene[]>(`/Scenes`)
     return scenes
 }
-export async function getSceneTimeSlot(id:number){
-    const {data: sceneTimeslot} = await axios.get<SceneTimeslot>(`/SceneTimeslots/${id}`)
-    return sceneTimeslot
-}
+
 export async function getScene(id:number){
     const {data: scene} = await axios.get<Scene>(`/Scenes/${id}`)
     return scene
-}
-export async function AddSceneTimeslot(newSceneTimeSlot:SceneTimeslot){
-    const {data: sceneTimeslot} = await axios.post<SceneTimeslot>(`/SceneTimeslots`,newSceneTimeSlot)
-    return sceneTimeslot
 }
 
 export async function AddScene(newScene:Scene){
