@@ -59,7 +59,6 @@ export function useAllControllers() {
 
 export function useRangeControllers(ids:number[]) {
     const enabled = ids.length > 0;
-    console.log(ids)
     const {isLoading, isError, data: controllers} = useQuery({
         queryKey: ['controller',ids],
         queryFn: () => getControllersByIds(ids),

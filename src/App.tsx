@@ -6,12 +6,14 @@ import {InlogPage} from "./pages/LogIn.tsx";
 import {FloorsPage} from "./pages/floorsPage.tsx";
 import {FloorManager} from "./pages/floorManager.tsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import RoomManager from "./pages/roomManager.tsx";
+import {RoomManager} from "./pages/roomManager.tsx";
 import { NavBar} from "./components/Navigation/Navbar.tsx";
 import {RoomsPage} from "./pages/RoomsPage.tsx";
 import {ControllersPage} from "./pages/controllersPage.tsx";
 import {ScenesPage} from "./pages/ScenesPage.tsx";
 import {AddScenePage} from "./pages/AddScenePage.tsx";
+import {EditScenePage} from "./pages/EditScenePage.tsx";
+import {UserDashboard} from "./pages/UserDashboard.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -24,11 +26,13 @@ function App() {
             <BrowserRouter>
                 <NavBar/>
                 <Routes>
-                    <Route path="/loginPage" element={<AddScenePage/>}></Route>
+                    <Route path="/loginPage" element={<UserDashboard/>}></Route>
                     <Route path="/" element={<InlogPage/>}></Route>
                     <Route path="/admin/floors" element={<FloorsPage/>}></Route>
                     <Route path="/admin/rooms" element={<RoomsPage/>}></Route>
                     <Route path="/admin/scenes" element={<ScenesPage/>}></Route>
+                    <Route path="/admin/scene/add" element={<AddScenePage/>}></Route>
+                    <Route path="/admin/scene/edit/:id" element={<EditScenePage/>}></Route>
                     <Route path="/admin/controllers" element={<ControllersPage/>}></Route>
                     <Route path="/admin/floor/:id" element={<FloorManager/>}></Route>
                     <Route path="/admin/floor/:id/room/:roomid" element={<RoomManager/>}></Route>

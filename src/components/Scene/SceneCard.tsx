@@ -1,38 +1,41 @@
 import type {Scene} from "../../model/Scene.ts";
 import {
-    Box, Card,
+    Box, Button,
+    Card,
     CardContent,
-    CardHeader, CircularProgress,
+    CardHeader, Dialog, DialogActions, DialogTitle,
     Divider,
     IconButton,
     List,
     ListItem,
-    ListItemText,
+    ListItemText, Snackbar,
     Typography
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import {useRangeControllers} from "../../hooks/useController.ts";
+import {useDeleteScene} from "../../hooks/useScene.ts";
+import {useState} from "react";
+import {Link} from "react-router";
 
 
 interface SceneCardProp {
     scene: Scene
+    onDelete:(sceneId: number) => void;
 }
 
 
-export function SceneCard({scene}:SceneCardProp){
-    //Get controllers
-    const ids = scene.controllerValue.map(c => c.id);
-    const {isLoading,isError,controllers} = useRangeControllers(ids)
-    if(isLoading){
-        return <CircularProgress/>
-    }
-    if(isError || !controllers)
-        return <div>Error</div>
+export function SceneCard({scene,onDelete}:SceneCardProp){
+    const {isPending,isError,DeleteScene} = useDeleteScene();
+    const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
+    const handleDeleteScene = () => {
+        DeleteScene(scene.id!)
+        setOpenDeleteModal(false);
+        onDelete(scene.id!)
+    }
     //get scene timeslot
     return (
-        <Card
+        <><Card
             key={scene.id}
             sx={{
                 flex: "1 1 300px",
@@ -53,11 +56,10 @@ export function SceneCard({scene}:SceneCardProp){
         >
             <CardHeader
                 title={scene.name}
-                subheader={scene.description}
-            />
-            <Divider />
+                subheader={scene.description}/>
+            <Divider/>
 
-            <CardContent sx={{ flexGrow: 1, overflowY: "auto", p: 2 }}>
+            <CardContent sx={{flexGrow: 1, overflowY: "auto", p: 2}}>
                 <Typography
                     variant="subtitle2"
                     fontWeight="bold"
@@ -65,13 +67,12 @@ export function SceneCard({scene}:SceneCardProp){
                 >
                     Linked Controllers:
                 </Typography>
-                <List dense sx={{ p: 0 }}>
-                    {controllers.map((ctrl, idx) => (
+                <List dense sx={{p: 0}}>
+                    {scene.controllerValue.map((ctrl, idx) => (
                         <ListItem key={idx} disableGutters>
                             <ListItemText
-                                primary={ctrl.name}
-                                secondary={`Value: ${ctrl.value}`}
-                            />
+                                primary={ctrl.controllerName}
+                                secondary={`Value: ${ctrl.value}`}/>
                         </ListItem>
                     ))}
                 </List>
@@ -85,20 +86,43 @@ export function SceneCard({scene}:SceneCardProp){
                     pt: 0,
                 }}
             >
-                <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                <Box sx={{display: "flex", alignItems: "center", gap: 2}}>
 
                 </Box>
 
                 <Box>
-                    <IconButton color="primary">
-                        <EditIcon />
+                    <IconButton color="primary"
+                                component={Link}
+                                to={`/admin/scene/edit/${scene.id}`}>
+                        <EditIcon/>
                     </IconButton>
                     <IconButton color="error">
-                        <DeleteIcon />
+                        <DeleteIcon onClick={() => setOpenDeleteModal(true)} />
                     </IconButton>
                 </Box>
             </Box>
-        </Card>
-
+        </Card><Dialog
+            open={openDeleteModal}
+            keepMounted
+            onClose={() => setOpenDeleteModal(false)}
+            aria-describedby="alert-dialog-slide-description"
+        >
+            <DialogTitle>{"Are you sure you want to delete the room"}</DialogTitle>
+            <DialogActions>
+                <Button onClick={() => setOpenDeleteModal(false)}>Disagree</Button>
+                <Button onClick={handleDeleteScene}>Agree</Button>
+            </DialogActions>
+        </Dialog>
+            <Snackbar
+                open={isError}
+                autoHideDuration={6000}
+                message="Faield to delete scene"
+            />
+            <Snackbar
+                open={isPending}
+                autoHideDuration={6000}
+                message="Deleting scene"
+            />
+        </>
     )
 }

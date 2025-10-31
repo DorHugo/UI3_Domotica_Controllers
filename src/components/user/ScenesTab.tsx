@@ -1,0 +1,65 @@
+import {useAllScenes} from "../../hooks/useScene.ts";
+import {Box, Card, CardContent, CircularProgress, IconButton, Typography} from "@mui/material";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import InfoIcon from "@mui/icons-material/Info";
+import {SceneDetailDialog} from "./SceneDetailDialog.tsx";
+import {useState} from "react";
+import type {Scene} from "../../model/Scene.ts";
+
+
+export function ScenesTab(){
+    const {isLoading,isError,scenes} = useAllScenes();
+    const [selectedScene, setSelectedScene] = useState<Scene | null >(null);
+
+    if(isLoading) return <CircularProgress />;
+    if(isError || !scenes) return <div>Error</div>;
+
+    return(
+        <Box>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 2, color: '#2c3e50' }}>
+                Available Scenes
+            </Typography>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }, gap: 2 }}>
+                {scenes.map((scene) => (
+                    <Card
+                        key={scene.id}
+                        sx={{
+                            borderRadius: 3,
+                            transition: 'all 0.3s',
+                            cursor: 'pointer',
+                            '&:hover': { transform: 'translateY(-4px)', boxShadow: 4 }
+                        }}
+                        onClick={() => setSelectedScene(scene)}
+                    >
+                        <CardContent>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
+                                <Box
+                                    sx={{
+                                        width: 50,
+                                        height: 50,
+                                        borderRadius: 2,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
+                                    <PlayArrowIcon sx={{ color: 'white', fontSize: 28 }} />
+                                </Box>
+                                <Typography variant="h6" fontWeight="600" sx={{ flex: 1, fontSize: { xs: '1rem', md: '1.25rem' } }}>
+                                    {scene.name}
+                                </Typography>
+                                <IconButton size="small">
+                                    <InfoIcon fontSize="small" />
+                                </IconButton>
+                            </Box>
+                            <Typography variant="body2" color="text.secondary">
+                                {scene.description}
+                            </Typography>
+                        </CardContent>
+                    </Card>
+                ))}
+            </Box>
+            <SceneDetailDialog scene={selectedScene!} open={selectedScene != null} onClose={()=> setSelectedScene(null)}/>
+        </Box>
+    )
+}

@@ -6,16 +6,19 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import {useAllScenes} from "../hooks/useScene.ts";
 import {SceneCard} from "../components/Scene/SceneCard.tsx";
+import {Link} from "react-router";
+import {useState} from "react";
 
 export function ScenesPage() {
-    const {isLoading,isError, scenes} = useAllScenes();
-
-    if(isLoading) {
-        return <CircularProgress />
+    const {isLoading, isError, scenes} = useAllScenes();
+    const [deletedIds, setDeletedIds] = useState<Set<number>>(new Set());
+    if (isLoading) {
+        return <CircularProgress/>
     }
-    if(isError || !scenes) {
+    if (isError || !scenes) {
         return <div>Error</div>;
     }
+    const filteredScenes = scenes.filter(scene => !deletedIds.has(scene.id!));
 
     return (
         <Box
@@ -42,7 +45,7 @@ export function ScenesPage() {
 
                 <Button
                     variant="contained"
-                    startIcon={<AddIcon />}
+                    startIcon={<AddIcon/>}
                     sx={{
                         borderRadius: 3,
                         px: 3,
@@ -50,6 +53,8 @@ export function ScenesPage() {
                         textTransform: "none",
                         fontWeight: "bold",
                     }}
+                    component={Link}
+                    to="/admin/scene/add"
                 >
                     Add Scene
                 </Button>
@@ -62,8 +67,13 @@ export function ScenesPage() {
                     justifyContent: "center",
                 }}
             >
-                {scenes.map((scene) => (
-                    <SceneCard key={scene.id} scene={scene} />
+                {filteredScenes.map((scene) => (
+                    <SceneCard key={scene.id}
+                               scene={scene}
+                               onDelete={(sceneId) => {
+                                   setDeletedIds(prev => new Set(prev).add(sceneId));
+                               }}
+                    />
                 ))}
             </Box>
         </Box>

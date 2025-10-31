@@ -1,19 +1,26 @@
 import {ControllerType} from "../../model/ControllerType.ts";
-import {Slider, Switch} from "@mui/material";
+import {Slider} from "@mui/material";
 
 interface ControllerTypeInputProp{
     type:ControllerType;
+    value:number;
+    onChange:(value:number) => void;
 }
 
-export function ControllerTypeInput({type}:ControllerTypeInputProp) {
+export function ControllerTypeInput({type,value,onChange}:ControllerTypeInputProp) {
+    const handleChange = (_event: Event, value: number | number[]) => {
+        if (typeof value === "number") {
+            onChange(value);
+        }
+    };
     switch (type) {
         case ControllerType.Light:
-            return (<Slider defaultValue={50} aria-label="Default" valueLabelDisplay="auto" min={0} max={100} />);
+            return (<Slider defaultValue={value} aria-label="Default" valueLabelDisplay="auto" min={0} max={100} onChange={handleChange} />);
         case ControllerType.Audio:
-            return (<Slider defaultValue={0} aria-label="Default" valueLabelDisplay="auto" min={0} max={20} />);
+            return (<Slider defaultValue={value} aria-label="Default" valueLabelDisplay="auto" min={0} max={20}  onChange={handleChange} />);
         case ControllerType.Heating:
-            return (<Slider defaultValue={16} aria-label="Default" valueLabelDisplay="auto" min={10} max={30} />);
+            return (<Slider defaultValue={value} aria-label="Default" valueLabelDisplay="auto" min={10} max={30}  onChange={handleChange} />);
         case ControllerType.Lock:
-            return ( <Switch defaultChecked />);
+            return (<Slider defaultValue={value} aria-label="Default" valueLabelDisplay="auto" min={0} max={1}  onChange={handleChange} />);
     }
 }

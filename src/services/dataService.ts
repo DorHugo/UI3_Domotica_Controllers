@@ -83,19 +83,40 @@ export async function DeleteController(controllerId:number){
     const {data: deletedController} = await axios.delete<Controller>(`/Controllers/${controllerId}`)
     return deletedController
 }
+export async function DeleteScene(sceneId:number){
+    const {data: deletedScene} = await axios.delete<Scene>(`/Scenes/${sceneId}`)
+    return deletedScene
+}
 export async function updateController(controller:Controller){
     const {data: controllerData} = await axios.put<Controller>(`/Controllers/${controller.id}`,controller)
     return controllerData
+}
+export async function updateSceneTimeslot(sceneTimeslot:SceneTimeslot){
+    const {data: sceneTimeslotData} = await axios.put<SceneTimeslot>(`/SceneTimeslots/${sceneTimeslot.id}`,sceneTimeslot)
+    return sceneTimeslotData
+}
+export async function updateScene(scene:Scene){
+    const {data: sceneData} = await axios.put<Scene>(`/Scenes/${scene.id}`,scene)
+    return sceneData
 }
 
 export async function getAllScenes(){
     const {data: scenes} = await axios.get<Scene[]>(`/Scenes`)
     return scenes
 }
+export async function getSceneTimeSlot(id:number){
+    const {data: sceneTimeslot} = await axios.get<SceneTimeslot>(`/SceneTimeslots/${id}`)
+    return sceneTimeslot
+}
+export async function getScene(id:number){
+    const {data: scene} = await axios.get<Scene>(`/Scenes/${id}`)
+    return scene
+}
 export async function AddSceneTimeslot(newSceneTimeSlot:SceneTimeslot){
     const {data: sceneTimeslot} = await axios.post<SceneTimeslot>(`/SceneTimeslots`,newSceneTimeSlot)
     return sceneTimeslot
 }
+
 export async function AddScene(newScene:Scene){
     const {data: scene} = await axios.post<Scene>(`/Scenes`,newScene)
     return scene

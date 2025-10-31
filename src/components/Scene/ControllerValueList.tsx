@@ -6,9 +6,16 @@ import {ControllerTypeInput} from "../Controller/ControllerTypeInput.tsx";
 interface ControllerValueProp {
     controller: Controller[];
     onDelete: (controller: Controller) => void;
+    onChange: (controller: Controller) => void;
 }
 
-export function ControllerValueList({ controller, onDelete }: ControllerValueProp) {
+export function ControllerValueList({ controller, onDelete,onChange }: ControllerValueProp) {
+    const updateController = (id: number, newValue: number) => {
+        const updated = controller.find((c) => c.id === id);
+        if (!updated) return;
+        const newController = { ...updated, value: newValue };
+        onChange(newController);
+    }
     return (
         <List
             sx={{
@@ -38,6 +45,8 @@ export function ControllerValueList({ controller, onDelete }: ControllerValuePro
 
                         <ControllerTypeInput
                             type={ctrl.type}
+                            value={ctrl.value}
+                            onChange={(value: number) => updateController(ctrl.id!, value)}
                         />
                     </ListItem>
                 ))

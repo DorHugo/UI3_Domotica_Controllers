@@ -13,7 +13,7 @@ import {ControllersList} from "../components/Controller/controllerList.tsx";
 import {useAllControllersFromRoom} from "../hooks/useController.ts";
 
 
-function RoomManager() {
+export function RoomManager() {
     const {roomid} = useParams<{ roomid: string }>()
     const {id} = useParams<{ id: string }>()
 
@@ -243,7 +243,6 @@ function RoomManager() {
     )
 }
 
-export default RoomManager
 
 
 

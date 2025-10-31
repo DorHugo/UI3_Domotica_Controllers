@@ -283,17 +283,6 @@
       "description": "Verlichting in wachtruimte"
     },
     {
-      "id": 4,
-      "name": "Audio Wachtruimte",
-      "type": 3,
-      "defaultValue": 0,
-      "value": 10,
-      "roomId": 2,
-      "x": 100,
-      "y": 80,
-      "description": "Muziek in wachtruimte"
-    },
-    {
       "id": 5,
       "name": "Licht Vergaderzaal",
       "type": 0,
@@ -395,59 +384,27 @@
   ],
   "scenes": [
     {
-      "id": 1,
-      "name": "Morning Routine",
-      "controllerValue": [
-        {
-          "id": 1,
-          "value": 50
-        },
-        {
-          "id": 2,
-          "value": 10
-        }
-      ],
-      "image": null,
-      "description": "Opent de gordijnen en zet het licht zacht aan."
-    },
-    {
-      "id": 2,
-      "name": "Evening Relax",
-      "controllerValue": [
-        {
-          "id": 6,
-          "value": 50
-        },
-        {
-          "id": 12,
-          "value": 10
-        }
-      ],
-      "image": null,
-      "description": "Dimt het licht en sluit de gordijnen."
-    },
-    {
       "name": "owner",
-      "description": "ezea",
-      "image": "zeaeaea",
+      "description": "aeae",
+      "image": "aeae",
       "controllerValue": [
         {
-          "id": 1,
-          "controllerName": "Licht Receptie",
-          "value": 50
+          "id": 5,
+          "controllerName": "Licht Vergaderzaal",
+          "value": 3
         },
         {
           "id": 3,
           "controllerName": "Licht Wachtruimte",
-          "value": 45
+          "value": 62
         }
       ],
-      "id": 3
+      "id": 1
     }
   ],
   "sceneTimeslots": [
     {
-      "sceneId": 1,
+      "id": 1,
       "startTime": {
         "start": "06:00"
       },
@@ -456,7 +413,7 @@
       }
     },
     {
-      "sceneId": 2,
+      "id": 2,
       "startTime": {
         "start": "20:00"
       },

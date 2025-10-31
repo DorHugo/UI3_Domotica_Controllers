@@ -2,7 +2,7 @@
 
 
 export interface SceneTimeslot {
-    sceneId:number;
+    id:number;
     startTime:string;
     endTime:string;
 }
