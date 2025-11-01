@@ -13,7 +13,7 @@ import {ControllersPage} from "./pages/controllersPage.tsx";
 import {ScenesPage} from "./pages/ScenesPage.tsx";
 import {AddScenePage} from "./pages/AddScenePage.tsx";
 import {EditScenePage} from "./pages/EditScenePage.tsx";
-import {UserDashboard} from "./pages/UserDashboard.tsx";
+import {Canvas3d} from "./components/3d/Canvas.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -26,7 +26,7 @@ function App() {
             <BrowserRouter>
                 <NavBar/>
                 <Routes>
-                    <Route path="/loginPage" element={<UserDashboard/>}></Route>
+                    <Route path="/loginPage" element={<Canvas3d/>}></Route>
                     <Route path="/" element={<InlogPage/>}></Route>
                     <Route path="/admin/floors" element={<FloorsPage/>}></Route>
                     <Route path="/admin/rooms" element={<RoomsPage/>}></Route>

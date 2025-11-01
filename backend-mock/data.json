@@ -2,11 +2,11 @@
   "floors": [
     {
       "id": 1,
-      "name": "Gelijkvloers",
+      "name": "Gelijkvloer",
       "height": 650,
       "width": 700,
-      "x": 0,
-      "y": 0,
+      "x": 1,
+      "y": 1,
       "description": "Hoofdentree en ontvangstruimte met lounge en receptie."
     },
     {
@@ -49,13 +49,13 @@
   "rooms": [
     {
       "id": 1,
-      "name": "Receptie",
+      "name": "Recepties",
       "height": 200,
       "width": 300,
       "x": 50,
       "y": 50,
-      "floorId": 1,
-      "description": "Gezellige receptie met zitruimte en balie."
+      "description": "Gezellige receptie met zitruimte en balie.",
+      "floorId": 1
     },
     {
       "id": 2,
@@ -384,26 +384,31 @@
   ],
   "scenes": [
     {
-      "name": "owner",
-      "description": "eaeaeaeaea",
+      "id": 1,
+      "name": "Heelemaal Mooi",
+      "description": "Mooiste scene",
       "image": "",
       "controllerValue": [
         {
           "id": 1,
           "controllerName": "Licht Receptie",
-          "value": 15
+          "value": 17
         },
         {
           "id": 6,
           "controllerName": "Verwarming Vergaderzaal",
-          "value": 25
+          "value": 26
+        },
+        {
+          "id": 5,
+          "controllerName": "Licht Vergaderzaal",
+          "value": 0
         }
       ],
       "sceneTimeSlot": {
-        "startTime": "17:26",
+        "startTime": "12:26",
         "endTime": "20:26"
-      },
-      "id": 1
+      }
     }
   ],
   "users": [
