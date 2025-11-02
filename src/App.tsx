@@ -3,17 +3,18 @@ import axios from "axios";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {BrowserRouter, Route, Routes} from "react-router";
 import {InlogPage} from "./pages/LogIn.tsx";
-import {FloorsPage} from "./pages/floorsPage.tsx";
-import {FloorManager} from "./pages/floorManager.tsx";
+import {FloorsPage} from "./pages/Floor/floorsPage.tsx";
+import {FloorManager} from "./pages/Floor/floorManager.tsx";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import {RoomManager} from "./pages/roomManager.tsx";
+import {RoomManager} from "./pages/Room/roomManager.tsx";
 import { NavBar} from "./components/Navigation/Navbar.tsx";
-import {RoomsPage} from "./pages/RoomsPage.tsx";
-import {ControllersPage} from "./pages/controllersPage.tsx";
-import {ScenesPage} from "./pages/ScenesPage.tsx";
-import {AddScenePage} from "./pages/AddScenePage.tsx";
-import {EditScenePage} from "./pages/EditScenePage.tsx";
+import {RoomsPage} from "./pages/Room/RoomsPage.tsx";
+import {ControllersPage} from "./pages/Controller/controllersPage.tsx";
+import {ScenesPage} from "./pages/Scene/ScenesPage.tsx";
+import {AddScenePage} from "./pages/Scene/AddScenePage.tsx";
+import {EditScenePage} from "./pages/Scene/EditScenePage.tsx";
 import {Canvas3d} from "./components/3d/Canvas.tsx";
+import {UserDashboard} from "./pages/UserDashboard.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -36,6 +37,7 @@ function App() {
                     <Route path="/admin/controllers" element={<ControllersPage/>}></Route>
                     <Route path="/admin/floor/:id" element={<FloorManager/>}></Route>
                     <Route path="/admin/floor/:id/room/:roomid" element={<RoomManager/>}></Route>
+                    <Route path="/user/dashboard" element={<UserDashboard/>}></Route>
                 </Routes>
             </BrowserRouter>
         </QueryClientProvider>

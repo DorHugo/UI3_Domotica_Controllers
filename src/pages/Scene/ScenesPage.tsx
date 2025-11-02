@@ -4,8 +4,8 @@ import {
     Button, CircularProgress,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import {useAllScenes} from "../hooks/useScene.ts";
-import {SceneCard} from "../components/Scene/SceneCard.tsx";
+import {useAllScenes} from "../../hooks/useScene.ts";
+import {SceneCard} from "../../components/Scene/SceneCard.tsx";
 import {Link} from "react-router";
 import {useState} from "react";
 

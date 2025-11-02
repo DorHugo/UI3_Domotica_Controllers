@@ -8,7 +8,7 @@ export function ControllersTab(){
     if(isLoading) return <CircularProgress/>
     if(isError || !floors) return <div>Error: {isError}</div>
 
-    return ( // Controllers Tab
+    return (
         <Box>
             {floors.map((floor) => (
                 <Paper key={floor.id} sx={{ mb: 3, borderRadius: 3, overflow: 'hidden' }}>

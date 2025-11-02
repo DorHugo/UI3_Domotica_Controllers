@@ -68,26 +68,6 @@
       "description": "Wachtruimte met comfortabele stoelen en tijdschriften."
     },
     {
-      "id": 3,
-      "name": "Vergaderzaal",
-      "height": 220,
-      "width": 300,
-      "x": 50,
-      "y": 300,
-      "floorId": 1,
-      "description": "Vergaderzaal geschikt voor 12 personen met projector."
-    },
-    {
-      "id": 4,
-      "name": "Kantine",
-      "height": 250,
-      "width": 200,
-      "x": 400,
-      "y": 300,
-      "floorId": 1,
-      "description": "Kantine met keukenhoek en eetruimte voor personeel."
-    },
-    {
       "id": 5,
       "name": "Kantoor 101",
       "height": 180,
@@ -246,6 +226,16 @@
       "y": 300,
       "floorId": 5,
       "description": "Kantoor voor administratieve medewerkers."
+    },
+    {
+      "name": "Leuke kamer",
+      "height": 100,
+      "width": 20,
+      "x": 1,
+      "y": 1,
+      "description": "coole kamer",
+      "floorId": 1,
+      "id": 21
     }
   ],
   "controllers": [
@@ -254,7 +244,7 @@
       "name": "Licht Receptie",
       "type": 0,
       "defaultValue": 0,
-      "value": 50,
+      "value": 31,
       "roomId": 1,
       "x": 50,
       "y": 50,
@@ -281,61 +271,6 @@
       "x": 50,
       "y": 50,
       "description": "Verlichting in wachtruimte"
-    },
-    {
-      "id": 5,
-      "name": "Licht Vergaderzaal",
-      "type": 0,
-      "defaultValue": 0,
-      "value": 60,
-      "roomId": 3,
-      "x": 50,
-      "y": 50,
-      "description": "Verlichting vergaderzaal"
-    },
-    {
-      "id": 6,
-      "name": "Verwarming Vergaderzaal",
-      "type": 1,
-      "defaultValue": 16,
-      "value": 22,
-      "roomId": 3,
-      "x": 100,
-      "y": 80,
-      "description": "Verwarming in vergaderzaal"
-    },
-    {
-      "id": 7,
-      "name": "Deurslot Vergaderzaal",
-      "type": 2,
-      "defaultValue": "closed",
-      "value": "closed",
-      "roomId": 3,
-      "x": 150,
-      "y": 50,
-      "description": "Toegangsdeur vergaderzaal"
-    },
-    {
-      "id": 8,
-      "name": "Licht Kantine",
-      "type": 0,
-      "defaultValue": 0,
-      "value": 50,
-      "roomId": 4,
-      "x": 50,
-      "y": 50,
-      "description": "Verlichting kantine"
-    },
-    {
-      "id": 9,
-      "name": "Verwarming Kantine",
-      "type": 1,
-      "defaultValue": 16,
-      "value": 21,
-      "roomId": 4,
-      "x": 100,
-      "y": 80,
-      "description": "Verwarming kantine"
     },
     {
       "id": 10,

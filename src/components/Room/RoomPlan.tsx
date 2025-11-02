@@ -1,5 +1,4 @@
 import type {Room} from "../../model/Room.ts";
-import "./Room.scss"
 
 export interface RoomPlanView {
     room: Room;

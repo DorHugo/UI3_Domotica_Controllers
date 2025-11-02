@@ -17,7 +17,6 @@ export function UserDashboard() {
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: '#f5f7fa', p: { xs: 2, sm: 3, md: 4 } }}>
             <Box sx={{ maxWidth: 1400, mx: 'auto' }}>
-                {/* Header */}
                 <Box sx={{ mb: { xs: 3, md: 4 } }}>
                     <Typography variant="h3" fontWeight="bold" sx={{ mb: 1, color: '#2c3e50', fontSize: { xs: '1.75rem', md: '3rem' } }}>
                         Dashboard
@@ -42,7 +41,6 @@ export function UserDashboard() {
                     }}
                 />
 
-                {/* Tabs */}
                 <Paper sx={{ mb: 3, borderRadius: 3, overflow: 'hidden' }}>
                     <Tabs
                         value={activeTab}
@@ -62,10 +60,7 @@ export function UserDashboard() {
                         <Tab label="Scenes" />
                     </Tabs>
                 </Paper>
-
-                {/* Main Content */}
                 <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 3 }}>
-                    {/* Left Side - Controllers/Scenes */}
                     <Box sx={{ flex: 1 }}>
                         {activeTab === 0 ? (
                            <ControllersTab />

@@ -1,4 +1,4 @@
-import {TransformScenePage} from "../components/Scene/TransformScenePage.tsx";
+import {TransformScenePage} from "../../components/Scene/TransformScenePage.tsx";
 
 
 export function AddScenePage() {

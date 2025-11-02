@@ -1,8 +1,9 @@
 import type {Room} from "../../model/Room.ts";
 import {Avatar, Box, Button, Chip, CircularProgress, Switch, Typography} from "@mui/material";
-import {useAllControllersFromRoom} from "../../hooks/useController.ts";
+import {useAllControllersFromRoom, useUpdateController} from "../../hooks/useController.ts";
 import {ControllerType} from "../../model/ControllerType.ts";
 import {ControllerTypeInput} from "../Controller/ControllerTypeInput.tsx";
+import type {Controller} from "../../model/Controller.ts";
 
 interface RoomControllerListProps {
     room: Room;
@@ -10,11 +11,36 @@ interface RoomControllerListProps {
 
 export function RoomControllerList({room}: RoomControllerListProps) {
     const {isLoading, isError, controllers} = useAllControllersFromRoom(room.id!)
+    const {isPending:isPendingController, isError:isErrorController, updateControllerMutation} = useUpdateController()
+
 
     if (isLoading) return <CircularProgress/>
     if (isError || !controllers) return <div>Error: {isError}</div>
-    return (
 
+    const handleSwitchToggle = (controller:Controller) => {
+        if(controller.value !== 0){
+            controller.value = 0
+        }else{
+            controller.value = 1
+        }
+        updateControllerMutation(controller)
+
+        if(isPendingController)
+            return <CircularProgress/>
+        if(isErrorController)
+            return <div>Error!</div>
+    }
+
+    const handleSliderChange = (controller:Controller,value:number) => {
+        controller.value = value
+        updateControllerMutation(controller)
+
+        if(isPendingController)
+            return <CircularProgress/>
+        if(isErrorController)
+            return <div>Error!</div>
+    }
+    return (
         controllers.map(controller => (
             <Box key={controller.id}>
                 <Box sx={{display: 'flex', alignItems: 'center', gap: 2, mb: 2}}>
@@ -52,7 +78,7 @@ export function RoomControllerList({room}: RoomControllerListProps) {
                                         variant="outlined"
                                         size="small"
                                         disabled={controller.value === 0}
-                                        // TODO onClick={() => handleSliderChange(controller.id, controller.value === 1 ? 0 : 1)}
+                                        onClick={() => handleSliderChange(controller, controller.value === 1 ? 0 : 1)}
                                         sx={{minWidth: 80}}
                                     >
                                         {controller.value === 1 ? 'Unlock' : 'Lock'}
@@ -60,7 +86,7 @@ export function RoomControllerList({room}: RoomControllerListProps) {
                                 </Box>
                             ) : (
                                 <>
-                                    <ControllerTypeInput type={controller.type} value={controller.value} onChange={() => console.log("veranering")}/>
+                                    <ControllerTypeInput type={controller.type} value={controller.value} onChange={(newValue) => handleSliderChange(controller, newValue)}/>
                                     <Typography
                                         variant="body2"
                                         sx={{
@@ -78,7 +104,7 @@ export function RoomControllerList({room}: RoomControllerListProps) {
                     </Box>
                     <Switch
                         checked={controller.value === 0}
-                        //TO DO onChange={() => handleSwitchToggle(controller.id)}
+                        onChange={() => handleSwitchToggle(controller)}
                         color="primary"
                     />
                 </Box>

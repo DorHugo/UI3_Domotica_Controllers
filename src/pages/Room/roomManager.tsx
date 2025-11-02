@@ -1,16 +1,16 @@
 import {Link, useParams} from "react-router";
 import {type SyntheticEvent, useEffect, useState} from "react";
-import {TypeSpace} from "../model/TypeSpace.ts";
-import {useRoom} from "../hooks/useRoom.ts";
-import {InteractiveRoomPlan} from "../components/Room/InteractiveRoomPlan.tsx";
-import {ControllerType} from "../model/ControllerType.ts";
-import {AddControllerModal} from "../components/Controller/addController.tsx";
-import {TypeButton} from "../components/Controller/Type.tsx";
-import {UpdateSpaceForm} from "../components/Space/updateSpaceForm.tsx";
+import {TypeSpace} from "../../model/TypeSpace.ts";
+import {useRoom} from "../../hooks/useRoom.ts";
+import {InteractiveRoomPlan} from "../../components/Room/InteractiveRoomPlan.tsx";
+import {ControllerType} from "../../model/ControllerType.ts";
+import {AddControllerModal} from "../../components/Controller/addController.tsx";
+import {TypeButton} from "../../components/Controller/Type.tsx";
+import {UpdateSpaceForm} from "../../components/Space/updateSpaceForm.tsx";
 import {Box, Button, CircularProgress, Stack, Tab, Typography} from "@mui/material"
 import {TabContext, TabList, TabPanel} from "@mui/lab";
-import {ControllersList} from "../components/Controller/controllerList.tsx";
-import {useAllControllersFromRoom} from "../hooks/useController.ts";
+import {ControllersList} from "../../components/Controller/controllerList.tsx";
+import {useAllControllersFromRoom} from "../../hooks/useController.ts";
 
 
 export function RoomManager() {

@@ -1,16 +1,14 @@
-import {useFloors} from "../hooks/useFloors.ts";
-import {FloorPlan} from "../components/Floor/FloorPlan.tsx";
-import {useState} from "react";
-import "../components/Floor/Floor.scss"
+import {useFloors} from "../../hooks/useFloors.ts";
+import {FloorPlan} from "../../components/Floor/FloorPlan.tsx";
+import {useEffect, useState} from "react";
+import "../../components/Floor/Floor.scss"
 import {Link} from "react-router-dom";
 import {Button, CircularProgress, Dialog, DialogActions, DialogTitle} from "@mui/material";
-import {TypeSpace} from "../model/TypeSpace.ts";
-import {AddSpaceForm} from "../components/Space/AddSpaceFrom.tsx";
-import {addFloorToSelect} from "../components/Floor/addFloor.ts";
-import {useDeleteFloor} from "../hooks/useFloor.ts";
-import {removeFloorFromSelect} from "./Floor.ts";
+import {TypeSpace} from "../../model/TypeSpace.ts";
+import {AddSpaceForm} from "../../components/Space/AddSpaceFrom.tsx";
+import {useDeleteFloor} from "../../hooks/useFloor.ts";
+import type {Floor} from "../../model/Floor.ts";
 
-//TODO TOEVOEGEN AN DINGEN AAN EEN SELECT WERKT NIET NA ADD FLOOR TE DOEN
 export function FloorsPage() {
     const {floors, isLoading, isError} = useFloors();
     const [selectedFloorId, setSelectedFloorId] = useState<number | null>(null);
@@ -19,13 +17,19 @@ export function FloorsPage() {
 
     const [openAddModal, setOpenAddModal] = useState(false);
     const [openDeleteModal, setOpenDeleteModal] = useState(false);
+    const [floorList,setFloorList] = useState<Floor[]>(floors ?? [])
+
+    useEffect(() => {
+        if (floors) {
+            setFloorList(floors);
+        }
+    }, [floors]);
 
     const handleDeleteFloor = () => {
         if(selectedFloorId) {
             DeleteFloor(selectedFloorId)
-            removeFloorFromSelect(selectedFloorId)
+            setFloorList(prev => prev.filter(floor => floor.id !== selectedFloorId))
         }
-        //TODO veranderen
         if(DeletingError)
             console.log("Deleting room")
         if(DeletingPending)
@@ -39,7 +43,7 @@ export function FloorsPage() {
 
     if (isError || !floors) return <div>Error!</div>
 
-    const selectedFloor = floors.find(floor => floor.id === selectedFloorId);
+    const selectedFloor = floorList.find(floor => floor.id === selectedFloorId);
 
     return (
         <div className="floors-page-container">
@@ -51,7 +55,7 @@ export function FloorsPage() {
                     onChange={(e) => setSelectedFloorId(Number(e.target.value))}
                 >
                     <option value="">Choose a floor</option>
-                    {floors.map((floor) => (
+                    {floorList.map((floor) => (
                         <option key={floor.id} id={floor.id+""} value={floor.id}>
                             {floor.name}
                         </option>
@@ -77,8 +81,8 @@ export function FloorsPage() {
                         onClose={() => setOpenAddModal(false)}
                         typeSpace={TypeSpace.floor}
                         onChange={(newFloor) => {
-                            addFloorToSelect({...newFloor,id:newFloor.id!});
                             setOpenAddModal(false);
+                            setFloorList(prev => [...prev, newFloor]);
                         }}
                     />
                 </div>

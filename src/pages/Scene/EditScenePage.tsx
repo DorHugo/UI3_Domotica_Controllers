@@ -1,6 +1,6 @@
-import {useScene} from "../hooks/useScene.ts";
+import {useScene} from "../../hooks/useScene.ts";
 import {CircularProgress} from "@mui/material";
-import {TransformScenePage} from "../components/Scene/TransformScenePage.tsx";
+import {TransformScenePage} from "../../components/Scene/TransformScenePage.tsx";
 import {useParams} from "react-router";
 
 

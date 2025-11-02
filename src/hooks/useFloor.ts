@@ -12,7 +12,7 @@ export function useFloor(id: number) {
     return {
         isLoading,
         isError,
-        floor,
+        floor
     }
 }
 

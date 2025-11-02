@@ -8,15 +8,16 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {TypeSpace} from "../../model/TypeSpace.ts";
 import {useParams} from "react-router";
 import {SpaceFormFields} from "./SpaceFromFields.tsx";
-import type {Space} from "../../model/Space.ts";
 import {useAddFloor} from "../../hooks/useFloor.ts";
 import {useAddRoom} from "../../hooks/useRoom.ts";
+import type {Floor} from "../../model/Floor.ts";
+import type {Room} from "../../model/Room.ts";
 
 export interface addSpaceForm {
     open: boolean;
     typeSpace: TypeSpace;
     onClose: () => void;
-    onChange?: (updated: Space) => void;
+    onChange?: (updated: Floor | Room) => void;
 }
 
 
@@ -58,33 +59,35 @@ export function AddSpaceForm({typeSpace,onClose,open,onChange}: addSpaceForm) {
             <DialogTitle>
                 {typeSpace === TypeSpace.floor ? "Nieuwe verdieping toevoegen" : "Nieuwe kamer toevoegen"}
             </DialogTitle>
-                <DialogContent dividers>
-                    <SpaceFormFields register={register} errors={errors} />
-                    {(isPendingFloor || isPendingRoom) && (
-                        <Stack alignItems="center" sx={{ mt: 2 }}>
-                            <CircularProgress />
-                        </Stack>
-                    )}
-                    {(isErrorFloor || isErrorRoom) && (
-                        <Alert severity="error" sx={{ mt: 2 }}>
-                            Something went wrong while adding Space
-                        </Alert>
-                    )}
-                </DialogContent>
+            <DialogContent dividers sx={{ pt: 2 }}>
+                <Stack spacing={2}>
+                <SpaceFormFields register={register} errors={errors} />
+                </Stack>
+                {(isPendingFloor || isPendingRoom) && (
+                    <Stack alignItems="center" sx={{ mt: 2 }}>
+                        <CircularProgress />
+                    </Stack>
+                )}
+                {(isErrorFloor || isErrorRoom) && (
+                    <Alert severity="error" sx={{ mt: 2 }}>
+                        Something went wrong while adding Space
+                    </Alert>
+                )}
+            </DialogContent>
 
-                <DialogActions>
-                    <Button onClick={handleCancel} color="secondary">
-                        Annuleren
-                    </Button>
-                    <Button
-                        type="submit"
-                        variant="contained"
-                        color="success"
-                        disabled={Object.keys(errors).length !== 0}
-                    >
-                        Opslaan
-                    </Button>
-                </DialogActions>
+            <DialogActions>
+                <Button onClick={handleCancel} color="secondary">
+                    Annuleren
+                </Button>
+                <Button
+                    type="submit"
+                    variant="contained"
+                    color="success"
+                    disabled={Object.keys(errors).length !== 0}
+                >
+                    Opslaan
+                </Button>
+            </DialogActions>
         </Dialog>
     );
 }
