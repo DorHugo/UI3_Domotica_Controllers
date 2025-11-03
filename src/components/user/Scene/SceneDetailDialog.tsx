@@ -5,6 +5,8 @@ import {useRangeControllers} from "../../../hooks/useController.ts";
 import {ControllerType} from "../../../model/ControllerType.ts";
 import {ControllerRoomNameLabel} from "../Controller/ControllerRoomNameLabel.tsx";
 import type {UserScene} from "../../../model/UserScene.ts";
+import {useUpdateUserScene} from "../../../hooks/useUserScene.ts";
+import StopIcon from '@mui/icons-material/Stop';
 
 interface SceneDetailDialogProp {
     onClose: () => void;
@@ -19,10 +21,24 @@ export function SceneDetailDialog({onClose,scene}:SceneDetailDialogProp) {
         controllers
     } = useRangeControllers(ids)
 
+    const {isError:isUpdateError,isPending,UpdateUserScene} = useUpdateUserScene()
+
     if(isLoading) return <CircularProgress />;
 
     if(isError || !controllers) return <div>Error</div>;
 
+
+    const handleIsActive = (scene: UserScene) => {
+        if(scene.isActive)
+        {
+            UpdateUserScene({...scene,isActive:false})
+        }else{
+            UpdateUserScene({...scene,isActive:true})
+        }
+        if(isPending) return <CircularProgress />;
+        if(isUpdateError) return <div>Error</div>;
+        onClose()
+    }
     return (<>
             <DialogTitle sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 1}}>
                 <Box sx={{display: 'flex', alignItems: 'center', gap: 2}}>
@@ -88,6 +104,7 @@ export function SceneDetailDialog({onClose,scene}:SceneDetailDialogProp) {
                     </Box>
                 ))}
 
+
                 <Button
                     variant="contained"
                     fullWidth
@@ -95,9 +112,10 @@ export function SceneDetailDialog({onClose,scene}:SceneDetailDialogProp) {
                     sx={{
                         mt: 3,
                     }}
-                    startIcon={<PlayArrowIcon/>}
+                    startIcon={scene.isActive ? <StopIcon/> : <PlayArrowIcon/>}
+                    onClick={() => handleIsActive(scene)}
                 >
-                    Activate Scene
+                    {scene.isActive ? 'Deactivate Scene' : 'Activate Scene'}
                 </Button>
             </DialogContent>
         </>

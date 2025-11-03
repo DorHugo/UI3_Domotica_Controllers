@@ -96,6 +96,10 @@ export async function updateScene(scene:Scene){
     const {data: sceneData} = await axios.put<Scene>(`/Scenes/${scene.id}`,scene)
     return sceneData
 }
+export async function updateUserScene(userScene:UserScene){
+    const {data: sceneData} = await axios.put<UserScene>(`/UserScenes/${userScene.id}`,userScene)
+    return sceneData
+}
 
 export async function getAllScenes(){
     const {data: scenes} = await axios.get<Scene[]>(`/Scenes`)

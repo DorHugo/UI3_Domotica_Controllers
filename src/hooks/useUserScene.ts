@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {UserScene} from "../model/UserScene.ts";
-import {AddUserScene, getAllActiveUserScenes, getAllUserScenes} from "../services/dataService.ts";
+import {AddUserScene, getAllActiveUserScenes, getAllUserScenes, updateUserScene} from "../services/dataService.ts";
 
 
 export function useAddUserScene() {
@@ -48,4 +48,19 @@ export function useAllActiveUserScenes(){
         isError,
         userScenes
     }
+}
+
+export function useUpdateUserScene() {
+    const queryClient = useQueryClient()
+
+    const {mutate: UpdateUserScene, isPending, isError} = useMutation({
+        mutationFn: (userScene: UserScene) => {
+            return  updateUserScene(userScene)
+        },
+        onSuccess: async (userScene: UserScene) => {
+            await queryClient.invalidateQueries({queryKey: ["UserScene"]})
+            await queryClient.invalidateQueries({queryKey: ["UserScene", userScene.id]})
+        }
+    })
+    return {UpdateUserScene, isPending, isError}
 }

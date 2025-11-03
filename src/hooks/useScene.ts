@@ -5,7 +5,7 @@ import type {Scene} from "../model/Scene.ts";
 
 export function useAllScenes(){
     const {isLoading, isError, data: scenes} = useQuery({
-        queryKey: ['rooms'],
+        queryKey: ['Scene'],
         queryFn: () => getAllScenes()
     })
 

@@ -374,7 +374,7 @@
       "name": "owner",
       "description": "aeaea",
       "image": "eaeaeae",
-      "isActive": true,
+      "isActive": false,
       "controllerValue": [
         {
           "id": 3,
