@@ -31,31 +31,34 @@ export function Room3D({height,width,controllers}:Room3DProps){
         {/* Vloer */}
         <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[width, height]} />
-            <meshStandardMaterial color="#e0e0e0" />
+            <meshStandardMaterial color="#8B4513" />
         </mesh>
 
         {/* Linker muur */}
         <mesh position={[-centerX, WALL_HEIGHT / 2, 0]}>
             <boxGeometry args={[WALL_THICKNESS, WALL_HEIGHT, height]} />
-            <meshStandardMaterial color="#cccccc" />
+            <meshStandardMaterial color="#B22222" />
+
         </mesh>
 
         {/* Rechter muur */}
         <mesh position={[centerX, WALL_HEIGHT / 2, 0]}>
             <boxGeometry args={[WALL_THICKNESS, WALL_HEIGHT, height]} />
-            <meshStandardMaterial color="#cccccc" />
+            <meshStandardMaterial color="#B22222" />
+
         </mesh>
 
         {/* Achter muur */}
         <mesh position={[0, WALL_HEIGHT / 2, -centerZ]}>
             <boxGeometry args={[width, WALL_HEIGHT, WALL_THICKNESS]} />
-            <meshStandardMaterial color="#cccccc" />
+            <meshStandardMaterial color="#B22222" />
+
         </mesh>
 
         {/* Voor muur */}
         <mesh position={[0, WALL_HEIGHT / 2, centerZ]}>
             <boxGeometry args={[width, WALL_HEIGHT, WALL_THICKNESS]} />
-            <meshStandardMaterial color="#cccccc" />
+            <meshStandardMaterial color="#B22222" />
         </mesh>
 
         {/* Controllers */}

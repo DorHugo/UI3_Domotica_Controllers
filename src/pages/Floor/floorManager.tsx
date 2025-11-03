@@ -7,6 +7,7 @@ import {TypeSpace} from "../../model/TypeSpace.ts";
 import {useEffect, useState} from "react";
 import RoomList from "../../components/Room/RoomList.tsx";
 import ViewInArIcon from "@mui/icons-material/ViewInAr";
+import {Floor3DCanvas} from "../../components/3d/Floor/Floor3DCanvas.tsx";
 
 export function FloorManager() {
     const {id} = useParams<{ id: string }>()
@@ -14,15 +15,17 @@ export function FloorManager() {
     const {floor, isLoading: floorLoading, isError: floorError} = useFloor(Number(id));
     const [currentFloor, setCurrentFloor] = useState(floor);
 
+
     useEffect(() => {
         setCurrentFloor(floor!);
     }, [floor]);
+
+    const [show3D, setShow3D] = useState(false);
 
     if (floorLoading)
         return <CircularProgress/>
     if (floorError || !floor)
         return <div>Error!</div>
-
     return (
         <div className="d-flex flex-row flex-wrap justify-content-center align-items-center">
             <Stack gap={2}>
@@ -42,11 +45,19 @@ export function FloorManager() {
                         color="primary"
                         startIcon={<ViewInArIcon />}
                         sx={{ width: "fit-content" }}
+                        onClick={() => setShow3D(true)}
                     >
                         See 3D View
                     </Button>
                 </Stack>
-
+                <Floor3DCanvas
+                    height={floor.height}
+                    width={floor.width}
+                    open={show3D}
+                    floorId={floor.id!}
+                    onClose={() => setShow3D(false)}
+                    floorName={floor.name}
+                />
                 <div className="d-flex flex-column">
                     {currentFloor && (
                         <UpdateSpaceForm
