@@ -7,15 +7,30 @@ import type {Controller} from "../../model/Controller.ts";
 
 interface RoomControllerListProps {
     room: Room;
+    searchQuery: string;
 }
 
-export function RoomControllerList({room}: RoomControllerListProps) {
+export function RoomControllerList({room, searchQuery}: RoomControllerListProps) {
     const {isLoading, isError, controllers} = useAllControllersFromRoom(room.id!)
     const {isPending:isPendingController, isError:isErrorController, updateControllerMutation} = useUpdateController()
 
 
     if (isLoading) return <CircularProgress/>
     if (isError || !controllers) return <div>Error: {isError}</div>
+
+
+    const filteredControllers = controllers.filter(controller => {
+        const query = searchQuery.toLowerCase();
+        const controllerTypeName = ControllerType[controller.type].toLowerCase();
+        const roomName = room.name.toLowerCase();
+
+        return controllerTypeName.includes(query) || roomName.includes(query);
+    });
+
+    if (filteredControllers.length === 0) {
+        return null;
+    }
+
 
     const handleSwitchToggle = (controller:Controller) => {
         if(controller.value !== 0){
@@ -41,7 +56,7 @@ export function RoomControllerList({room}: RoomControllerListProps) {
             return <div>Error!</div>
     }
     return (
-        controllers.map(controller => (
+        filteredControllers.map(controller => (
             <Box key={controller.id}>
                 <Box sx={{display: 'flex', alignItems: 'center', gap: 2, mb: 2}}>
                     <Avatar sx={{

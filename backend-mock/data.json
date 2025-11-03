@@ -244,7 +244,7 @@
       "name": "Licht Receptie",
       "type": 0,
       "defaultValue": 0,
-      "value": 31,
+      "value": 1,
       "roomId": 1,
       "x": 50,
       "y": 50,
@@ -315,6 +315,30 @@
       "x": 100,
       "y": 80,
       "description": "Verwarming Kantoor 102"
+    },
+    {
+      "name": "Begane grond",
+      "type": 0,
+      "upcCode": "ea",
+      "defaultValue": 0,
+      "value": 10,
+      "roomId": 9,
+      "x": 84,
+      "y": 88.75,
+      "description": "fzaqea",
+      "id": 14
+    },
+    {
+      "name": "eaeaea",
+      "type": 1,
+      "upcCode": "aeaea",
+      "defaultValue": 0,
+      "value": 15,
+      "roomId": 9,
+      "x": 95,
+      "y": 50.75,
+      "description": "eaea",
+      "id": 15
     }
   ],
   "scenes": [
@@ -325,19 +349,9 @@
       "image": "",
       "controllerValue": [
         {
-          "id": 1,
-          "controllerName": "Licht Receptie",
-          "value": 17
-        },
-        {
-          "id": 6,
-          "controllerName": "Verwarming Vergaderzaal",
-          "value": 26
-        },
-        {
-          "id": 5,
-          "controllerName": "Licht Vergaderzaal",
-          "value": 0
+          "id": 10,
+          "controllerName": "Licht Kantoor 101",
+          "value": 55
         }
       ],
       "sceneTimeSlot": {
@@ -353,6 +367,27 @@
         "name": "Piet de User",
         "role": "User"
       }
+    }
+  ],
+  "userscenes": [
+    {
+      "name": "owner",
+      "description": "aeaea",
+      "image": "eaeaeae",
+      "isActive": true,
+      "controllerValue": [
+        {
+          "id": 3,
+          "controllerName": "Licht Wachtruimte",
+          "value": 45
+        },
+        {
+          "id": 11,
+          "controllerName": "Audio Kantoor 101",
+          "value": 5
+        }
+      ],
+      "id": 1
     }
   ],
   "owners": [

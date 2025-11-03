@@ -5,10 +5,11 @@ import {RoomControllerList} from "./RoomControllerList.tsx";
 
 interface FloorControllerListProps {
     floor:Floor;
+    searchQuery: string;
 }
 
 
-export function FloorControllerList({floor}: FloorControllerListProps) {
+export function FloorControllerList({floor,searchQuery}: FloorControllerListProps) {
     const {isLoading,isError,rooms} = useRooms(floor.id!)
 
     if(isLoading) return <CircularProgress/>
@@ -17,7 +18,7 @@ export function FloorControllerList({floor}: FloorControllerListProps) {
     return (
         <>
             {rooms.map((room) => (
-                <RoomControllerList room={room}></RoomControllerList>
+                <RoomControllerList room={room} searchQuery={searchQuery}/>
             ))}
         </>
     )

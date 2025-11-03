@@ -1,14 +1,14 @@
 import {Avatar, Box, Button, CircularProgress, DialogContent, DialogTitle, IconButton, Typography} from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import CloseIcon from "@mui/icons-material/Close";
-import type {Scene} from "../../model/Scene.ts";
-import {useRangeControllers} from "../../hooks/useController.ts";
-import {ControllerType} from "../../model/ControllerType.ts";
-import {ControllerRoomNameLabel} from "./ControllerRoomNameLabel.tsx";
+import {useRangeControllers} from "../../../hooks/useController.ts";
+import {ControllerType} from "../../../model/ControllerType.ts";
+import {ControllerRoomNameLabel} from "../Controller/ControllerRoomNameLabel.tsx";
+import type {UserScene} from "../../../model/UserScene.ts";
 
 interface SceneDetailDialogProp {
     onClose: () => void;
-    scene:Scene;
+    scene:UserScene;
 }
 
 export function SceneDetailDialog({onClose,scene}:SceneDetailDialogProp) {

@@ -1,9 +1,9 @@
 import {type SyntheticEvent, useState} from 'react';
 import {Box, Paper, Tab, Tabs, TextField, Typography,} from '@mui/material';
-import {ScheduledScenes} from "../components/user/ScheduledScenes.tsx";
-import {ActiveScenes} from "../components/user/ActiveScenes.tsx";
-import {ScenesTab} from "../components/user/ScenesTab.tsx";
-import {ControllersTab} from "../components/user/ControllersTab.tsx";
+import {ScheduledScenes} from "../../components/user/Scene/ScheduledScenes.tsx";
+import {ActiveScenes} from "../../components/user/Scene/ActiveScenes.tsx";
+import {ScenesTab} from "../../components/user/Scene/ScenesTab.tsx";
+import {ControllersTab} from "../../components/user/Controller/ControllersTab.tsx";
 
 export function UserDashboard() {
     const [searchQuery, setSearchQuery] = useState('');
@@ -63,15 +63,15 @@ export function UserDashboard() {
                 <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 3 }}>
                     <Box sx={{ flex: 1 }}>
                         {activeTab === 0 ? (
-                           <ControllersTab />
+                           <ControllersTab searchQuery={searchQuery} />
                         ) : (
-                            <ScenesTab/>
+                            <ScenesTab searchQuery={searchQuery}/>
                         )}
                     </Box>
 
                     {/* Right Sidebar */}
                     <Box sx={{ width: { xs: '100%', lg: 350 } }}>
-                        {/* Active Scenes: TODO : ZORGEN DAT DE ACTIVE EN SCHEDULED WORDEN OPGEDEELD */}
+                        {/* Active Scenes*/}
                         <ActiveScenes/>
                         {/* Scheduled Scenes */}
                         <ScheduledScenes/>

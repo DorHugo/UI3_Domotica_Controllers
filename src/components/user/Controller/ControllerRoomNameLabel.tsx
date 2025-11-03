@@ -1,6 +1,6 @@
-import type {Controller} from "../../model/Controller.ts";
+import type {Controller} from "../../../model/Controller.ts";
 import {CircularProgress} from "@mui/material";
-import {useRoom} from "../../hooks/useRoom.ts";
+import {useRoom} from "../../../hooks/useRoom.ts";
 
 
 interface ControllerRoomNameLabelProps{

@@ -1,12 +1,13 @@
 import {Box, CircularProgress, Paper, Typography} from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import {useAllScenes} from "../../hooks/useScene.ts";
+import {useAllActiveUserScenes} from "../../../hooks/useUserScene.ts";
 
 
 export function ActiveScenes(){
-    const {isLoading,isError,scenes} = useAllScenes();
+    const {isLoading,isError,userScenes} = useAllActiveUserScenes();
+
     if(isLoading) return <CircularProgress />;
-    if(isError || !scenes) return <div>Error</div>;
+    if(isError || !userScenes) return <div>Error</div>;
 
     return (<Paper sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, mb: 3 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
@@ -15,9 +16,8 @@ export function ActiveScenes(){
                 Active Scenes
             </Typography>
         </Box>
-        {scenes.map((scene) => (
+        {userScenes.map((UserScene) => (
             <Box
-                key={scene.id}
                 sx={{
                     display: 'flex',
                     alignItems: 'center',
@@ -42,10 +42,10 @@ export function ActiveScenes(){
                 />
                 <Box sx={{ flex: 1 }}>
                     <Typography variant="subtitle2" fontWeight="600" sx={{ fontSize: { xs: '0.85rem', md: '0.875rem' } }}>
-                        {scene.name}
+                        {UserScene.name}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                        <div>{scene.sceneTimeSlot.startTime} : {scene.sceneTimeSlot.endTime}</div>
+                        {UserScene.description}
                     </Typography>
                 </Box>
             </Box>

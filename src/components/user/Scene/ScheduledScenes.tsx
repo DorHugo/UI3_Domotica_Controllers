@@ -1,13 +1,13 @@
 import {Box, Chip, CircularProgress, Divider, Paper, Typography} from "@mui/material";
 import ScheduleIcon from "@mui/icons-material/Schedule";
-import {useAllScenes} from "../../hooks/useScene.ts";
+import {useAllScenes} from "../../../hooks/useScene.ts";
 
 
 export function ScheduledScenes() {
     const {isLoading,isError,scenes} = useAllScenes();
     if(isLoading) return <CircularProgress />;
     if(isError || !scenes) return <div>Error</div>;
-
+    console.log(scenes);
     return (<Paper sx={{p: {xs: 2, md: 3}, borderRadius: 3}}>
         <Box sx={{display: 'flex', alignItems: 'center', gap: 1, mb: 3}}>
             <ScheduleIcon sx={{color: '#3f51b5'}}/>
@@ -28,7 +28,11 @@ export function ScheduledScenes() {
                     />
                 </Box>
                 <Box sx={{display: 'flex', gap: 0.5, flexWrap: 'wrap'}}>
-                    <div>{scene.sceneTimeSlot.startTime} : {scene.sceneTimeSlot.endTime}</div>
+                    {scene.sceneTimeSlot ? (
+                        <div>{scene.sceneTimeSlot.startTime} : {scene.sceneTimeSlot.endTime}</div>
+                    ) : (
+                        <div>No schedule set</div>
+                    )}
                 </Box>
                 <Divider sx={{mt: 2}}/>
             </Box>

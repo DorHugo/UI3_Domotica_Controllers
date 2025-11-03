@@ -1,7 +1,7 @@
 import {Button, Stack,} from "@mui/material";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {userSceneSchema, type UserSceneSchemaValues} from "../../validation/userSceneSchema.ts";
+import {userSceneSchema, type UserSceneSchemaValues} from "../../../validation/userSceneSchema.ts";
 import {UserSceneGenaralFormFields} from "./UserSceneFormFields.tsx";
 
 export interface generalUserScene{

@@ -1,6 +1,6 @@
 import {Box, TextField} from "@mui/material";
 import type {FieldErrors, UseFormRegister} from "react-hook-form";
-import type {UserSceneSchemaValues} from "../../validation/userSceneSchema.ts";
+import type {UserSceneSchemaValues} from "../../../validation/userSceneSchema.ts";
 
 
 interface UserSceneFormFieldsProps {

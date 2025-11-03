@@ -14,7 +14,8 @@ import {ScenesPage} from "./pages/Scene/ScenesPage.tsx";
 import {AddScenePage} from "./pages/Scene/AddScenePage.tsx";
 import {EditScenePage} from "./pages/Scene/EditScenePage.tsx";
 import {Canvas3d} from "./components/3d/Canvas.tsx";
-import {UserDashboard} from "./pages/UserDashboard.tsx";
+import {UserDashboard} from "./pages/User/UserDashboard.tsx";
+import {AddUserScenePage} from "./pages/User/addUserScene.tsx";
 
 
 axios.defaults.baseURL = "http://localhost:3001/";
@@ -38,6 +39,7 @@ function App() {
                     <Route path="/admin/floor/:id" element={<FloorManager/>}></Route>
                     <Route path="/admin/floor/:id/room/:roomid" element={<RoomManager/>}></Route>
                     <Route path="/user/dashboard" element={<UserDashboard/>}></Route>
+                    <Route path="/user/scene/add" element={<AddUserScenePage/>}></Route>
                 </Routes>
             </BrowserRouter>
         </QueryClientProvider>

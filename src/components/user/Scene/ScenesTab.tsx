@@ -1,18 +1,33 @@
-import {useAllScenes} from "../../hooks/useScene.ts";
 import {Box, Card, CardContent, CircularProgress, Dialog, IconButton, Typography} from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import InfoIcon from "@mui/icons-material/Info";
 import {SceneDetailDialog} from "./SceneDetailDialog.tsx";
 import {useState} from "react";
-import type {Scene} from "../../model/Scene.ts";
+import {useAllUserScenes} from "../../../hooks/useUserScene.ts";
+import type {UserScene} from "../../../model/UserScene.ts";
 
+interface ScenesTabProps {
+    searchQuery: string;
+}
 
-export function ScenesTab(){
-    const {isLoading,isError,scenes} = useAllScenes();
-    const [selectedScene, setSelectedScene] = useState<Scene | null >(null);
+export function ScenesTab({searchQuery}: ScenesTabProps){
+    const {isLoading,isError,userScenes:scenes} = useAllUserScenes();
+    const [selectedScene, setSelectedScene] = useState<UserScene | null >(null);
 
     if(isLoading) return <CircularProgress />;
     if(isError || !scenes) return <div>Error</div>;
+
+    const filteredScenes = scenes.filter(scene => {
+        const query = searchQuery.toLowerCase();
+        const sceneName = scene.name.toLowerCase();
+
+        return sceneName.includes(query);
+    });
+
+    if (filteredScenes.length === 0) {
+        return null;
+    }
+
 
     return(
         <Box>
@@ -20,7 +35,7 @@ export function ScenesTab(){
                 Available Scenes
             </Typography>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }, gap: 2 }}>
-                {scenes.map((scene) => (
+                {filteredScenes.map((scene) => (
                     <Card
                         key={scene.id}
                         sx={{

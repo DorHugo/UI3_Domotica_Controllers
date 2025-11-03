@@ -1,8 +1,10 @@
-import {useFloors} from "../../hooks/useFloors.ts";
+import {useFloors} from "../../../hooks/useFloors.ts";
 import {Box, CircularProgress, Paper, Typography} from "@mui/material";
-import {FloorControllerList} from "./FloorControllerList.tsx";
-
-export function ControllersTab(){
+import {FloorControllerList} from "../FloorControllerList.tsx";
+interface ControllersTabProps {
+    searchQuery: string;
+}
+export function ControllersTab({searchQuery}: ControllersTabProps){
     const {isLoading,isError,floors} = useFloors()
 
     if(isLoading) return <CircularProgress/>
@@ -18,7 +20,7 @@ export function ControllersTab(){
                         </Typography>
                     </Box>
                     <Box sx={{ p: { xs: 2, md: 3 } }}>
-                        <FloorControllerList floor={floor}/>
+                        <FloorControllerList floor={floor} searchQuery={searchQuery}/>
                     </Box>
                 </Paper>
             ))}
