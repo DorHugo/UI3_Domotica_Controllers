@@ -117,7 +117,7 @@ export function RoomManager() {
                         controllers={controllers}
                         open={show3D}
                         onClose={() => setShow3D(false)}
-                        roomName={currentRoom!.name}
+                        roomName={currentRoom!.name ?? ""}
                     />
                     <Box
                         sx={{

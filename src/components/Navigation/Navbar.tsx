@@ -1,21 +1,29 @@
-import {Link} from "react-router-dom";
-import {Container, Nav, Navbar} from 'react-bootstrap';
-import {useState} from "react";
-import { AccountType} from "../../model/User/Account.ts";
+// components/Navigation/Navbar.tsx
+import { Link } from "react-router-dom";
+import { Container, Nav, Navbar } from 'react-bootstrap';
+import { AccountType } from "../../model/User/Account.ts";
+import { IconButton } from '@mui/material';
+import { Brightness4, Brightness7 } from '@mui/icons-material';
+import { useUser } from "../../hooks/useUser.ts";
+import { useColorScheme } from '@mui/material/styles';
 
+export function NavBar() {
+    const { role, setRole } = useUser();
+    const { mode, setMode } = useColorScheme();
 
-export function NavBar(){
-    const [currentRole, setCurrentRole] = useState<AccountType | null>(null);
-
-    const changeRole = (role: AccountType) => {
-        setCurrentRole(role);
+    const changeRole = (newRole: AccountType) => {
+        setRole(newRole);
     }
 
     const logout = () => {
-        setCurrentRole(null);
+        setRole(null);
     }
 
-    return(
+    const toggleDarkMode = () => {
+        setMode(mode === 'light' ? 'dark' : 'light');
+    }
+
+    return (
         <Navbar bg="primary" variant="dark" expand="lg" className="mb-3">
             <Container fluid>
                 <Navbar.Brand as={Link} to="/">
@@ -24,7 +32,19 @@ export function NavBar(){
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="ms-auto">
-                        {!currentRole && (
+                        {/* Dark Mode Toggle */}
+                        <Nav.Item className="d-flex align-items-center px-2">
+                            <IconButton
+                                onClick={toggleDarkMode}
+                                color="inherit"
+                                aria-label="toggle dark mode"
+                                sx={{ color: 'white' }}
+                            >
+                                {mode === 'dark' ? <Brightness7 /> : <Brightness4 />}
+                            </IconButton>
+                        </Nav.Item>
+
+                        {!role && (
                             <>
                                 <Nav.Link onClick={() => changeRole(AccountType.Admin)}>
                                     Login as Admin
@@ -35,7 +55,7 @@ export function NavBar(){
                             </>
                         )}
 
-                        {currentRole === AccountType.Admin && (
+                        {role === AccountType.Admin && (
                             <>
                                 <Nav.Link as={Link} to="/admin/floors">
                                     Floors
@@ -52,7 +72,7 @@ export function NavBar(){
                             </>
                         )}
 
-                        {currentRole === AccountType.User && (
+                        {role === AccountType.User && (
                             <>
                                 <Nav.Link as={Link} to="/user/dashboard">
                                     Dashboard
@@ -60,9 +80,9 @@ export function NavBar(){
                             </>
                         )}
 
-                        {currentRole && (
+                        {role && (
                             <Nav.Link onClick={logout}>
-                                Logout ({currentRole})
+                                Logout ({role})
                             </Nav.Link>
                         )}
                     </Nav>
