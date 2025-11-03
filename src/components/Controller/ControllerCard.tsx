@@ -2,7 +2,6 @@ import type {Controller} from "../../model/Controller.ts";
 import {Box, Card, CardContent, Chip, CircularProgress, IconButton, Typography, Stack, Divider} from "@mui/material";
 import {Link} from "react-router";
 import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
 import {useRoom} from "../../hooks/useRoom.ts";
 import {ControllerType} from "../../model/ControllerType.ts";
 import SettingsRemoteIcon from '@mui/icons-material/SettingsRemote';
@@ -74,18 +73,6 @@ export function ControllerCard({controller}: ControllerCardView) {
                                 <EditIcon fontSize="small"/>
                             </IconButton>
                         </Link>
-                        <IconButton
-                            size="small"
-                            sx={{
-                                bgcolor: "grey.100",
-                                "&:hover": {bgcolor: "error.light", color: "error.main"}
-                            }}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                            }}
-                        >
-                            <DeleteIcon fontSize="small"/>
-                        </IconButton>
                     </Stack>
                 </Box>
 

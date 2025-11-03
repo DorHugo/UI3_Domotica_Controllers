@@ -110,6 +110,10 @@ export async function getScene(id:number){
     const {data: scene} = await axios.get<Scene>(`/Scenes/${id}`)
     return scene
 }
+export async function getUserScene(id:number){
+    const {data: userScene} = await axios.get<UserScene>(`/UserScenes/${id}`)
+    return userScene
+}
 
 export async function AddScene(newScene:Scene){
     const {data: scene} = await axios.post<Scene>(`/Scenes`,newScene)

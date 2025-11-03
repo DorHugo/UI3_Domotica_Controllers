@@ -1,6 +1,5 @@
 import {Box, Card, CardContent, Chip, CircularProgress, IconButton, Typography, Stack} from "@mui/material";
 import type {Room} from "../../model/Room.ts";
-import DeleteIcon from "@mui/icons-material/Delete";
 import { Link } from "react-router";
 import EditIcon from "@mui/icons-material/Edit";
 import {useFloor} from "../../hooks/useFloor.ts";
@@ -70,18 +69,6 @@ export function RoomCard({room}:RoomCardView){
                                 <EditIcon fontSize="small" />
                             </IconButton>
                         </Link>
-                        <IconButton
-                            size="small"
-                            sx={{
-                                bgcolor: "grey.100",
-                                "&:hover": { bgcolor: "error.light", color: "error.main" }
-                            }}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                            }}
-                        >
-                            <DeleteIcon fontSize="small" />
-                        </IconButton>
                     </Stack>
                 </Box>
 

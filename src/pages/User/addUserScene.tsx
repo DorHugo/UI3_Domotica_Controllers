@@ -14,7 +14,6 @@ export function AddUserScenePage() {
     //inladen
     const {isLoading, isError, controllers} = useAllControllers();
 
-
     const [addedControllerList, setAddedControllerList] = useState<Controller[]>([])
     const [controllerList, setControllerList] = useState<Controller[]>(controllers ?? [])
 

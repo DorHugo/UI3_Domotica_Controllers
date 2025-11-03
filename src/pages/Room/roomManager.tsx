@@ -12,7 +12,7 @@ import {TabContext, TabList, TabPanel} from "@mui/lab";
 import {ControllersList} from "../../components/Controller/controllerList.tsx";
 import {useAllControllersFromRoom} from "../../hooks/useController.ts";
 import ViewInArIcon from '@mui/icons-material/ViewInAr';
-import {Room3DCanvas} from "../../components/3d/Room3DCanvas.tsx";
+import {Room3DCanvas} from "../../components/3d/Room/Room3DCanvas.tsx";
 
 
 export function RoomManager() {

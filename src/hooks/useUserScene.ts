@@ -1,6 +1,12 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {UserScene} from "../model/UserScene.ts";
-import {AddUserScene, getAllActiveUserScenes, getAllUserScenes, updateUserScene} from "../services/dataService.ts";
+import {
+    AddUserScene,
+    getAllActiveUserScenes,
+    getAllUserScenes,
+    getUserScene,
+    updateUserScene
+} from "../services/dataService.ts";
 
 
 export function useAddUserScene() {
@@ -63,4 +69,18 @@ export function useUpdateUserScene() {
         }
     })
     return {UpdateUserScene, isPending, isError}
+}
+
+
+export function useUserScene(id: number) {
+    const {isLoading, isError, data: userScene} = useQuery({
+        queryKey: ['UserScene',id],
+        queryFn: () => getUserScene(id)
+    })
+
+    return {
+        isLoading,
+        isError,
+        userScene
+    }
 }

@@ -5,6 +5,8 @@ import {SceneDetailDialog} from "./SceneDetailDialog.tsx";
 import {useState} from "react";
 import {useAllUserScenes} from "../../../hooks/useUserScene.ts";
 import type {UserScene} from "../../../model/UserScene.ts";
+import EditIcon from "@mui/icons-material/Edit";
+import { Link } from "react-router";
 
 interface ScenesTabProps {
     searchQuery: string;
@@ -65,6 +67,10 @@ export function ScenesTab({searchQuery}: ScenesTabProps){
                                 </Typography>
                                 <IconButton size="small">
                                     <InfoIcon fontSize="small" />
+                                </IconButton>
+                                <IconButton size="small" component={Link}
+                                            to={`/user/scene/update/${scene.id}`}>
+                                    <EditIcon fontSize="small" />
                                 </IconButton>
                             </Box>
                             <Typography variant="body2" color="text.secondary">

@@ -255,7 +255,7 @@
       "name": "Verwarming Receptie",
       "type": 1,
       "defaultValue": 16,
-      "value": 21,
+      "value": 17,
       "roomId": 1,
       "x": 100,
       "y": 80,
@@ -345,7 +345,7 @@
       "type": 2,
       "upcCode": "eaeaeaea",
       "defaultValue": 0,
-      "value": 0,
+      "value": 1,
       "roomId": 5,
       "x": 130,
       "y": 0,
@@ -357,7 +357,7 @@
       "type": 2,
       "upcCode": "69420TypeShit",
       "defaultValue": 0,
-      "value": 0,
+      "value": 1,
       "roomId": 5,
       "x": 0,
       "y": 28.75,
@@ -407,23 +407,28 @@
   ],
   "userscenes": [
     {
-      "name": "owner",
-      "description": "aeaea",
-      "image": "eaeaeae",
+      "id": 1,
+      "name": "Heel leuken sce",
+      "description": "Mega cool",
+      "image": "e",
       "isActive": false,
       "controllerValue": [
         {
           "id": 3,
           "controllerName": "Licht Wachtruimte",
-          "value": 45
+          "value": 80
         },
         {
           "id": 11,
           "controllerName": "Audio Kantoor 101",
           "value": 5
+        },
+        {
+          "id": 2,
+          "controllerName": "Verwarming Receptie",
+          "value": 21
         }
-      ],
-      "id": 1
+      ]
     }
   ],
   "owners": [

@@ -6,6 +6,7 @@ import {Button, CircularProgress, Stack} from "@mui/material";
 import {TypeSpace} from "../../model/TypeSpace.ts";
 import {useEffect, useState} from "react";
 import RoomList from "../../components/Room/RoomList.tsx";
+import ViewInArIcon from "@mui/icons-material/ViewInAr";
 
 export function FloorManager() {
     const {id} = useParams<{ id: string }>()
@@ -25,9 +26,24 @@ export function FloorManager() {
     return (
         <div className="d-flex flex-row flex-wrap justify-content-center align-items-center">
             <Stack gap={2}>
-                <Stack direction="row" gap={2}>
-                    <Button className="btn-primary">
-                        <Link to="/admin/floors">Go Back</Link>
+                <Stack direction="row" spacing={2}>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        sx={{ width: "fit-content" }}
+                    >
+                        <Link to="/admin/floors" style={{ textDecoration: "none", color: "inherit" }}>
+                            Go Back
+                        </Link>
+                    </Button>
+
+                    <Button
+                        variant="outlined"
+                        color="primary"
+                        startIcon={<ViewInArIcon />}
+                        sx={{ width: "fit-content" }}
+                    >
+                        See 3D View
                     </Button>
                 </Stack>
 

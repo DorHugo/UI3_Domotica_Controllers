@@ -1,5 +1,5 @@
 import { OrbitControls } from "@react-three/drei";
-import type {Controller} from "../../model/Controller.ts";
+import type {Controller} from "../../../model/Controller.ts";
 import {Canvas} from "@react-three/fiber";
 import {Dialog, DialogContent, DialogTitle, IconButton} from "@mui/material";
 import {Room3D} from "./Room3D.tsx";

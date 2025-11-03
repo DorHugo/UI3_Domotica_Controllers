@@ -1,8 +1,8 @@
-import type {Controller} from "../../model/Controller.ts";
+import type {Controller} from "../../../model/Controller.ts";
 import {useFrame} from "@react-three/fiber";
 import type {Group} from "three";
 import {useRef} from "react";
-import {ControllerComponent} from "./Controllers/ControllerComponents.tsx";
+import {ControllerComponent} from "../Controllers/ControllerComponents.tsx";
 
 interface Room3DProps {
     height: number;
