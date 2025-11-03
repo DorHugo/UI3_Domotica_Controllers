@@ -18,8 +18,8 @@ export const controllerSchema = z.object({
     defaultValue: z.number(),
     value: z.number(),
     roomId: z.number().optional(),
-    x: z.number().positive("X has to be positive"),
-    y: z.number().positive("Y has to be positive"),
+    x: z.number().min(0, { message: "Value must be 0 or greater" }),
+    y: z.number().min(0, { message: "Value must be 0 or greater" }),
     description: z.string().nullable()
 })
     .refine((data) => {

@@ -56,15 +56,17 @@ export function AddControllerModal({controller, onClose}: controllerViewPlan) {
             aria-describedby="modal-modal-description"
         >
             <Box component="form"
-                 sx={style}  onSubmit={handleSubmit(onSubmit)}>
+                 sx={style} onSubmit={handleSubmit(onSubmit)}>
                 <Typography variant="h5" className="mb-3 text-center">
                     Kamer / Controller Details
                 </Typography>
-                <ControllerFormFields
-                    errors={errors}
-                    watch={watch}
-                    register={register}
-                />
+                <Stack spacing={2}>
+                    <ControllerFormFields
+                        errors={errors}
+                        watch={watch}
+                        register={register}
+                    />
+                </Stack>
                 <Stack spacing={3}>
                     <Stack direction="row" spacing={2} className="mt-3 justify-content-end">
                         <Button variant="contained" color="primary" type="submit">

@@ -339,6 +339,42 @@
       "y": 50.75,
       "description": "eaea",
       "id": 15
+    },
+    {
+      "name": "Begane grond",
+      "type": 2,
+      "upcCode": "eaeaeaea",
+      "defaultValue": 0,
+      "value": 0,
+      "roomId": 5,
+      "x": 130,
+      "y": 0,
+      "description": "Gezellige woonkamer met uitzicht",
+      "id": 16
+    },
+    {
+      "name": "Begane grond",
+      "type": 2,
+      "upcCode": "69420TypeShit",
+      "defaultValue": 0,
+      "value": 0,
+      "roomId": 5,
+      "x": 0,
+      "y": 28.75,
+      "description": "",
+      "id": 17
+    },
+    {
+      "name": "Heating",
+      "type": 1,
+      "upcCode": "aeaea",
+      "defaultValue": 0,
+      "value": 16,
+      "roomId": 5,
+      "x": 156,
+      "y": 146.375,
+      "description": "aeae",
+      "id": 18
     }
   ],
   "scenes": [
