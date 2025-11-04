@@ -15,10 +15,10 @@ export function UserDashboard() {
     };
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: '#f5f7fa', p: { xs: 2, sm: 3, md: 4 } }}>
+        <Box sx={{ minHeight: '100vh', p: { xs: 2, sm: 3, md: 4 } }}>
             <Box sx={{ maxWidth: 1400, mx: 'auto' }}>
                 <Box sx={{ mb: { xs: 3, md: 4 } }}>
-                    <Typography variant="h3" fontWeight="bold" sx={{ mb: 1, color: '#2c3e50', fontSize: { xs: '1.75rem', md: '3rem' } }}>
+                    <Typography variant="h3" fontWeight="bold" sx={{ mb: 1, fontSize: { xs: '1.75rem', md: '3rem' } }}>
                         Dashboard
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
@@ -34,9 +34,7 @@ export function UserDashboard() {
                     sx={{
                         mb: 3,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: 'white',
                             borderRadius: 3,
-                            '& fieldset': { borderColor: '#e0e0e0' },
                         }
                     }}
                 />
@@ -47,7 +45,6 @@ export function UserDashboard() {
                         onChange={handleTabChange}
                         variant="fullWidth"
                         sx={{
-                            bgcolor: 'white',
                             '& .MuiTab-root': {
                                 textTransform: 'none',
                                 fontSize: { xs: 14, md: 16 },
@@ -69,11 +66,8 @@ export function UserDashboard() {
                         )}
                     </Box>
 
-                    {/* Right Sidebar */}
                     <Box sx={{ width: { xs: '100%', lg: 350 } }}>
-                        {/* Active Scenes*/}
                         <ActiveScenes/>
-                        {/* Scheduled Scenes */}
                         <ScheduledScenes/>
                     </Box>
                 </Box>

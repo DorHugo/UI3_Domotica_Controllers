@@ -1,7 +1,7 @@
 // components/Navigation/Navbar.tsx
 import { Link } from "react-router-dom";
 import { Container, Nav, Navbar } from 'react-bootstrap';
-import { AccountType } from "../../model/User/Account.ts";
+import { AccountType } from "../../model/User/AccountType.ts";
 import { IconButton } from '@mui/material';
 import { Brightness4, Brightness7 } from '@mui/icons-material';
 import { useUser } from "../../hooks/useUser.ts";

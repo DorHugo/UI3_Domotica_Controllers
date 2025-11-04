@@ -25,7 +25,6 @@ export function ActiveScenes(){
                     mb: 2,
                     p: 2,
                     borderRadius: 2,
-                    bgcolor: '#f5f5f5',
                 }}
             >
                 <Box

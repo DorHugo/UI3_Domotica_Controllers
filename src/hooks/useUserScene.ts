@@ -2,6 +2,7 @@ import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {UserScene} from "../model/UserScene.ts";
 import {
     AddUserScene,
+    DeleteUserScene,
     getAllActiveUserScenes,
     getAllUserScenes,
     getUserScene,
@@ -82,5 +83,26 @@ export function useUserScene(id: number) {
         isLoading,
         isError,
         userScene
+    }
+}
+
+export function useDeleteUserScene() {
+    const queryClient = useQueryClient()
+    const {
+        mutate,
+        isPending,
+        isError,
+    } = useMutation(
+        {
+            mutationFn: (userSceneId: number) => {
+                return DeleteUserScene(userSceneId)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['UserScene']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        DeleteUserScene:mutate,
     }
 }

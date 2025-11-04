@@ -7,11 +7,12 @@ import {ControllerType} from "../../model/ControllerType.ts";
 import {AddControllerModal} from "../../components/Controller/addController.tsx";
 import {TypeButton} from "../../components/Controller/Type.tsx";
 import {UpdateSpaceForm} from "../../components/Space/updateSpaceForm.tsx";
-import {Box, Button, CircularProgress, Stack, Tab, Typography, Alert} from "@mui/material"
+import {Box, Button, CircularProgress, Stack, Tab, Typography, Alert, Container, Grid} from "@mui/material"
 import {TabContext, TabList, TabPanel} from "@mui/lab";
 import {ControllersList} from "../../components/Controller/controllerList.tsx";
 import {useAllControllersFromRoom} from "../../hooks/useController.ts";
 import ViewInArIcon from '@mui/icons-material/ViewInAr';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {Room3DCanvas} from "../../components/3d/Room/Room3DCanvas.tsx";
 
 
@@ -19,31 +20,21 @@ export function RoomManager() {
     const {roomid} = useParams<{ roomid: string }>()
     const {id} = useParams<{ id: string }>()
 
-    const {room, isLoading: roomLoading, isError: roomError} = useRoom(Number(roomid));
-    const [currentRoom, setCurrentRoom] = useState(room);
+    const {room, isLoading: isRoomLoading, isError: isRoomError} = useRoom(Number(roomid));
+    const {isLoading: isControllersLoading, isError: isControllersError, controllers} = useAllControllersFromRoom(Number(roomid))
 
+    const [currentRoom, setCurrentRoom] = useState(room);
     const [modalOpen, setModalOpen] = useState(false);
     const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
-
     const [selectedType, setSelectedType] = useState<ControllerType | null>(null);
     const [value, setValue] = useState('1');
+    const [show3D, setShow3D] = useState(false)
 
-    const [show3D, setShow3D] = useState(false);
-
-    //TODO : Use effect kan miss weg
     useEffect(() => {
-        setCurrentRoom(room!);
+        if (room) {
+            setCurrentRoom(room);
+        }
     }, [room]);
-    //TODO  miss andere manier?
-    const {isLoading,isError,controllers} = useAllControllersFromRoom(Number(roomid))
-
-    if (isLoading) {
-        return true
-    }
-
-    if (isError || !controllers) {
-        return true
-    }
 
 
     const handleChange = (event: SyntheticEvent, newValue: string) => {
@@ -51,229 +42,226 @@ export function RoomManager() {
         setValue(newValue);
     };
 
-    if (roomLoading)
-        return <CircularProgress/>
-    if (roomError || !room)
-        return <div>Error!</div>
-
-    return (
-        <div
-            style={{
-                width: "100%",
-                minHeight: "100vh",
-                padding: "2rem",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                backgroundColor: "#f5f5f5"
-            }}
-        >
-            <Typography variant="h4" fontWeight="bold" gutterBottom textAlign="center">
-                {currentRoom?.name || "Loading..."}
-            </Typography>
+    if (isRoomLoading || isControllersLoading) {
+        return (
             <Box
                 sx={{
                     display: "flex",
-                    flexDirection: { xs: "column", md: "row" },
-                    gap: 4,
-                    alignItems: "flex-start",
-                    width: "100%",
-                    maxWidth: "1100px",
-                    justifyContent: "flex-start",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    minHeight: "400px"
                 }}
             >
-                <Box
-                    sx={{
-                        flex: { xs: "1 1 100%", md: "0 0 25%" },
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 3,
-                    }}
-                >
-                    <Stack direction="row" spacing={2}>
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            sx={{ width: "fit-content" }}
-                        >
-                            <Link to="/admin/floors" style={{ textDecoration: "none", color: "inherit" }}>
-                                Go Back
-                            </Link>
-                        </Button>
+                <CircularProgress />
+            </Box>
+        );
+    }
 
-                        <Button
-                            variant="outlined"
-                            color="primary"
-                            startIcon={<ViewInArIcon />}
-                            sx={{ width: "fit-content" }}
-                            onClick={() => setShow3D(true)}
-                        >
-                            See 3D View
-                        </Button>
-                    </Stack>
-                    <Room3DCanvas
-                        height={room.height}
-                        width={room.width}
-                        controllers={controllers}
-                        open={show3D}
-                        onClose={() => setShow3D(false)}
-                        roomName={currentRoom!.name ?? ""}
-                    />
-                    <Box
-                        sx={{
-                            p: 3,
-                            border: "1px solid #ddd",
-                            borderRadius: 2,
-                            boxShadow: 2,
-                            backgroundColor: "#fafafa",
-                        }}
+    if (isRoomError || !room) {
+        return (
+            <Box sx={{ display: "flex", justifyContent: "center", p: 3 }}>
+                <Alert severity="error">Error loading room</Alert>
+            </Box>
+        );
+    }
+
+    if (isControllersError || !controllers) {
+        return (
+            <Box sx={{ display: "flex", justifyContent: "center", p: 3 }}>
+                <Alert severity="error">Error loading controllers</Alert>
+            </Box>
+        );
+    }
+
+    return (
+        <Container maxWidth="xl" sx={{ py: 3 }}>
+            <Stack spacing={3} alignItems="center">
+                <Stack direction="row" spacing={2}>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        startIcon={<ArrowBackIcon />}
+                        component={Link}
+                        to={`/admin/floor/${id}`}
+                        sx={{ textDecoration: "none" }}
                     >
-                        {currentRoom && (
-                            <UpdateSpaceForm
-                                space={currentRoom}
-                                typeSpace={TypeSpace.room}
-                                onChange={async (updatedRoom) => {
-                                    setCurrentRoom({
-                                        ...updatedRoom,
-                                        floorId: Number(id),
-                                    });
-                                }}
-                            />
-                        )}
-                    </Box>
-                </Box>
+                        Go Back
+                    </Button>
 
-                <Box
-                    sx={{
-                        flex: { xs: "1 1 100%", md: "0 0 65%" },
-                        border: "1px solid #ddd",
-                        borderRadius: 2,
-                        boxShadow: 2,
-                        backgroundColor: "#fff",
-                    }}
-                >
+                    <Button
+                        variant="outlined"
+                        color="primary"
+                        startIcon={<ViewInArIcon />}
+                        onClick={() => setShow3D(true)}
+                    >
+                        See 3D View
+                    </Button>
+                </Stack>
 
-                    <TabContext value={value}>
-                        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                            <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
-                                <Tab label="Interactive Room Plan" value="1" />
-                                <Tab label="Controller List" value="2" />
-                            </TabList>
-                        </Box>
+                <Room3DCanvas
+                    height={room.height}
+                    width={room.width}
+                    controllers={controllers}
+                    open={show3D}
+                    onClose={() => setShow3D(false)}
+                    roomName={currentRoom?.name ?? room.name}
+                />
 
-                        <TabPanel
-                            value="1"
-                            sx={{
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                minHeight: "400px",
-                                p: 0,
-                                pt: 0,
-                            }}
-                        >
-                            <Stack spacing={2} width="100%">
+                <Grid container spacing={4} justifyContent="center">
+                    <Grid item xs={12} lg={5} sx={{ display: "flex", justifyContent: "center" }}>
+                        <Stack spacing={3} sx={{ width: "100%", maxWidth: "600px" }}>
+                            {currentRoom && (
                                 <Box
                                     sx={{
-                                        py: 1,
-                                        px: 2,
-                                        backgroundColor: "#f9f9f9",
-                                        borderBottom: "1px solid #e0e0e0",
+                                        bgcolor: "background.paper",
+                                        borderRadius: 2,
+                                        boxShadow: 1,
+                                        p: 3
                                     }}
                                 >
-                                    <Stack direction="row" spacing={1.5} flexWrap="wrap" justifyContent="center" alignItems="center">
-                                        <Typography variant="body2" fontWeight="bold" sx={{ mr: 1 }}>
-                                            Select Type:
-                                        </Typography>
-                                        <TypeButton
-                                            type={ControllerType.Light}
-                                            selected={selectedType === ControllerType.Light}
-                                            disabeld={false}
-                                            onClick={setSelectedType}
-                                        />
-                                        <TypeButton
-                                            type={ControllerType.Lock}
-                                            disabeld={false}
-                                            selected={selectedType === ControllerType.Lock}
-                                            onClick={setSelectedType}
-                                        />
-                                        <TypeButton
-                                            type={ControllerType.Audio}
-                                            disabeld={controllers.some(c => c.type === ControllerType.Audio)}
-                                            selected={selectedType === ControllerType.Audio}
-                                            onClick={setSelectedType}
-                                        />
-                                        <TypeButton
-                                            type={ControllerType.Heating}
-                                            selected={selectedType === ControllerType.Heating}
-                                            disabeld={controllers.some(c => c.type === ControllerType.Heating)}
-                                            onClick={setSelectedType}
-                                        />
-                                    </Stack>
-                                </Box>
-
-                                {/* Alert when nothing selected */}
-                                {selectedType === null && (
-                                    <Alert severity="info" sx={{ mx: 2 }}>
-                                        Select a controller type above to place it on the room plan
-                                    </Alert>
-                                )}
-
-                                {/* Room Plan - Centered */}
-                                {currentRoom && (
-                                    <Box
-                                        sx={{
-                                            display: "flex",
-                                            justifyContent: "center",
-                                            alignItems: "center",
-                                            minHeight: "400px",
-                                            p: 3,
+                                    <UpdateSpaceForm
+                                        space={currentRoom}
+                                        typeSpace={TypeSpace.room}
+                                        onChange={async (updatedRoom) => {
+                                            setCurrentRoom({
+                                                ...updatedRoom,
+                                                floorId: Number(id),
+                                            });
                                         }}
-                                    >
-                                        <Box
-                                            sx={{
-                                                width: room.width,
-                                                height: room.height,
-                                                backgroundColor: selectedType === null ? "#f0f0f0" : "#fff",
-                                                boxShadow: 1,
-                                                borderRadius: 1,
-                                                border: selectedType === null ? "2px dashed #ccc" : "1px solid #e0e0e0",
-                                                opacity: selectedType === null ? 0.6 : 1,
-                                                transition: "all 0.3s ease",
-                                            }}
-                                        >
-                                            <InteractiveRoomPlan
-                                                room={currentRoom}
-                                                currentType={selectedType}
-                                                disabeld={selectedType == null}
-                                                onClick={({ x, y }) => {
-                                                    setClickPos({ x, y });
-                                                    setModalOpen(true);
-                                                }}
-                                            />
-                                        </Box>
-                                    </Box>
-                                )}
-                            </Stack>
-                        </TabPanel>
+                                    />
+                                </Box>
+                            )}
+                        </Stack>
+                    </Grid>
 
-                        {/* Tab 2 */}
-                        <TabPanel
-                            value="2"
+                    <Grid item xs={12} lg={7} sx={{ display: "flex", justifyContent: "center" }}>
+                        <Box
                             sx={{
-                                p: 0,
-                                minHeight: "400px",
-                                display: "flex",
-                                flexDirection: "column",
+                                bgcolor: "background.paper",
+                                borderRadius: 2,
+                                boxShadow: 1,
+                                width: "100%"
                             }}
                         >
-                            <ControllersList roomId={room.id!}/>
-                        </TabPanel>
-                    </TabContext>
-                </Box>
-            </Box>
+                            <TabContext value={value}>
+                                <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                                    <TabList onChange={handleChange} centered>
+                                        <Tab label="Interactive Room Plan" value="1" />
+                                        <Tab label="Controller List" value="2" />
+                                    </TabList>
+                                </Box>
 
-            {/* Modal */}
+                                <TabPanel
+                                    value="1"
+                                    sx={{
+                                        display: "flex",
+                                        justifyContent: "center",
+                                        alignItems: "center",
+                                        minHeight: "400px",
+                                        p: 0,
+                                    }}
+                                >
+                                    <Stack spacing={2} width="100%">
+                                        <Box
+                                            sx={{
+                                                py: 2,
+                                                px: 2,
+                                                borderBottom: "1px solid",
+                                                borderColor: "divider"
+                                            }}
+                                        >
+                                            <Stack direction="row" spacing={1.5} flexWrap="wrap" justifyContent="center" alignItems="center">
+                                                <Typography variant="body2" fontWeight="bold" sx={{ mr: 1 }}>
+                                                    Select Type:
+                                                </Typography>
+                                                <TypeButton
+                                                    type={ControllerType.Light}
+                                                    selected={selectedType === ControllerType.Light}
+                                                    disabeld={false}
+                                                    onClick={setSelectedType}
+                                                />
+                                                <TypeButton
+                                                    type={ControllerType.Lock}
+                                                    disabeld={false}
+                                                    selected={selectedType === ControllerType.Lock}
+                                                    onClick={setSelectedType}
+                                                />
+                                                <TypeButton
+                                                    type={ControllerType.Audio}
+                                                    disabeld={controllers.some(c => c.type === ControllerType.Audio)}
+                                                    selected={selectedType === ControllerType.Audio}
+                                                    onClick={setSelectedType}
+                                                />
+                                                <TypeButton
+                                                    type={ControllerType.Heating}
+                                                    selected={selectedType === ControllerType.Heating}
+                                                    disabeld={controllers.some(c => c.type === ControllerType.Heating)}
+                                                    onClick={setSelectedType}
+                                                />
+                                            </Stack>
+                                        </Box>
+
+                                        {selectedType === null && (
+                                            <Box sx={{ px: 2 }}>
+                                                <Alert severity="info">
+                                                    Select a controller type above to place it on the room plan
+                                                </Alert>
+                                            </Box>
+                                        )}
+
+                                        {currentRoom && (
+                                            <Box
+                                                sx={{
+                                                    display: "flex",
+                                                    justifyContent: "center",
+                                                    alignItems: "center",
+                                                    minHeight: "400px",
+                                                    p: 3
+                                                }}
+                                            >
+                                                <Box
+                                                    sx={{
+                                                        width: room.width,
+                                                        height: room.height,
+                                                        backgroundColor: selectedType === null ? "grey.100" : "background.default",
+                                                        boxShadow: 1,
+                                                        borderRadius: 1,
+                                                        border: selectedType === null ? "2px dashed" : "1px solid",
+                                                        borderColor: selectedType === null ? "grey.400" : "divider",
+                                                        opacity: selectedType === null ? 0.6 : 1,
+                                                        transition: "all 0.3s ease",
+                                                    }}
+                                                >
+                                                    <InteractiveRoomPlan
+                                                        room={currentRoom}
+                                                        currentType={selectedType}
+                                                        disabeld={selectedType == null}
+                                                        onClick={({ x, y }) => {
+                                                            setClickPos({ x, y });
+                                                            setModalOpen(true);
+                                                        }}
+                                                    />
+                                                </Box>
+                                            </Box>
+                                        )}
+                                    </Stack>
+                                </TabPanel>
+
+                                <TabPanel
+                                    value="2"
+                                    sx={{
+                                        p: 0,
+                                        minHeight: "400px",
+                                    }}
+                                >
+                                    <ControllersList roomId={room.id!}/>
+                                </TabPanel>
+                            </TabContext>
+                        </Box>
+                    </Grid>
+                </Grid>
+            </Stack>
+
             {modalOpen && clickPos && selectedType !== null && selectedType !== undefined && (
                 <AddControllerModal
                     controller={{
@@ -290,7 +278,6 @@ export function RoomManager() {
                     onClose={() => setModalOpen(false)}
                 />
             )}
-        </div>
-
-    )
+        </Container>
+    );
 }

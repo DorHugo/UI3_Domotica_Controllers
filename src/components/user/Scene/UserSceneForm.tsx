@@ -1,10 +1,12 @@
-import {Button, Stack,} from "@mui/material";
+// UserSceneForm.tsx
+import {Button, Stack} from "@mui/material";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {userSceneSchema, type UserSceneSchemaValues} from "../../../validation/userSceneSchema.ts";
 import {UserSceneGenaralFormFields} from "./UserSceneFormFields.tsx";
+import {useEffect} from "react";
 
-export interface generalUserScene{
+export interface generalUserScene {
     id?: number;
     name: string;
     description: string | null;
@@ -12,38 +14,50 @@ export interface generalUserScene{
 }
 
 interface AddUserSceneFormProps {
-    scene:generalUserScene;
-    onSave: (scene: generalUserScene) => void
+    scene: generalUserScene;
+    onSave: (scene: generalUserScene) => void;
+    onChangeDetected?: (hasChanges: boolean) => void;
 }
 
-
-export function UserSceneForm({onSave,scene}:AddUserSceneFormProps) {
-
+export function UserSceneForm({onSave, scene, onChangeDetected}: AddUserSceneFormProps) {
     const {
         register,
         handleSubmit,
-        reset,
         watch,
         formState: {errors},
     } = useForm<UserSceneSchemaValues>({
         resolver: zodResolver(userSceneSchema),
-        values:scene,
+        values: scene,
         mode: "onChange"
     });
 
-    const currentValues = watch()
+    const currentValues = watch();
+
+    const hasChanges = JSON.stringify(scene) !== JSON.stringify(currentValues);
+    const hasErrors = Object.keys(errors).length !== 0;
+
+    useEffect(() => {
+        if (onChangeDetected) {
+            onChangeDetected(hasChanges);
+        }
+    }, [hasChanges, onChangeDetected]);
+
     const onSubmit = async (data: UserSceneSchemaValues) => {
-        onSave(data)
-        reset()
+        onSave(data);
     };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
-            <Stack spacing={2} sx={{width: '400px'}}>
-                <UserSceneGenaralFormFields sceneRegister={register} sceneErrors={errors} />
-                <Button variant="contained" color="success" type="submit"
-                        disabled={Object.keys(errors).length !== 0 || JSON.stringify(scene) === JSON.stringify(currentValues)}>
-                    Save
+            <Stack spacing={2}>
+                <UserSceneGenaralFormFields sceneRegister={register} sceneErrors={errors}/>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    type="submit"
+                    disabled={hasErrors || !hasChanges}
+                    fullWidth
+                >
+                    Save Scene Details
                 </Button>
             </Stack>
         </form>

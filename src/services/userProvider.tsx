@@ -1,5 +1,5 @@
 import {type ReactNode, useState} from "react";
-import type {AccountType} from "../model/User/Account.ts";
+import type {AccountType} from "../model/User/AccountType.ts";
 import { UserContext } from "./userContext";
 
 export function UserProvider({ children }: { children: ReactNode }) {

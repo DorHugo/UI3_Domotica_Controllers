@@ -7,10 +7,10 @@ export function ScheduledScenes() {
     const {isLoading,isError,scenes} = useAllScenes();
     if(isLoading) return <CircularProgress />;
     if(isError || !scenes) return <div>Error</div>;
-    console.log(scenes);
+
     return (<Paper sx={{p: {xs: 2, md: 3}, borderRadius: 3}}>
         <Box sx={{display: 'flex', alignItems: 'center', gap: 1, mb: 3}}>
-            <ScheduleIcon sx={{color: '#3f51b5'}}/>
+            <ScheduleIcon/>
             <Typography variant="h6" fontWeight="bold" sx={{fontSize: {xs: '1rem', md: '1.25rem'}}}>
                 Schedule
             </Typography>
@@ -24,7 +24,7 @@ export function ScheduledScenes() {
                     <Chip
                         label={scene.description}
                         size="small"
-                        sx={{bgcolor: '#e3f2fd', color: '#1976d2', fontWeight: 600}}
+                        sx={{ fontWeight: 600}}
                     />
                 </Box>
                 <Box sx={{display: 'flex', gap: 0.5, flexWrap: 'wrap'}}>

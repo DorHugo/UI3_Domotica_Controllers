@@ -48,26 +48,6 @@
   ],
   "rooms": [
     {
-      "id": 1,
-      "name": "Recepties",
-      "height": 200,
-      "width": 300,
-      "x": 50,
-      "y": 50,
-      "description": "Gezellige receptie met zitruimte en balie.",
-      "floorId": 1
-    },
-    {
-      "id": 2,
-      "name": "Wachtruimte",
-      "height": 180,
-      "width": 250,
-      "x": 400,
-      "y": 50,
-      "floorId": 1,
-      "description": "Wachtruimte met comfortabele stoelen en tijdschriften."
-    },
-    {
       "id": 5,
       "name": "Kantoor 101",
       "height": 180,
@@ -226,52 +206,9 @@
       "y": 300,
       "floorId": 5,
       "description": "Kantoor voor administratieve medewerkers."
-    },
-    {
-      "name": "Leuke kamer",
-      "height": 100,
-      "width": 20,
-      "x": 1,
-      "y": 1,
-      "description": "coole kamer",
-      "floorId": 1,
-      "id": 21
     }
   ],
   "controllers": [
-    {
-      "id": 1,
-      "name": "Licht Receptie",
-      "type": 0,
-      "defaultValue": 0,
-      "value": 6,
-      "roomId": 1,
-      "x": 50,
-      "y": 50,
-      "description": "Hoofdverlichting in receptie"
-    },
-    {
-      "id": 2,
-      "name": "Verwarming Receptie",
-      "type": 1,
-      "defaultValue": 16,
-      "value": 17,
-      "roomId": 1,
-      "x": 100,
-      "y": 80,
-      "description": "Verwarming in de receptie"
-    },
-    {
-      "id": 3,
-      "name": "Licht Wachtruimte",
-      "type": 0,
-      "defaultValue": 0,
-      "value": 45,
-      "roomId": 2,
-      "x": 50,
-      "y": 50,
-      "description": "Verlichting in wachtruimte"
-    },
     {
       "id": 10,
       "name": "Licht Kantoor 101",
@@ -380,14 +317,24 @@
   "scenes": [
     {
       "id": 1,
-      "name": "Heelemaal Mooi",
+      "name": "Heelemaal",
       "description": "Mooiste scene",
-      "image": "",
+      "image": "aeaeae",
       "controllerValue": [
         {
           "id": 10,
           "controllerName": "Licht Kantoor 101",
           "value": 55
+        },
+        {
+          "id": 11,
+          "controllerName": "Audio Kantoor 101",
+          "value": 5
+        },
+        {
+          "id": 12,
+          "controllerName": "Licht Kantoor 102",
+          "value": 60
         }
       ],
       "sceneTimeSlot": {
@@ -414,19 +361,9 @@
       "isActive": false,
       "controllerValue": [
         {
-          "id": 3,
-          "controllerName": "Licht Wachtruimte",
-          "value": 80
-        },
-        {
-          "id": 11,
-          "controllerName": "Audio Kantoor 101",
-          "value": 5
-        },
-        {
-          "id": 2,
-          "controllerName": "Verwarming Receptie",
-          "value": 21
+          "id": 12,
+          "controllerName": "Licht Kantoor 102",
+          "value": 60
         }
       ]
     }

@@ -4,7 +4,7 @@ import type {Floor} from "../model/Floor.ts";
 
 
 export function useFloor(id: number) {
-    const {isLoading, isError, data: floor} = useQuery({
+    const {isLoading, isError, data: floor,refetch} = useQuery({
         queryKey: ['floor'],
         queryFn: () => getFloor(id)
     })
@@ -12,7 +12,8 @@ export function useFloor(id: number) {
     return {
         isLoading,
         isError,
-        floor
+        floor,
+        refetch
     }
 }
 
@@ -22,6 +23,7 @@ export function useAddFloor() {
         mutateAsync,
         isPending,
         isError,
+
     } = useMutation(
         {
             mutationFn: (newFloor: Floor) => {

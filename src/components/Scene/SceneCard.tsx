@@ -33,7 +33,6 @@ export function SceneCard({scene,onDelete}:SceneCardProp){
         setOpenDeleteModal(false);
         onDelete(scene.id!)
     }
-    //get scene timeslot
     return (
         <><Card
             key={scene.id}

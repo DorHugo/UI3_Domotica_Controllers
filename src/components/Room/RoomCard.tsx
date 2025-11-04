@@ -21,8 +21,10 @@ export function RoomCard({room}:RoomCardView){
     return(
         <Card
             sx={{
-                maxWidth: 320,
-                minWidth: 280,
+                width: 320,
+                height: 280,
+                display: "flex",
+                flexDirection: "column",
                 cursor: "pointer",
                 transition: "all 0.3s ease",
                 "&:hover": {
@@ -33,16 +35,20 @@ export function RoomCard({room}:RoomCardView){
                 overflow: "visible"
             }}
             elevation={2}
-            className="h-100"
         >
-            <CardContent sx={{ pb: 1 }}>
-                {/* Header met icon en actions */}
+            <CardContent sx={{
+                pb: 2,
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                "&:last-child": { pb: 2 }
+            }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", mb: 2 }}>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                         <Box
                             sx={{
                                 bgcolor: "primary.main",
-                                color: "white",
+                                color: "primary.contrastText",
                                 borderRadius: "50%",
                                 p: 1,
                                 display: "flex",
@@ -52,7 +58,17 @@ export function RoomCard({room}:RoomCardView){
                         >
                             <MeetingRoomIcon />
                         </Box>
-                        <Typography variant="h6" fontWeight="600" sx={{ mb: 0 }}>
+                        <Typography
+                            variant="h6"
+                            fontWeight="600"
+                            sx={{
+                                mb: 0,
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap",
+                                maxWidth: "140px"
+                            }}
+                        >
                             {room.name}
                         </Typography>
                     </Box>
@@ -62,8 +78,11 @@ export function RoomCard({room}:RoomCardView){
                             <IconButton
                                 size="small"
                                 sx={{
-                                    bgcolor: "grey.100",
-                                    "&:hover": { bgcolor: "primary.light", color: "primary.main" }
+                                    bgcolor: "action.hover",
+                                    "&:hover": {
+                                        bgcolor: "primary.main",
+                                        color: "primary.contrastText"
+                                    }
                                 }}
                             >
                                 <EditIcon fontSize="small" />
@@ -71,8 +90,6 @@ export function RoomCard({room}:RoomCardView){
                         </Link>
                     </Stack>
                 </Box>
-
-                {/* Floor chip */}
                 <Box sx={{ mb: 2 }}>
                     <Chip
                         label={`Floor: ${floor.name}`}
@@ -81,35 +98,31 @@ export function RoomCard({room}:RoomCardView){
                         variant="outlined"
                     />
                 </Box>
-
-                {/* Description */}
-                {room.description && (
-                    <Typography
-                        variant="body2"
-                        color="text.secondary"
-                        sx={{
-                            mb: 2,
-                            display: "-webkit-box",
-                            WebkitLineClamp: 2,
-                            WebkitBoxOrient: "vertical",
-                            overflow: "hidden",
-                            minHeight: "40px"
-                        }}
-                    >
-                        {room.description}
-                    </Typography>
-                )}
-
-                {/* Dimensions */}
+                <Box sx={{ flex: 1, mb: 2, minHeight: "40px" }}>
+                    {room.description && (
+                        <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{
+                                display: "-webkit-box",
+                                WebkitLineClamp: 2,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden"
+                            }}
+                        >
+                            {room.description}
+                        </Typography>
+                    )}
+                </Box>
                 <Box
                     sx={{
                         display: "flex",
                         alignItems: "center",
                         gap: 1,
-                        bgcolor: "grey.50",
+                        bgcolor: "action.hover",
                         p: 1.5,
                         borderRadius: 1,
-                        mt: 2
+                        mt: "auto"
                     }}
                 >
                     <AspectRatioIcon color="action" fontSize="small" />
@@ -119,6 +132,8 @@ export function RoomCard({room}:RoomCardView){
                     <Chip
                         label={`${room.height * room.width}m²`}
                         size="small"
+                        color="primary"
+                        variant="filled"
                         sx={{ ml: "auto", fontWeight: "600" }}
                     />
                 </Box>

@@ -80,7 +80,6 @@ export function SceneDetailDialog({onClose,scene}:SceneDetailDialogProp) {
                             gap: 2,
                             mb: 2,
                             p: 2,
-                            bgcolor: '#f5f5f5',
                             borderRadius: 2
                         }}
                     >

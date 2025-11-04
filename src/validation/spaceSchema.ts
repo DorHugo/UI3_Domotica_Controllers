@@ -10,8 +10,8 @@ export const spaceSchema = z.object({
     name: z.string().min(MIN_NAME_LENGTH, "Name of a space has to be at least 3 characters long."),
     height: z.number().min(MIN_HEIGHT_SPACE, `The space has to be at least a height of ${MIN_HEIGHT_SPACE}.`),
     width: z.number().min(MIN_WIDTH_SPACE, `The space has to be at least a widht of ${MIN_WIDTH_SPACE}.`),
-    x: z.number().positive("X has to be positive"),
-    y: z.number().positive("Y has to be positive"),
+    x: z.number().min(0, { message: "Value must be 0 or greater" }),
+    y: z.number().min(0, { message: "Value must be 0 or greater" }),
     description: z.string().nullable(),
 });
 

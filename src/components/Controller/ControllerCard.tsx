@@ -1,5 +1,5 @@
 import type {Controller} from "../../model/Controller.ts";
-import {Box, Card, CardContent, Chip, CircularProgress, IconButton, Typography, Stack, Divider} from "@mui/material";
+import {Box, Card, CardContent, Chip, CircularProgress, IconButton, Typography, Stack, Divider, Alert} from "@mui/material";
 import {Link} from "react-router";
 import EditIcon from "@mui/icons-material/Edit";
 import {useRoom} from "../../hooks/useRoom.ts";
@@ -16,17 +16,37 @@ export function ControllerCard({controller}: ControllerCardView) {
     const {isLoading, isError, room} = useRoom(controller.roomId!)
 
     if (isLoading) {
-        return <CircularProgress/>
+        return (
+            <Box
+                sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    minHeight: "200px"
+                }}
+            >
+                <CircularProgress/>
+            </Box>
+        );
     }
+
     if (isError || !room) {
-        return <div>Error!</div>
+        return (
+            <Box sx={{ p: 2 }}>
+                <Alert severity="error">Error loading room data!</Alert>
+            </Box>
+        );
     }
 
     return (
         <Card
             sx={{
-                maxWidth: 320,
-                minWidth: 280,
+                width: "100%",
+                maxWidth: 380,
+                minHeight: 320,
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
                 cursor: "pointer",
                 transition: "all 0.3s ease",
                 "&:hover": {
@@ -37,47 +57,56 @@ export function ControllerCard({controller}: ControllerCardView) {
                 overflow: "visible"
             }}
             elevation={2}
-            className="h-100"
         >
-            <CardContent sx={{pb: 1}}>
-                {/* Header met icon en actions */}
-                <Box sx={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", mb: 2}}>
-                    <Box sx={{display: "flex", alignItems: "center", gap: 1.5}}>
+            <CardContent sx={{ pb: 2, flexGrow: 1, display: "flex", flexDirection: "column" }}>
+                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", mb: 2 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flex: 1, minWidth: 0 }}>
                         <Box
                             sx={{
                                 bgcolor: "secondary.main",
-                                color: "white",
+                                color: "secondary.contrastText",
                                 borderRadius: "50%",
                                 p: 1,
                                 display: "flex",
                                 alignItems: "center",
-                                justifyContent: "center"
+                                justifyContent: "center",
+                                flexShrink: 0
                             }}
                         >
-                            <SettingsRemoteIcon/>
+                            <SettingsRemoteIcon fontSize="small" />
                         </Box>
-                        <Typography variant="h6" fontWeight="600" sx={{mb: 0}}>
+                        <Typography
+                            variant="h6"
+                            fontWeight="600"
+                            sx={{
+                                mb: 0,
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap"
+                            }}
+                        >
                             {controller.name}
                         </Typography>
                     </Box>
 
-                    <Stack direction="row" spacing={0.5}>
-                        <Link to={`/admin/floor/${room.floorId}/room/${room.id}`}>
-                            <IconButton
-                                size="small"
-                                sx={{
-                                    bgcolor: "grey.100",
-                                    "&:hover": {bgcolor: "primary.light", color: "primary.main"}
-                                }}
-                            >
-                                <EditIcon fontSize="small"/>
-                            </IconButton>
-                        </Link>
-                    </Stack>
+                    <IconButton
+                        component={Link}
+                        to={`/admin/floor/${room.floorId}/room/${room.id}`}
+                        size="small"
+                        sx={{
+                            bgcolor: "action.hover",
+                            flexShrink: 0,
+                            "&:hover": {
+                                bgcolor: "primary.main",
+                                color: "primary.contrastText"
+                            }
+                        }}
+                    >
+                        <EditIcon fontSize="small"/>
+                    </IconButton>
                 </Box>
 
-                {/* Type en Room chips */}
-                <Box sx={{display: "flex", gap: 1, flexWrap: "wrap", mb: 2}}>
+                <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}>
                     <Chip
                         label={ControllerType[controller.type]}
                         color="secondary"
@@ -92,35 +121,40 @@ export function ControllerCard({controller}: ControllerCardView) {
                     />
                 </Box>
 
-                {/* Description */}
-                {controller.description && (
-                    <Typography
-                        variant="body2"
-                        color="text.secondary"
-                        sx={{
-                            mb: 2,
-                            display: "-webkit-box",
-                            WebkitLineClamp: 2,
-                            WebkitBoxOrient: "vertical",
-                            overflow: "hidden",
-                            minHeight: "40px"
-                        }}
-                    >
-                        {controller.description}
-                    </Typography>
-                )}
+                <Box sx={{ mb: 2, minHeight: "48px", flexGrow: 1 }}>
+                    {controller.description ? (
+                        <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{
+                                display: "-webkit-box",
+                                WebkitLineClamp: 2,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden"
+                            }}
+                        >
+                            {controller.description}
+                        </Typography>
+                    ) : (
+                        <Typography
+                            variant="body2"
+                            color="text.disabled"
+                            sx={{ fontStyle: "italic" }}
+                        >
+                            No description available
+                        </Typography>
+                    )}
+                </Box>
 
                 <Divider sx={{ my: 2 }} />
 
-                {/* Values Section */}
                 <Stack spacing={1.5}>
-                    {/* Default Value */}
                     <Box
                         sx={{
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "space-between",
-                            bgcolor: "grey.50",
+                            bgcolor: "action.hover",
                             p: 1.5,
                             borderRadius: 1
                         }}
@@ -134,7 +168,12 @@ export function ControllerCard({controller}: ControllerCardView) {
                         <Chip
                             label={controller.defaultValue ?? "N/A"}
                             size="small"
-                            sx={{ fontWeight: "600", bgcolor: "white" }}
+                            sx={{
+                                fontWeight: "600",
+                                bgcolor: "background.paper",
+                                border: "1px solid",
+                                borderColor: "divider"
+                            }}
                         />
                     </Box>
 
@@ -143,11 +182,11 @@ export function ControllerCard({controller}: ControllerCardView) {
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "space-between",
-                            bgcolor: "primary.50",
+                            bgcolor: "primary.light",
                             p: 1.5,
                             borderRadius: 1,
                             border: "1px solid",
-                            borderColor: "primary.200"
+                            borderColor: "primary.main"
                         }}
                     >
                         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>

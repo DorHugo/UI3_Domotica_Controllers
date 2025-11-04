@@ -1,6 +1,6 @@
 // services/contexts/UserContext.tsx
 import { createContext } from 'react';
-import type {AccountType} from "../model/User/Account.ts";
+import type {AccountType} from "../model/User/AccountType.ts";
 
 export interface UserContextType {  // ← export de interface!
     role: AccountType | null;

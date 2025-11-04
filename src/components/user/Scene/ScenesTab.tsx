@@ -1,12 +1,12 @@
-import {Box, Card, CardContent, CircularProgress, Dialog, IconButton, Typography} from "@mui/material";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import InfoIcon from "@mui/icons-material/Info";
+import {Box, Button, Card, CardContent, CircularProgress, Dialog, IconButton, Typography} from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import AddIcon from "@mui/icons-material/Add";
 import {SceneDetailDialog} from "./SceneDetailDialog.tsx";
 import {useState} from "react";
-import {useAllUserScenes} from "../../../hooks/useUserScene.ts";
+import {useAllUserScenes, useDeleteUserScene} from "../../../hooks/useUserScene.ts";
 import type {UserScene} from "../../../model/UserScene.ts";
-import EditIcon from "@mui/icons-material/Edit";
-import { Link } from "react-router";
+import {Link} from "react-router";
 
 interface ScenesTabProps {
     searchQuery: string;
@@ -15,6 +15,8 @@ interface ScenesTabProps {
 export function ScenesTab({searchQuery}: ScenesTabProps){
     const {isLoading,isError,userScenes:scenes} = useAllUserScenes();
     const [selectedScene, setSelectedScene] = useState<UserScene | null >(null);
+    const {isPending,isError:deleteError,DeleteUserScene} = useDeleteUserScene();
+
 
     if(isLoading) return <CircularProgress />;
     if(isError || !scenes) return <div>Error</div>;
@@ -30,12 +32,32 @@ export function ScenesTab({searchQuery}: ScenesTabProps){
         return null;
     }
 
+    const handleDelete = (sceneId: number, event: React.MouseEvent) => {
+        event.stopPropagation();
+        DeleteUserScene(sceneId);
+    };
+
+    if(isPending) return <CircularProgress />;
+    if(deleteError) return <div>Error</div>;
 
     return(
         <Box>
-            <Typography variant="h6" fontWeight="bold" sx={{ mb: 2, color: '#2c3e50' }}>
-                Available Scenes
-            </Typography>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                <Typography variant="h6" fontWeight="bold" sx={{ color: '#2c3e50' }}>
+                    Available Scenes
+                </Typography>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    startIcon={<AddIcon />}
+                    component={Link}
+                    to="/user/scene/add"
+                    sx={{ borderRadius: 2 }}
+                >
+                    Add Scene
+                </Button>
+            </Box>
+
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }, gap: 2 }}>
                 {filteredScenes.map((scene) => (
                     <Card
@@ -50,27 +72,23 @@ export function ScenesTab({searchQuery}: ScenesTabProps){
                     >
                         <CardContent>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                                <Box
-                                    sx={{
-                                        width: 50,
-                                        height: 50,
-                                        borderRadius: 2,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                    }}
-                                >
-                                    <PlayArrowIcon sx={{ color: 'white', fontSize: 28 }} />
-                                </Box>
                                 <Typography variant="h6" fontWeight="600" sx={{ flex: 1, fontSize: { xs: '1rem', md: '1.25rem' } }}>
                                     {scene.name}
                                 </Typography>
-                                <IconButton size="small">
-                                    <InfoIcon fontSize="small" />
-                                </IconButton>
-                                <IconButton size="small" component={Link}
-                                            to={`/user/scene/update/${scene.id}`}>
+                                <IconButton
+                                    size="small"
+                                    component={Link}
+                                    to={`/user/scene/update/${scene.id}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                >
                                     <EditIcon fontSize="small" />
+                                </IconButton>
+                                <IconButton
+                                    size="small"
+                                    onClick={(e) => handleDelete(scene.id!, e)}
+                                    color="error"
+                                >
+                                    <DeleteIcon fontSize="small" />
                                 </IconButton>
                             </Box>
                             <Typography variant="body2" color="text.secondary">
@@ -80,13 +98,14 @@ export function ScenesTab({searchQuery}: ScenesTabProps){
                     </Card>
                 ))}
             </Box>
+
             <Dialog
                 open={selectedScene != null}
                 onClose={()=> setSelectedScene(null)}
                 maxWidth="sm"
                 fullWidth
             >
-            <SceneDetailDialog scene={selectedScene!} onClose={()=> setSelectedScene(null)}/>
+                <SceneDetailDialog scene={selectedScene!} onClose={()=> setSelectedScene(null)}/>
             </Dialog>
         </Box>
     )

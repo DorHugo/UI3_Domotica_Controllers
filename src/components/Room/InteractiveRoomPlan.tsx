@@ -33,7 +33,6 @@ export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: Inte
 
         const minDist = Math.min(distToLeft, distToRight, distToTop, distToBottom);
 
-        // Snap naar dichtstbijzijnde rand
         if (minDist === distToLeft && distToLeft < 30) {
             return { x: 0, y };
         } else if (minDist === distToRight && distToRight < 30) {
