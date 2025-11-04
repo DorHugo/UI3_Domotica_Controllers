@@ -737,7 +737,7 @@
         {
           "id": 25,
           "controllerName": "Plafondlicht Klaslokaal 1.01",
-          "value": 75
+          "value": 80
         },
         {
           "id": 26,
@@ -747,7 +747,7 @@
         {
           "id": 27,
           "controllerName": "Verwarming Klaslokaal 1.01",
-          "value": 21
+          "value": 20
         }
       ]
     },

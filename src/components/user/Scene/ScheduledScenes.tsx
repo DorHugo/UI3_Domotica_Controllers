@@ -1,4 +1,4 @@
-import {Box, Chip, CircularProgress, Divider, Paper, Typography} from "@mui/material";
+import {Box, CircularProgress, Divider, Paper, Typography} from "@mui/material";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import {useAllScenes} from "../../../hooks/useScene.ts";
 
@@ -21,11 +21,6 @@ export function ScheduledScenes() {
                     <Typography variant="subtitle2" fontWeight="600" sx={{fontSize: {xs: '0.85rem', md: '0.875rem'}}}>
                         {scene.name}
                     </Typography>
-                    <Chip
-                        label={scene.description}
-                        size="small"
-                        sx={{ fontWeight: 600}}
-                    />
                 </Box>
                 <Box sx={{display: 'flex', gap: 0.5, flexWrap: 'wrap'}}>
                     {scene.sceneTimeSlot ? (
