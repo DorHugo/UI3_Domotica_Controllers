@@ -26,14 +26,16 @@ import type {Controller} from "../../model/Controller.ts";
 
 interface ControllerListView {
     roomId: number
+    refreshKey?: number
 }
 
-export function ControllersList({roomId}: ControllerListView) {
+export function ControllersList({roomId, refreshKey}: ControllerListView) {
     const {isLoading, isError, controllers} = useAllControllersFromRoom(roomId)
 
     const {isError:DeletingError,isPending:DeletingPending,DeleteController} = useDeleteController();
     const [controllerId, setControllerId] = useState<null | number>(null);
     const [editingController, setEditingController] = useState<Controller | null>(null);
+    const [localRefreshKey, setLocalRefreshKey] = useState(0);
 
     if(isLoading) return (
         <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
@@ -55,9 +57,10 @@ export function ControllersList({roomId}: ControllerListView) {
         </Box>
     )
 
-    const handleDeleteController = () => {
+    const handleDeleteController = async () => {
         if(controllerId) {
-            DeleteController(controllerId)
+            await DeleteController(controllerId)
+            setLocalRefreshKey(prev => prev + 1)
             setControllerId(null)
         }
     }
@@ -65,64 +68,108 @@ export function ControllersList({roomId}: ControllerListView) {
     return (
         <>
             <Box
+                key={`${refreshKey}-${localRefreshKey}`}
                 sx={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(2, 1fr)', // altijd 2 per rij
-                    gap: 2,
-                    justifyContent: 'center', // centraalt de grid
-                    margin: '0 auto',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 3,
+                    justifyContent: { xs: 'center', sm: 'flex-start' }
                 }}
             >
                 {controllers.map((controller) => (
                     <Card
                         key={controller.id}
                         sx={{
+                            width: { xs: '100%', sm: 'calc(50% - 12px)' },
+                            maxWidth: { xs: '100%', sm: '350px' },
                             display: 'flex',
                             flexDirection: 'column',
-                            width: 300,  // vaste breedte
-                            height: 200, // vaste hoogte
+                            transition: 'transform 0.2s, box-shadow 0.2s',
+                            '&:hover': {
+                                transform: 'translateY(-4px)',
+                                boxShadow: 4,
+                            },
                         }}
                     >
-                        <CardContent sx={{ flexGrow: 1, overflow: 'hidden' }}>
-                            <Typography
-                                variant="h6"
-                                component="div"
-                                gutterBottom
-                                sx={{ wordWrap: 'break-word' }}
-                            >
-                                {controller.name}
-                            </Typography>
-                            <Typography component="div" sx={{ mb: 1.5 }}>
-                                <Chip label={`${ControllerType[controller.type]}`} size="small" />
-                            </Typography>
+                        <CardContent sx={{ flexGrow: 1, pb: 1 }}>
+                            <Box sx={{
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'flex-start',
+                                mb: 2
+                            }}>
+                                <Typography
+                                    variant="h6"
+                                    component="div"
+                                    sx={{
+                                        wordWrap: 'break-word',
+                                        fontWeight: 600,
+                                        flex: 1,
+                                        mr: 1
+                                    }}
+                                >
+                                    {controller.name}
+                                </Typography>
+                                <Chip
+                                    label={`${ControllerType[controller.type]}`}
+                                    size="small"
+                                    color="primary"
+                                    variant="outlined"
+                                />
+                            </Box>
                             <Typography
                                 variant="body2"
                                 color="text.secondary"
-                                sx={{ wordWrap: 'break-word', overflow: 'hidden' }}
+                                sx={{
+                                    wordWrap: 'break-word',
+                                    display: '-webkit-box',
+                                    WebkitLineClamp: 3,
+                                    WebkitBoxOrient: 'vertical',
+                                    overflow: 'hidden',
+                                    minHeight: '3.6em'
+                                }}
                             >
-                                {controller.description}
+                                {controller.description || 'No description available'}
                             </Typography>
                         </CardContent>
-                        <CardActions disableSpacing sx={{alignItems: 'right'}}>
+                        <CardActions
+                            sx={{
+                                justifyContent: 'flex-end',
+                                pt: 0,
+                                px: 2,
+                                pb: 1.5
+                            }}
+                        >
+                            <IconButton
+                                aria-label="edit"
+                                onClick={() => setEditingController(controller)}
+                                size="small"
+                                sx={{
+                                    '&:hover': {
+                                        backgroundColor: 'action.hover',
+                                    }
+                                }}
+                            >
+                                <EditIcon fontSize="small" />
+                            </IconButton>
                             <IconButton
                                 aria-label="delete"
                                 onClick={() => setControllerId(controller.id!)}
                                 color="error"
+                                size="small"
+                                sx={{
+                                    '&:hover': {
+                                        backgroundColor: 'error.lighter',
+                                    }
+                                }}
                             >
-                                <DeleteIcon/>
-                            </IconButton>
-                            <IconButton
-                                aria-label="edit"
-                                onClick={() => setEditingController(controller)}
-                            >
-                                <EditIcon />
+                                <DeleteIcon fontSize="small" />
                             </IconButton>
                         </CardActions>
                     </Card>
                 ))}
             </Box>
 
-            {/* Delete Confirmation Dialog */}
             <Dialog
                 open={controllerId != null}
                 keepMounted
@@ -153,7 +200,6 @@ export function ControllersList({roomId}: ControllerListView) {
                 </DialogActions>
             </Dialog>
 
-            {/* Edit Controller Modal */}
             {editingController && (
                 <UpdateControllerModal
                     controller={editingController}
@@ -161,7 +207,6 @@ export function ControllersList({roomId}: ControllerListView) {
                 />
             )}
 
-            {/* Error Snackbar */}
             <Snackbar
                 open={DeletingError}
                 autoHideDuration={6000}

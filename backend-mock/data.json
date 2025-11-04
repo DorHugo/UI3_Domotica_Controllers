@@ -1,345 +1,719 @@
 {
   "floors": [
     {
-      "id": 1,
-      "name": "Gelijkvloer",
-      "height": 650,
-      "width": 700,
-      "x": 1,
-      "y": 1,
-      "description": "Hoofdentree en ontvangstruimte met lounge en receptie."
-    },
-    {
       "id": 2,
-      "name": "Verdieping 1",
+      "name": "Groenplaats - Gelijkvloers",
       "height": 680,
       "width": 690,
       "x": 0,
       "y": 0,
-      "description": "Kantoorruimte en vergaderzalen met open werkplekken."
+      "description": "Gelijkvloers met receptie, aula en administratie"
     },
     {
       "id": 3,
-      "name": "Verdieping 2",
+      "name": "Groenplaats - Verdieping 1",
       "height": 700,
       "width": 680,
       "x": 0,
       "y": 0,
-      "description": "Technische ruimtes en kantoren met serverruimte."
+      "description": "Eerste verdieping met klaslokalen en labo's"
     },
     {
       "id": 4,
-      "name": "Verdieping 3",
+      "name": "Groenplaats - Verdieping 2",
       "height": 670,
       "width": 650,
       "x": 0,
       "y": 0,
-      "description": "Recreatie- en lounge ruimtes voor medewerkers."
-    },
-    {
-      "id": 5,
-      "name": "Verdieping 4",
-      "height": 690,
-      "width": 700,
-      "x": 0,
-      "y": 0,
-      "description": "Directiekantoren en management vergaderzalen."
+      "description": "Tweede verdieping met vakklassen en leraarskamer"
     }
   ],
   "rooms": [
     {
       "id": 5,
-      "name": "Kantoor 101",
+      "name": "Aula",
       "height": 180,
       "width": 220,
       "x": 50,
       "y": 50,
       "floorId": 2,
-      "description": "Open kantoorruimte met bureaus voor medewerkers."
+      "description": "Centrale aula voor schoolevenementen en examens"
     },
     {
       "id": 6,
-      "name": "Kantoor 102",
+      "name": "Administratie",
       "height": 200,
       "width": 240,
       "x": 300,
       "y": 50,
       "floorId": 2,
-      "description": "Individueel kantoor voor teamleider."
+      "description": "Administratief kantoor met secretariaat"
     },
     {
       "id": 7,
-      "name": "Vergaderzaal 1",
+      "name": "Directiekantoor",
       "height": 220,
       "width": 250,
       "x": 50,
       "y": 300,
       "floorId": 2,
-      "description": "Kleine vergaderzaal met whiteboard."
+      "description": "Kantoor van de directeur"
     },
     {
       "id": 8,
-      "name": "Printkamer",
+      "name": "Cafetaria",
       "height": 150,
       "width": 200,
       "x": 320,
       "y": 300,
       "floorId": 2,
-      "description": "Printkamer met printers en scanapparatuur."
+      "description": "Cafetaria voor leerlingen en personeel"
     },
     {
       "id": 9,
-      "name": "Kantoor 201",
+      "name": "Klaslokaal 1.01",
       "height": 200,
       "width": 220,
       "x": 50,
       "y": 50,
       "floorId": 3,
-      "description": "Kantoorruimte met twee werkplekken."
+      "description": "Klaslokaal voor algemene lessen"
     },
     {
       "id": 10,
-      "name": "Serverruimte",
+      "name": "Klaslokaal 1.02",
       "height": 180,
       "width": 200,
       "x": 300,
       "y": 50,
       "floorId": 3,
-      "description": "Serverruimte met racks en klimaatcontrole."
+      "description": "Klaslokaal met digitaal schoolbord"
     },
     {
       "id": 11,
-      "name": "Technische ruimte",
+      "name": "Chemielabo",
       "height": 220,
       "width": 250,
       "x": 50,
       "y": 300,
       "floorId": 3,
-      "description": "Technische ruimte voor onderhoud en installaties."
+      "description": "Chemielaboratorium met veiligheidsvoorzieningen"
     },
     {
       "id": 12,
-      "name": "Kantoor 202",
+      "name": "Biologielabo",
       "height": 200,
       "width": 220,
       "x": 320,
       "y": 300,
       "floorId": 3,
-      "description": "Kantoor voor projectmanager met bureau en stoel."
+      "description": "Biologielaboratorium met microscopen"
     },
     {
       "id": 13,
-      "name": "Lounge",
+      "name": "Mediatheek",
       "height": 250,
       "width": 300,
       "x": 50,
       "y": 50,
       "floorId": 4,
-      "description": "Lounge met banken en koffietafel voor ontspanning."
+      "description": "Bibliotheek en studieruimte met computers"
     },
     {
       "id": 14,
-      "name": "Recreatieruimte",
+      "name": "Informaticalokaal",
       "height": 200,
       "width": 250,
       "x": 400,
       "y": 50,
       "floorId": 4,
-      "description": "Recreatieruimte met spelletjes en tafeltennistafel."
+      "description": "Computerlokaal met 30 werkstations"
     },
     {
       "id": 15,
-      "name": "Vergaderzaal 2",
+      "name": "Muziekzaal",
       "height": 220,
       "width": 200,
       "x": 50,
       "y": 300,
       "floorId": 4,
-      "description": "Vergaderzaal geschikt voor kleine teams."
+      "description": "Muziekzaal met instrumenten en geluidsinstallatie"
     },
     {
       "id": 16,
-      "name": "Kantoor 301",
+      "name": "Leraarskamer",
       "height": 180,
       "width": 220,
       "x": 320,
       "y": 300,
       "floorId": 4,
-      "description": "Individueel kantoor voor medewerker."
-    },
-    {
-      "id": 17,
-      "name": "Directiekantoor 1",
-      "height": 220,
-      "width": 250,
-      "x": 50,
-      "y": 50,
-      "floorId": 5,
-      "description": "Directiekantoor met grote bureaus en vergadertafel."
-    },
-    {
-      "id": 18,
-      "name": "Directiekantoor 2",
-      "height": 200,
-      "width": 220,
-      "x": 320,
-      "y": 50,
-      "floorId": 5,
-      "description": "Directiekantoor met uitzicht over kantoorvloer."
-    },
-    {
-      "id": 19,
-      "name": "Vergaderzaal 3",
-      "height": 250,
-      "width": 300,
-      "x": 50,
-      "y": 300,
-      "floorId": 5,
-      "description": "Vergaderzaal voor directie en klanten."
-    },
-    {
-      "id": 20,
-      "name": "Kantoor 401",
-      "height": 180,
-      "width": 220,
-      "x": 320,
-      "y": 300,
-      "floorId": 5,
-      "description": "Kantoor voor administratieve medewerkers."
+      "description": "Gemeenschappelijke ruimte voor leerkrachten"
     }
   ],
   "controllers": [
     {
       "id": 10,
-      "name": "Licht Kantoor 101",
+      "name": "Plafondlicht Aula",
       "type": 0,
-      "defaultValue": 0,
-      "value": 33,
+      "upcCode": "C3eLMnn4561",
+      "defaultValue": 100,
+      "value": 0,
       "roomId": 5,
-      "x": 50,
-      "y": 50,
-      "description": "Verlichting Kantoor 101"
+      "x": 110,
+      "y": 90,
+      "description": "Hoofdverlichting aula - dimbaar"
     },
     {
       "id": 11,
-      "name": "Audio Kantoor 101",
-      "type": 3,
-      "defaultValue": 0,
-      "value": 5,
+      "name": "Spotlights Podium",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 0,
       "roomId": 5,
-      "x": 100,
-      "y": 80,
-      "description": "Audio Kantoor 101"
+      "x": 110,
+      "y": 30,
+      "description": "Podiumverlichting voor evenementen"
     },
     {
       "id": 12,
-      "name": "Licht Kantoor 102",
+      "name": "Wandlicht Aula",
       "type": 0,
-      "defaultValue": 0,
-      "value": 60,
-      "roomId": 6,
-      "x": 50,
-      "y": 50,
-      "description": "Verlichting Kantoor 102"
+      "upcCode": "0110",
+      "defaultValue": 100,
+      "value": 0,
+      "roomId": 5,
+      "x": 30,
+      "y": 90,
+      "description": "Sfeerverlichting linkerzijde"
     },
     {
       "id": 13,
-      "name": "Verwarming Kantoor 102",
+      "name": "Verwarming Aula",
+      "type": 1,
+      "upcCode": "C3eLMnn4561",
+      "defaultValue": 16,
+      "value": 10,
+      "roomId": 5,
+      "x": 150,
+      "y": 150,
+      "description": "Klimaatregeling aula"
+    },
+    {
+      "id": 14,
+      "name": "Audio Aula",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 8,
+      "roomId": 5,
+      "x": 190,
+      "y": 90,
+      "description": "Geluidsinstallatie voor evenementen"
+    },
+    {
+      "id": 15,
+      "name": "Hoofdingang Aula",
+      "type": 2,
+      "defaultValue": 0,
+      "value": 0,
+      "roomId": 5,
+      "x": 0,
+      "y": 90,
+      "description": "Deurslot hoofdingang"
+    },
+    {
+      "id": 16,
+      "name": "Bureauverlichting",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 85,
+      "roomId": 6,
+      "x": 120,
+      "y": 100,
+      "description": "Werkverlichting administratie"
+    },
+    {
+      "id": 17,
+      "name": "Verwarming Administratie",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 21,
+      "roomId": 6,
+      "x": 180,
+      "y": 150,
+      "description": "Klimaatregeling administratie"
+    },
+    {
+      "id": 18,
+      "name": "Toegangsdeur Administratie",
+      "type": 2,
+      "defaultValue": 1,
+      "value": 1,
+      "roomId": 6,
+      "x": 0,
+      "y": 100,
+      "description": "Beveiligde toegang administratie"
+    },
+    {
+      "id": 19,
+      "name": "Plafondlicht Directie",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 70,
+      "roomId": 7,
+      "x": 125,
+      "y": 110,
+      "description": "Kantoorverlichting directeur"
+    },
+    {
+      "id": 20,
+      "name": "Verwarming Directie",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 22,
+      "roomId": 7,
+      "x": 200,
+      "y": 180,
+      "description": "Klimaatregeling directiekantoor"
+    },
+    {
+      "id": 21,
+      "name": "Deur Directiekantoor",
+      "type": 2,
+      "defaultValue": 1,
+      "value": 0,
+      "roomId": 7,
+      "x": 0,
+      "y": 110,
+      "description": "Privé toegang directeur"
+    },
+    {
+      "id": 22,
+      "name": "TL-verlichting Cafetaria",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 90,
+      "roomId": 8,
+      "x": 100,
+      "y": 75,
+      "description": "Algemene verlichting cafetaria"
+    },
+    {
+      "id": 23,
+      "name": "Verwarming Cafetaria",
       "type": 1,
       "defaultValue": 16,
       "value": 20,
-      "roomId": 6,
-      "x": 100,
-      "y": 80,
-      "description": "Verwarming Kantoor 102"
+      "roomId": 8,
+      "x": 150,
+      "y": 120,
+      "description": "Verwarmingsregeling cafetaria"
     },
     {
-      "name": "Begane grond",
+      "id": 24,
+      "name": "Audio Cafetaria",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 5,
+      "roomId": 8,
+      "x": 50,
+      "y": 40,
+      "description": "Achtergrondmuziek pauzes"
+    },
+    {
+      "id": 25,
+      "name": "Plafondlicht Klaslokaal 1.01",
       "type": 0,
-      "upcCode": "ea",
-      "defaultValue": 0,
-      "value": 10,
+      "defaultValue": 100,
+      "value": 80,
       "roomId": 9,
-      "x": 84,
-      "y": 88.75,
-      "description": "fzaqea",
-      "id": 14
+      "x": 110,
+      "y": 100,
+      "description": "Hoofdverlichting klaslokaal"
     },
     {
-      "name": "eaeaea",
-      "type": 1,
-      "upcCode": "aeaea",
-      "defaultValue": 0,
-      "value": 15,
+      "id": 26,
+      "name": "Bordverlichting Klaslokaal 1.01",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 100,
       "roomId": 9,
-      "x": 95,
-      "y": 50.75,
-      "description": "eaea",
-      "id": 15
-    },
-    {
-      "name": "Begane grond",
-      "type": 2,
-      "upcCode": "eaeaeaea",
-      "defaultValue": 0,
-      "value": 1,
-      "roomId": 5,
-      "x": 130,
-      "y": 0,
-      "description": "Gezellige woonkamer met uitzicht",
-      "id": 16
-    },
-    {
-      "name": "Begane grond",
-      "type": 2,
-      "upcCode": "69420TypeShit",
-      "defaultValue": 0,
-      "value": 1,
-      "roomId": 5,
       "x": 0,
-      "y": 28.75,
-      "description": "",
-      "id": 17
+      "y": 50,
+      "description": "Extra verlichting schoolbord"
     },
     {
-      "name": "Heating",
+      "id": 27,
+      "name": "Verwarming Klaslokaal 1.01",
       "type": 1,
-      "upcCode": "aeaea",
+      "defaultValue": 16,
+      "value": 20,
+      "roomId": 9,
+      "x": 180,
+      "y": 160,
+      "description": "Klimaatregeling klaslokaal"
+    },
+    {
+      "id": 28,
+      "name": "Klasdeur 1.01",
+      "type": 2,
       "defaultValue": 0,
-      "value": 16,
-      "roomId": 5,
-      "x": 156,
-      "y": 146.375,
-      "description": "aeae",
-      "id": 18
+      "value": 0,
+      "roomId": 9,
+      "x": 0,
+      "y": 100,
+      "description": "Toegangsdeur klaslokaal"
+    },
+    {
+      "id": 29,
+      "name": "LED Panelen Klaslokaal 1.02",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 75,
+      "roomId": 10,
+      "x": 100,
+      "y": 90,
+      "description": "Energie-efficiënte verlichting"
+    },
+    {
+      "id": 30,
+      "name": "Verwarming Klaslokaal 1.02",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 19,
+      "roomId": 10,
+      "x": 150,
+      "y": 140,
+      "description": "Klimaatregeling klaslokaal"
+    },
+    {
+      "id": 31,
+      "name": "Werkverlichting Chemielabo",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 100,
+      "roomId": 11,
+      "x": 125,
+      "y": 110,
+      "description": "Heldere werkverlichting labo"
+    },
+    {
+      "id": 32,
+      "name": "Spotlights Werktafels",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 90,
+      "roomId": 11,
+      "x": 125,
+      "y": 180,
+      "description": "Extra verlichting experimenten"
+    },
+    {
+      "id": 33,
+      "name": "Verwarming Chemielabo",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 18,
+      "roomId": 11,
+      "x": 200,
+      "y": 200,
+      "description": "Klimaatregeling laboratorium"
+    },
+    {
+      "id": 34,
+      "name": "Nooddeur Chemielabo",
+      "type": 2,
+      "defaultValue": 0,
+      "value": 0,
+      "roomId": 11,
+      "x": 250,
+      "y": 110,
+      "description": "Veiligheidsdeur nooduitgang"
+    },
+    {
+      "id": 35,
+      "name": "Plafondlicht Biologielabo",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 85,
+      "roomId": 12,
+      "x": 110,
+      "y": 100,
+      "description": "Algemene verlichting biologielabo"
+    },
+    {
+      "id": 36,
+      "name": "Verwarming Biologielabo",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 19,
+      "roomId": 12,
+      "x": 170,
+      "y": 160,
+      "description": "Klimaatregeling labo"
+    },
+    {
+      "id": 37,
+      "name": "Leesverlichting Mediatheek",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 60,
+      "roomId": 13,
+      "x": 150,
+      "y": 125,
+      "description": "Dimbare leesverlichting"
+    },
+    {
+      "id": 38,
+      "name": "Werkplekverlichting",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 70,
+      "roomId": 13,
+      "x": 100,
+      "y": 200,
+      "description": "Verlichting studiewerkplekken"
+    },
+    {
+      "id": 39,
+      "name": "Verwarming Mediatheek",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 20,
+      "roomId": 13,
+      "x": 240,
+      "y": 200,
+      "description": "Klimaatregeling mediatheek"
+    },
+    {
+      "id": 40,
+      "name": "Audio Mediatheek",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 2,
+      "roomId": 13,
+      "x": 50,
+      "y": 50,
+      "description": "Achtergrondmuziek studieruimte"
+    },
+    {
+      "id": 41,
+      "name": "TL-buizen Informaticalokaal",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 80,
+      "roomId": 14,
+      "x": 125,
+      "y": 100,
+      "description": "Werkverlichting computerlokaal"
+    },
+    {
+      "id": 42,
+      "name": "Verwarming Informaticalokaal",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 19,
+      "roomId": 14,
+      "x": 200,
+      "y": 150,
+      "description": "Klimaatregeling informatica"
+    },
+    {
+      "id": 43,
+      "name": "Sfeerverlichting Muziekzaal",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 65,
+      "roomId": 15,
+      "x": 100,
+      "y": 100,
+      "description": "Dimbare sfeerverlichting"
+    },
+    {
+      "id": 44,
+      "name": "Verwarming Muziekzaal",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 20,
+      "roomId": 15,
+      "x": 160,
+      "y": 160,
+      "description": "Klimaatregeling muziekzaal"
+    },
+    {
+      "id": 45,
+      "name": "Audio Muziekzaal",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 12,
+      "roomId": 15,
+      "x": 50,
+      "y": 50,
+      "description": "Professioneel audiosysteem"
+    },
+    {
+      "id": 46,
+      "name": "Kantoorverlichting Leraarskamer",
+      "type": 0,
+      "defaultValue": 100,
+      "value": 75,
+      "roomId": 16,
+      "x": 110,
+      "y": 90,
+      "description": "Algemene verlichting leraarskamer"
+    },
+    {
+      "id": 47,
+      "name": "Verwarming Leraarskamer",
+      "type": 1,
+      "defaultValue": 16,
+      "value": 21,
+      "roomId": 16,
+      "x": 170,
+      "y": 140,
+      "description": "Klimaatregeling leraarskamer"
+    },
+    {
+      "id": 48,
+      "name": "Audio Leraarskamer",
+      "type": 3,
+      "defaultValue": 0,
+      "value": 3,
+      "roomId": 16,
+      "x": 40,
+      "y": 40,
+      "description": "Achtergrondmuziek ontspanning"
     }
   ],
   "scenes": [
     {
       "id": 1,
-      "name": "Heelemaal",
-      "description": "Mooiste",
-      "image": "aeaeae",
+      "name": "Lesuur Actief",
+      "description": "Standaard instellingen tijdens lessen",
+      "image": "lesson-active",
       "controllerValue": [
         {
-          "id": 11,
-          "controllerName": "Audio Kantoor 101",
-          "value": 5
+          "id": 25,
+          "controllerName": "Plafondlicht Klaslokaal 1.01",
+          "value": 85
         },
         {
-          "id": 12,
-          "controllerName": "Licht Kantoor 102",
-          "value": 60
+          "id": 26,
+          "controllerName": "Bordverlichting Klaslokaal 1.01",
+          "value": 100
         },
         {
-          "id": 15,
-          "controllerName": "eaeaea",
+          "id": 27,
+          "controllerName": "Verwarming Klaslokaal 1.01",
+          "value": 20
+        },
+        {
+          "id": 29,
+          "controllerName": "LED Panelen Klaslokaal 1.02",
+          "value": 85
+        },
+        {
+          "id": 30,
+          "controllerName": "Verwarming Klaslokaal 1.02",
+          "value": 20
+        },
+        {
+          "id": 31,
+          "controllerName": "Werkverlichting Chemielabo",
+          "value": 100
+        },
+        {
+          "id": 32,
+          "controllerName": "Spotlights Werktafels",
+          "value": 100
+        }
+      ],
+      "sceneTimeSlot": {
+        "startTime": "08:30",
+        "endTime": "16:00"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Pauze Modus",
+      "description": "Energiebesparing tijdens pauzes met sfeer in cafetaria",
+      "image": "break-mode",
+      "controllerValue": [
+        {
+          "id": 22,
+          "controllerName": "TL-verlichting Cafetaria",
+          "value": 100
+        },
+        {
+          "id": 23,
+          "controllerName": "Verwarming Cafetaria",
+          "value": 22
+        },
+        {
+          "id": 24,
+          "controllerName": "Audio Cafetaria",
+          "value": 8
+        },
+        {
+          "id": 25,
+          "controllerName": "Plafondlicht Klaslokaal 1.01",
+          "value": 30
+        },
+        {
+          "id": 29,
+          "controllerName": "LED Panelen Klaslokaal 1.02",
           "value": 30
         }
       ],
       "sceneTimeSlot": {
-        "startTime": "12:26",
-        "endTime": "20:26"
+        "startTime": "10:15",
+        "endTime": "10:30"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Avondevenement",
+      "description": "Instellingen voor schoolevenementen in aula",
+      "image": "evening-event",
+      "controllerValue": [
+        {
+          "id": 10,
+          "controllerName": "Plafondlicht Aula",
+          "value": 60
+        },
+        {
+          "id": 11,
+          "controllerName": "Spotlights Podium",
+          "value": 100
+        },
+        {
+          "id": 12,
+          "controllerName": "Wandlicht Aula Links",
+          "value": 40
+        },
+        {
+          "id": 13,
+          "controllerName": "Verwarming Aula",
+          "value": 21
+        },
+        {
+          "id": 14,
+          "controllerName": "Audio Aula",
+          "value": 15
+        },
+        {
+          "id": 22,
+          "controllerName": "TL-verlichting Cafetaria",
+          "value": 85
+        },
+        {
+          "id": 24,
+          "controllerName": "Audio Cafetaria",
+          "value": 6
+        }
+      ],
+      "sceneTimeSlot": {
+        "startTime": "18:00",
+        "endTime": "22:00"
       }
     }
   ],
@@ -347,7 +721,7 @@
     {
       "account": {
         "id": "u1",
-        "name": "Piet de User",
+        "name": "Jan Janssens",
         "role": "User"
       }
     }
@@ -355,33 +729,78 @@
   "userscenes": [
     {
       "id": 1,
-      "name": "Heel leuken sce",
-      "description": "Mega cool",
-      "image": "e",
-      "isActive": true,
+      "name": "Mijn Klas Perfect",
+      "description": "Persoonlijke voorkeursinstellingen klaslokaal 1.01",
+      "image": "personal-class",
+      "isActive": false,
       "controllerValue": [
         {
-          "id": 12,
-          "controllerName": "Licht Kantoor 102",
-          "value": 60
+          "id": 25,
+          "controllerName": "Plafondlicht Klaslokaal 1.01",
+          "value": 75
+        },
+        {
+          "id": 26,
+          "controllerName": "Bordverlichting Klaslokaal 1.01",
+          "value": 100
+        },
+        {
+          "id": 27,
+          "controllerName": "Verwarming Klaslokaal 1.01",
+          "value": 21
         }
       ]
-    }
-  ],
-  "owners": [
+    },
     {
-      "account": {
-        "id": "a1",
-        "name": "Jan de Admin",
-        "role": "Admin"
-      },
-      "users": [
+      "id": 2,
+      "name": "Film & Presentatie",
+      "description": "Gedimd licht voor projecties",
+      "image": "presentation",
+      "isActive": false,
+      "controllerValue": [
         {
-          "account": {
-            "id": "u1",
-            "name": "Piet de User",
-            "role": "User"
-          }
+          "id": 25,
+          "controllerName": "Plafondlicht Klaslokaal 1.01",
+          "value": 20
+        },
+        {
+          "id": 26,
+          "controllerName": "Bordverlichting Klaslokaal 1.01",
+          "value": 0
+        },
+        {
+          "id": 29,
+          "controllerName": "LED Panelen Klaslokaal 1.02",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Stille Studie",
+      "description": "Rustige omgeving mediatheek met zachte muziek",
+      "image": "study-mode",
+      "isActive": false,
+      "controllerValue": [
+        {
+          "id": 37,
+          "controllerName": "Leesverlichting Mediatheek",
+          "value": 65
+        },
+        {
+          "id": 38,
+          "controllerName": "Werkplekverlichting",
+          "value": 70
+        },
+        {
+          "id": 39,
+          "controllerName": "Verwarming Mediatheek",
+          "value": 20
+        },
+        {
+          "id": 40,
+          "controllerName": "Audio Mediatheek",
+          "value": 3
         }
       ]
     }

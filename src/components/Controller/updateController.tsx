@@ -17,7 +17,7 @@ const style = {
     top: "50%",
     left: "50%",
     transform: "translate(-50%, -50%)",
-    bgcolor: "white",
+    bgcolor: "background.paper",
     borderRadius: "12px",
     boxShadow: 24,
     p: 4,

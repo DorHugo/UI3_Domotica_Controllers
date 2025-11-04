@@ -36,6 +36,14 @@ export function RoomManager() {
         }
     }, [room]);
 
+    const calculateScale = () => {
+        if (!room) return 1;
+        const maxDimension = Math.max(room.width, room.height);
+        const targetSize = 400;
+        return Math.max(1, targetSize / maxDimension);
+    };
+
+    const scale = calculateScale();
 
     const handleChange = (event: SyntheticEvent, newValue: string) => {
         event.preventDefault()
@@ -223,14 +231,15 @@ export function RoomManager() {
                                                 display: "flex",
                                                 justifyContent: "center",
                                                 alignItems: "center",
-                                                minHeight: "400px",
-                                                p: 3
+                                                minHeight: "500px",
+                                                p: 1,
+                                                overflow: "auto"
                                             }}
                                         >
                                             <Box
                                                 sx={{
-                                                    width: room.width,
-                                                    height: room.height,
+                                                    width: room.width * scale,
+                                                    height: room.height * scale,
                                                     backgroundColor: selectedType === null ? "grey.100" : "background.default",
                                                     boxShadow: 1,
                                                     borderRadius: 1,
@@ -238,12 +247,14 @@ export function RoomManager() {
                                                     borderColor: selectedType === null ? "grey.400" : "divider",
                                                     opacity: selectedType === null ? 0.6 : 1,
                                                     transition: "all 0.3s ease",
+                                                    position: "relative"
                                                 }}
                                             >
                                                 <InteractiveRoomPlan
                                                     room={currentRoom}
                                                     currentType={selectedType}
                                                     disabeld={selectedType == null}
+                                                    scale={scale}
                                                     onClick={({ x, y }) => {
                                                         setClickPos({ x, y });
                                                         setModalOpen(true);
@@ -258,8 +269,11 @@ export function RoomManager() {
                             <TabPanel
                                 value="2"
                                 sx={{
-                                    p: 0,
+                                    p: 2,
                                     minHeight: "400px",
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    alignItems: "flex-start"
                                 }}
                             >
                                 <ControllersList roomId={room.id!}/>
@@ -282,7 +296,9 @@ export function RoomManager() {
                         y: clickPos.y,
                         type: selectedType,
                     }}
-                    onClose={() => setModalOpen(false)}
+                    onClose={() =>{ setModalOpen(false)
+                        setSelectedType(null)
+                    }}
                 />
             )}
         </Container>

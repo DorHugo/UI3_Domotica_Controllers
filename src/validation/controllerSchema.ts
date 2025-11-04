@@ -2,7 +2,7 @@ import z from "zod"
 import {ControllerType} from "../model/ControllerType.ts";
 
 const MIN_NAME_LENGTH = 3;
-const MAX_NAME_LENGTH = 15;
+const MAX_NAME_LENGTH = 30;
 const MAX_UPC_CODE_LENGTH = 13;
 const MIN_UPC_CODE_LENGTH = 1;
 
@@ -51,7 +51,7 @@ export const controllerSchema = z.object({
     })
     .refine((data) => {
         if (data.type === ControllerType.Heating) {
-            return data.value >= 15 && data.value <= 30;
+            return data.value >= 10 && data.value <= 30;
         }
         return true;
     }, {

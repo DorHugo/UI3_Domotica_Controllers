@@ -10,10 +10,11 @@ interface InteractiveRoomPlanView {
     room: Room;
     disabeld: boolean;
     currentType: ControllerType | null;
+    scale: number;
     onClick: (coords: { x: number; y: number }) => void;
 }
 
-export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: InteractiveRoomPlanView) {
+export function InteractiveRoomPlan({room, disabeld, currentType, scale, onClick}: InteractiveRoomPlanView) {
     const {isLoading, isError, controllers} = useAllControllersFromRoom(room.id!)
     const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null);
 
@@ -24,23 +25,26 @@ export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: Inte
     const isLockType = currentType === ControllerType.Lock;
 
     const getSnapPosition = (x: number, y: number) => {
-        if (!isLockType) return { x, y };
+        const originalX = x / scale;
+        const originalY = y / scale;
 
-        const distToLeft = x;
-        const distToRight = room.width - x;
-        const distToTop = y;
-        const distToBottom = room.height - y;
+        if (!isLockType) return { x: originalX, y: originalY };
+
+        const distToLeft = originalX;
+        const distToRight = room.width - originalX;
+        const distToTop = originalY;
+        const distToBottom = room.height - originalY;
 
         const minDist = Math.min(distToLeft, distToRight, distToTop, distToBottom);
 
         if (minDist === distToLeft && distToLeft < 30) {
-            return { x: 0, y };
+            return { x: 0, y: originalY };
         } else if (minDist === distToRight && distToRight < 30) {
-            return { x: room.width, y };
+            return { x: room.width, y: originalY };
         } else if (minDist === distToTop && distToTop < 30) {
-            return { x, y: 0 };
+            return { x: originalX, y: 0 };
         } else if (minDist === distToBottom && distToBottom < 30) {
-            return { x, y: room.height };
+            return { x: originalX, y: room.height };
         }
 
         return null;
@@ -50,8 +54,8 @@ export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: Inte
         <div
             className="card position-absolute shadow-sm d-flex justify-content-center align-items-center"
             style={{
-                width: `${room.width}px`,
-                height: `${room.height}px`,
+                width: `${room.width * scale}px`,
+                height: `${room.height * scale}px`,
                 cursor: "pointer",
             }}
             onClick={(event) => {
@@ -72,7 +76,11 @@ export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: Inte
                     const x = event.clientX - rect.left;
                     const y = event.clientY - rect.top;
                     const position = getSnapPosition(x, y);
-                    setMousePos(position);
+                    if (position) {
+                        setMousePos({ x: position.x * scale, y: position.y * scale });
+                    } else {
+                        setMousePos(null);
+                    }
                 }
             }}
             onMouseEnter={() => {
@@ -85,7 +93,13 @@ export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: Inte
             }}
         >
             {controllers.map((controller) => (
-                <ControllerIcon type={controller.type} x={controller.x} y={controller.y} key={controller.id}/>
+                <ControllerIcon
+                    type={controller.type}
+                    x={controller.x * scale}
+                    y={controller.y * scale}
+                    value={controller.value}
+                    key={controller.id}
+                />
             ))
             }
             {mousePos && currentType && !disabeld && (
@@ -93,12 +107,12 @@ export function InteractiveRoomPlan({room, disabeld, currentType, onClick}: Inte
                     src={`/assets/${icon}`}
                     alt={currentType.toString()}
                     style={{
-                        width: 20,
-                        height: 20,
+                        width: 20 * scale,
+                        height: 20 * scale,
                         objectFit: "contain",
                         position: "absolute",
-                        left: mousePos.x - 10,
-                        top: mousePos.y - 10,
+                        left: mousePos.x - (10 * scale),
+                        top: mousePos.y - (10 * scale),
                         pointerEvents: "none",
                         opacity: isLockType && mousePos === null ? 0.3 : 0.7,
                     }}

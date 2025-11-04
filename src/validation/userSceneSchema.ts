@@ -1,7 +1,7 @@
 import z from "zod"
 
 const MIN_NAME_LENGTH = 3;
-const MAX_NAME_LENGTH = 15;
+const MAX_NAME_LENGTH = 30;
 
 
 export const userSceneSchema = z.object({

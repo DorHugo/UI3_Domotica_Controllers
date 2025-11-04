@@ -13,14 +13,20 @@ import { RoomList } from "../../components/Room/RoomList.tsx";
 export function FloorManager() {
     const {id} = useParams<{ id: string }>()
 
-    const {floor, isLoading: floorLoading, isError: floorError,refetch:RefetchFloor} = useFloor(Number(id));
+    const {floor, isLoading: floorLoading, isError: floorError} = useFloor(Number(id));
     const [currentFloor, setCurrentFloor] = useState(floor);
+    const [refreshKey, setRefreshKey] = useState(0);
 
     useEffect(() => {
         setCurrentFloor(floor!);
     }, [floor]);
 
     const [show3D, setShow3D] = useState(false);
+
+    const handleRoomChange = () => {
+        // Force re-render door de key te verhogen
+        setRefreshKey(prev => prev + 1);
+    };
 
     if (floorLoading) {
         return (
@@ -118,8 +124,9 @@ export function FloorManager() {
                             }}
                         >
                             <RoomList
+                                key={refreshKey}
                                 floorId={floor.id!}
-                                onChange={() => RefetchFloor()}
+                                onChange={handleRoomChange}
                             />
                         </Box>
                     </Stack>
@@ -137,7 +144,7 @@ export function FloorManager() {
                                 maxWidth: "900px"
                             }}
                         >
-                            <FloorPlan floor={currentFloor}/>
+                            <FloorPlan key={refreshKey} floor={currentFloor}/>
                         </Box>
                     )}
                 </Box>
