@@ -1,4 +1,3 @@
-// App.tsx
 import './App.css'
 import axios from "axios";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";

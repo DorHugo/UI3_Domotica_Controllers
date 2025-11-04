@@ -3,8 +3,8 @@
     {
       "id": 2,
       "name": "Groenplaats - Gelijkvloers",
-      "height": 680,
-      "width": 690,
+      "height": 650,
+      "width": 600,
       "x": 0,
       "y": 0,
       "description": "Gelijkvloers met receptie, aula en administratie"
@@ -58,16 +58,6 @@
       "y": 300,
       "floorId": 2,
       "description": "Kantoor van de directeur"
-    },
-    {
-      "id": 8,
-      "name": "Cafetaria",
-      "height": 150,
-      "width": 200,
-      "x": 320,
-      "y": 300,
-      "floorId": 2,
-      "description": "Cafetaria voor leerlingen en personeel"
     },
     {
       "id": 9,
@@ -148,6 +138,16 @@
       "y": 300,
       "floorId": 4,
       "description": "Gemeenschappelijke ruimte voor leerkrachten"
+    },
+    {
+      "name": "Cafetarie 404",
+      "height": 200,
+      "width": 200,
+      "x": 50,
+      "y": 50,
+      "description": "Nieuwe cafetaria",
+      "floorId": 2,
+      "id": 17
     }
   ],
   "controllers": [
@@ -157,7 +157,7 @@
       "type": 0,
       "upcCode": "C3eLMnn4561",
       "defaultValue": 100,
-      "value": 0,
+      "value": 1,
       "roomId": 5,
       "x": 110,
       "y": 90,
@@ -168,7 +168,7 @@
       "name": "Spotlights Podium",
       "type": 0,
       "defaultValue": 100,
-      "value": 0,
+      "value": 33,
       "roomId": 5,
       "x": 110,
       "y": 30,
@@ -180,7 +180,7 @@
       "type": 0,
       "upcCode": "0110",
       "defaultValue": 100,
-      "value": 0,
+      "value": 39,
       "roomId": 5,
       "x": 30,
       "y": 90,
@@ -285,39 +285,6 @@
       "x": 0,
       "y": 110,
       "description": "Privé toegang directeur"
-    },
-    {
-      "id": 22,
-      "name": "TL-verlichting Cafetaria",
-      "type": 0,
-      "defaultValue": 100,
-      "value": 90,
-      "roomId": 8,
-      "x": 100,
-      "y": 75,
-      "description": "Algemene verlichting cafetaria"
-    },
-    {
-      "id": 23,
-      "name": "Verwarming Cafetaria",
-      "type": 1,
-      "defaultValue": 16,
-      "value": 20,
-      "roomId": 8,
-      "x": 150,
-      "y": 120,
-      "description": "Verwarmingsregeling cafetaria"
-    },
-    {
-      "id": 24,
-      "name": "Audio Cafetaria",
-      "type": 3,
-      "defaultValue": 0,
-      "value": 5,
-      "roomId": 8,
-      "x": 50,
-      "y": 40,
-      "description": "Achtergrondmuziek pauzes"
     },
     {
       "id": 25,
@@ -582,6 +549,42 @@
       "x": 40,
       "y": 40,
       "description": "Achtergrondmuziek ontspanning"
+    },
+    {
+      "name": "Hoofd verwarming",
+      "type": 1,
+      "upcCode": "C3eLMnn4561",
+      "defaultValue": 0,
+      "value": 11,
+      "roomId": 17,
+      "x": 157.5,
+      "y": 159.875,
+      "description": "Belangrijkste verwarming",
+      "id": 49
+    },
+    {
+      "id": 50,
+      "name": "Hoofd Licht",
+      "type": 0,
+      "upcCode": "C3eLMnn4561",
+      "defaultValue": 0,
+      "value": 20,
+      "roomId": 17,
+      "x": 71,
+      "y": 56.875,
+      "description": "Dit zorgt ervoor dat alles HEEL warm is lol"
+    },
+    {
+      "name": "dEUR",
+      "type": 2,
+      "upcCode": "C3eLMnn4561",
+      "defaultValue": 0,
+      "value": 0,
+      "roomId": 17,
+      "x": 0,
+      "y": 50.375,
+      "description": "Hoofd ingang",
+      "id": 51
     }
   ],
   "scenes": [
@@ -594,37 +597,17 @@
         {
           "id": 25,
           "controllerName": "Plafondlicht Klaslokaal 1.01",
-          "value": 85
+          "value": 0
         },
         {
           "id": 26,
           "controllerName": "Bordverlichting Klaslokaal 1.01",
-          "value": 100
+          "value": 0
         },
         {
-          "id": 27,
-          "controllerName": "Verwarming Klaslokaal 1.01",
-          "value": 20
-        },
-        {
-          "id": 29,
-          "controllerName": "LED Panelen Klaslokaal 1.02",
-          "value": 85
-        },
-        {
-          "id": 30,
-          "controllerName": "Verwarming Klaslokaal 1.02",
-          "value": 20
-        },
-        {
-          "id": 31,
-          "controllerName": "Werkverlichting Chemielabo",
-          "value": 100
-        },
-        {
-          "id": 32,
-          "controllerName": "Spotlights Werktafels",
-          "value": 100
+          "id": 15,
+          "controllerName": "Hoofdingang Aula",
+          "value": 1
         }
       ],
       "sceneTimeSlot": {
@@ -667,53 +650,6 @@
       "sceneTimeSlot": {
         "startTime": "10:15",
         "endTime": "10:30"
-      }
-    },
-    {
-      "id": 3,
-      "name": "Avondevenement",
-      "description": "Instellingen voor schoolevenementen in aula",
-      "image": "evening-event",
-      "controllerValue": [
-        {
-          "id": 10,
-          "controllerName": "Plafondlicht Aula",
-          "value": 60
-        },
-        {
-          "id": 11,
-          "controllerName": "Spotlights Podium",
-          "value": 100
-        },
-        {
-          "id": 12,
-          "controllerName": "Wandlicht Aula Links",
-          "value": 40
-        },
-        {
-          "id": 13,
-          "controllerName": "Verwarming Aula",
-          "value": 21
-        },
-        {
-          "id": 14,
-          "controllerName": "Audio Aula",
-          "value": 15
-        },
-        {
-          "id": 22,
-          "controllerName": "TL-verlichting Cafetaria",
-          "value": 85
-        },
-        {
-          "id": 24,
-          "controllerName": "Audio Cafetaria",
-          "value": 6
-        }
-      ],
-      "sceneTimeSlot": {
-        "startTime": "18:00",
-        "endTime": "22:00"
       }
     }
   ],

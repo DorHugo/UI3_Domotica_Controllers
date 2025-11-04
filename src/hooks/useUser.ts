@@ -1,4 +1,3 @@
-// hooks/useUser.ts
 import { useContext } from 'react';
 import {UserContext} from "../services/userContext.ts";
 

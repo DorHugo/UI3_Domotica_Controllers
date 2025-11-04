@@ -1,4 +1,3 @@
-// components/Scene/SceneEditor.tsx
 import {useAllControllers} from "../../hooks/useController.ts";
 import {
     Box,
@@ -91,13 +90,11 @@ export function UserSceneEditor({title, initialScene, rangedControllers = [], on
     };
 
     const handleFinalSave = () => {
-        // Check if form has unsaved changes
         if (formHasChanges) {
             setShowError(true);
             return;
         }
 
-        // Check if at least one controller is added
         if (addedControllerList.length === 0) {
             setShowError(true);
             return;

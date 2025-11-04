@@ -24,7 +24,6 @@ export function FloorManager() {
     const [show3D, setShow3D] = useState(false);
 
     const handleRoomChange = () => {
-        // Force re-render door de key te verhogen
         setRefreshKey(prev => prev + 1);
     };
 

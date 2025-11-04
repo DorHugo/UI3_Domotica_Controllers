@@ -1,4 +1,3 @@
-// pages/Scene/AddScenePage.tsx
 import { useAddScene } from "../../hooks/useScene.ts";
 import type { generalScene } from "../../components/Scene/SceneForm.tsx";
 import type { ControllerValue, SceneTimeslot } from "../../model/Scene.ts";

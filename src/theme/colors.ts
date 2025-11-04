@@ -1,4 +1,3 @@
-// colors.ts
 export const brand = {
     50: 'hsl(270, 100%, 98%)',
     100: 'hsl(270, 95%, 94%)',

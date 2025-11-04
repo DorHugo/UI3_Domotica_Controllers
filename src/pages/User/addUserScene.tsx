@@ -1,4 +1,3 @@
-// pages/User/addUserScene.tsx
 import { useAddUserScene } from "../../hooks/useUserScene.ts";
 import type { generalUserScene } from "../../components/user/Scene/UserSceneForm.tsx";
 import type { ControllerValue } from "../../model/Scene.ts";

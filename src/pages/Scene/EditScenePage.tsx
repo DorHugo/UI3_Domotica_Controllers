@@ -1,4 +1,3 @@
-// pages/Scene/EditScenePage.tsx
 import { useParams } from "react-router";
 import { useUpdateScene, useScene } from "../../hooks/useScene.ts";
 import { CircularProgress } from "@mui/material";
@@ -20,7 +19,6 @@ export function EditScenePage() {
         controllers: controllerRange
     } = useRangeControllers(initialControllerIds);
 
-    // Loading states
     if (isLoading || controllerRangeLoading) return <CircularProgress />;
     if (isError || !scene) return <div>Error loading scene</div>;
     if (controllerRangeError || !controllerRange) return <div>Error loading controllers</div>;

@@ -1,4 +1,3 @@
-// pages/User/updateUserScene.tsx
 import { useParams } from "react-router";
 import { useUpdateUserScene, useUserScene } from "../../hooks/useUserScene.ts";
 import { CircularProgress } from "@mui/material";
@@ -20,7 +19,6 @@ export function UpdateUserScenePage() {
         controllers: controllerRange
     } = useRangeControllers(initialControllerIds);
 
-    // Loading states
     if (isLoading || controllerRangeLoading) return <CircularProgress />;
     if (isError || !userScene) return <div>Error loading scene</div>;
     if (controllerRangeError || !controllerRange) return <div>Error loading controllers</div>;

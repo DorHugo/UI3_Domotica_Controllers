@@ -27,7 +27,7 @@ export function Floor3D({height, width, rooms}: Floor3DProps) {
 
     return (
         <group ref={groupRef}>
-            {/* Vloer - bruin */}
+            {/* Vloer */}
             <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[width, height]} />
                 <meshStandardMaterial color="#8B4513" />
